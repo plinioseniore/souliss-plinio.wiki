@@ -23,6 +23,7 @@ Souliss_SetAddress(0xCE01, 0xFF00, 0x0000);  // USART
 ```
 
 Note that address are restricted as per following table, more details are available [SupportedNetworkArchitecture Supported Network Architectures],
+
 Media | Range Start |  Range End
 --- | --- | ---
 M1 – UDP/IP  |  0x0000 | 0x00FF
