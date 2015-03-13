@@ -1,5 +1,3 @@
-#summary Build tiny and cheap RF Switches to be integrated in Souliss
-
 # Introduction #
 
 In different application you may need simple, tiny and cheap wall pushbutton/switch around your home that is later transferred to a Souliss node and so the whole network.
@@ -8,13 +6,13 @@ In different application you may need simple, tiny and cheap wall pushbutton/swi
 
 Using cheap RF Trasmitter/Receiver modules (cost around 1€ both modules) and any Arduino Compatible microcontroller you can build a little device with some Pushbuttons or Capacitive buttons connected.
 
-[https://lh3.googleusercontent.com/-9BuqCgj7VIk/UxyjYgPdmOI/AAAAAAAAA4w/-PrM-yCZTSo/w768-h577-no/image02.jpg]
+![](https://lh3.googleusercontent.com/-9BuqCgj7VIk/UxyjYgPdmOI/AAAAAAAAA4w/-PrM-yCZTSo/w768-h577-no/image02.jpg)
 
 This little device send’s readings from buttons or sensors via RF Trasmitter to a Standard Souliss Node. In Souliss node we be able to configure any single button readed and assigned to a Slot. 
 
 In the below Fritzing scheme is shown a “Souliss RF Switch” (PIN numbers are totally configurable). Use an ATmega8 (0,70€), a cheaper version of ATmega328, it has only 8k for code, but code for sender it’s really simple. 
 
-[https://lh4.googleusercontent.com/-GrCYszSXbOw/UxyjYs9Qs1I/AAAAAAAAA4s/HPelhFlcW2Q/w763-h419-no/image01.jpg]
+![](https://lh4.googleusercontent.com/-GrCYszSXbOw/UxyjYs9Qs1I/AAAAAAAAA4s/HPelhFlcW2Q/w763-h419-no/image01.jpg)
 
 The code just need to send a simple code that needs to be decoded on another side
 
@@ -65,7 +63,7 @@ Only one pin of Souliss node it’s needed to connect a RF Receiver module and c
 
 Note that once you have get your commands into a Souliss node, you can reach every other node in your network. 
 
-[https://lh3.googleusercontent.com/-j5o8Vka7D1g/UxyjYb8msjI/AAAAAAAAA4o/4YaesQYuJwQ/w431-h468-no/image00.jpg]
+![](https://lh3.googleusercontent.com/-j5o8Vka7D1g/UxyjYb8msjI/AAAAAAAAA4o/4YaesQYuJwQ/w431-h468-no/image00.jpg)
 
 The following code decode the RF data from the switches
 
