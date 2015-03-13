@@ -4,7 +4,7 @@
 
 The Souliss code is available as opensource and can be downloaded via [Google Driver folder](https://drive.google.com/a/souliss.net/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
 
-*Description* | *Name* | 
+*Description* | *Name* | *Link*
 ---|---|---
 Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp#sharing#list)
 Next release | Souliss Friariello | [View Code](https://github.com/souliss/souliss/tree/friariello)
@@ -18,7 +18,7 @@ Once downloaded, a starting point if you are a beginner is [the first upload gui
 
 As legacy option you can download an older release, please note by default no support is available for older release.
 
-*Description* | *State* | 
+*Description* | *State* | *Link* 
 ---|---|---
 Stable release | Previous than actual | [https://drive.google.com/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#sharing#list Download]
 
@@ -33,7 +33,7 @@ Stable custom release | [https://drive.google.com/folderview?id#0BzyjHRwlzov4Ul9
 The [AndroidApplication SoulissApp] code is available as opensource and can be downloaded via the [http://code.google.com/p/souliss/source/browse?repo#soulissapp Git Repository].
 
 
-*Description* | *State* | 
+*Description* | *State* | *Link* 
 ---|---|---
 Stable release | Actual from !PlayStore | [https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market Download]
 Stable release | Previous than actual | [https://drive.google.com/folderview?id#0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp#sharing#list Download]
