@@ -38,7 +38,7 @@ The [SoulissApp] code is available as opensource and can be downloaded via the [
 
 *Description* | *State* | *Link* 
 ---|---|---
-Stable release | Actual from !PlayStore | [Download](https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market)
+Stable release | Actual from PlayStore | [Download](https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market)
 Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp#sharing#list)
 
 ## openHAB Binding for Souliss ##
@@ -64,4 +64,4 @@ The Configuration Tools build sample configuration code for Souliss, refer to th
 
 *Tool Description* | *Name* | *Compatibility* | *Link*
 ---|---|---|---
-Automatic sketch generator | !NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4OHpxdGRjSzlULTA&usp#sharing&tid#0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
+Automatic sketch generator | NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4OHpxdGRjSzlULTA&usp#sharing&tid#0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
