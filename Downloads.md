@@ -2,11 +2,11 @@
 
 ## Souliss, networking framework for Arduino compatible boards ##
 
-The Souliss code is available as opensource and can be downloaded via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
+The Souliss code is available as opensource and can be downloaded via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
 
 *Description* | *Name* | *Link*
 ---|---|---
-Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp#sharing#list)
+Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
 Next release | Souliss Friariello | [View Code](https://github.com/souliss/souliss/tree/friariello)
 
 
@@ -20,7 +20,7 @@ As legacy option you can download an older release, please note by default no su
 
 *Description* | *State* | *Link* 
 ---|---|---
-Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#sharing#list)
+Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
 ### Custom Release ###
 
@@ -29,7 +29,7 @@ As general approach custom release is a reduced Souliss that fits only a subset 
 
 *Description* | *Link* 
 ---|---
-Stable custom release | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4Ul9PTl9mcFhYOHc&usp#sharing#list)
+Stable custom release | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4Ul9PTl9mcFhYOHc&usp=sharing#list)
 
 ## SoulissApp for Android ##
 
@@ -38,21 +38,21 @@ The [SoulissApp] code is available as opensource and can be downloaded via the [
 
 *Description* | *State* | *Link* 
 ---|---|---
-Stable release | Actual from PlayStore | [Download](https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market)
-Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp#sharing#list)
+Stable release | Actual from PlayStore | [Download](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
+Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## openHAB Binding for Souliss ##
 
 The source code is available as opensource from the [Git Repository](https://github.com/souliss/bindingopenhab)
 
-You can download the binaries from the [Google Drive](https://drive.google.com/folderview?id#0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp#sharing) folder.
+You can download the binaries from the [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder.
 Once the binding will be approved by the openHAB team, you will found it into the list of official plugins.
 
 ## ZozOT for Android ##
 
 The ZozOT are Android application available as installation files (APK) that links SoulissApp data to cloud services like Xively and Emoncms. You need to enable Zozzariello webserver on SoulissApp to have ZozOT application able to post your data to the cloud.
 
-You can download ZozOT APK installation files for Android [here](https://drive.google.com/folderview?id#0BzyjHRwlzov4N2ZMUjlUSkJpV28&usp#sharing#list).
+You can download ZozOT APK installation files for Android [here](https://drive.google.com/folderview?id=0BzyjHRwlzov4N2ZMUjlUSkJpV28&usp=sharing#list).
 
 # Tools #
 
@@ -64,4 +64,4 @@ The Configuration Tools build sample configuration code for Souliss, refer to th
 
 *Tool Description* | *Name* | *Compatibility* | *Link*
 ---|---|---|---
-Automatic sketch generator | NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4OHpxdGRjSzlULTA&usp#sharing&tid#0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
+Automatic sketch generator | NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4OHpxdGRjSzlULTA&usp=sharing&tid=0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
