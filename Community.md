@@ -19,6 +19,7 @@ Read the group content is open to every one, at the first post you will be reque
 ### Interact via email
 
 A very comfortable use of the group is though emails, use the following to
+
 *Join* | *Email address*
 --- | ---
 Souliss Main Group | souliss+subscribe@googlegroups.com
