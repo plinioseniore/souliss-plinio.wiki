@@ -1,9 +1,7 @@
-#summary General introduction to Interfaces
-
 # Introduction #
 
 The interfaces are piece of code that allow external software to gather data from Souliss' nodes, is intended to run over Gateway or Peer nodes.
-An interface that runs over a [Gateway Gateway] node with Persistance or !LastIn mode is able to provide data for the overall network, rather a Peer or a Gateway without Persistance or !LastIn can serve only the data that owns.
+An interface that runs over a [Gateway](Gateway) node with Persistance or LastIn mode is able to provide data for the overall network, rather a Peer or a Gateway without Persistance or LastIn can serve only the data that owns.
 
 # Setup #
 
@@ -31,4 +29,4 @@ Once activated, you need to use the relevant methods into the sketch. See detail
 
 ## Gateway Modes ##
 
-In order to serve data from the whole network the [Gateway Gateway] Persistance or !LastIn mode shall be enabled. Refer to the wiki page dedicated to the Interface of interest to identify the supported Gateway modes.
+In order to serve data from the whole network the [Gateway](Gateway) Persistance or LastIn mode shall be enabled. Refer to the wiki page dedicated to the Interface of interest to identify the supported Gateway modes.
