@@ -1,5 +1,3 @@
-#summary Radio range extender
-
 # Introduction #
 
 In this example we will look at a implementation of a Souliss network, where we have a set of nodes communicating via the RF24 radionetwork. We have a gateway that provides the interface to the Souliss network, this is the node that Souliss App communicates with.
@@ -19,13 +17,13 @@ The remote node is not in range of the gateway node, so therefore we will let it
 
 This gateway is capable of using dynamic joining of nodes. The nodes contains code to join the network.
 
-[https://lh4.googleusercontent.com/-WJhpj5PHo4k/U_24U3N_s1I/AAAAAAAABGk/IPy2DezKxMk/w640-h480-no/radio%2Brange%2Bextender.png]
+![](https://lh4.googleusercontent.com/-WJhpj5PHo4k/U_24U3N_s1I/AAAAAAAABGk/IPy2DezKxMk/w640-h480-no/radio%2Brange%2Bextender.png)
 
 Lets begin with the gateway node. 
 ## Gateway node: ##
 Sketch name is Souliss_gateway_dynamic.ino
-```C
 
+```C
 /*
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -182,7 +180,9 @@ You can mix statically defined nodes and dynamic nodes as you wish.
 The gateway is always node 0, so remote nodes begin at node 1, nodes has to be numbered without gaps.
 
 The sketch uses the insketch method where configuration is contained in the sketch, thus removing the need for modification of the conf/QuickCfg.h file.
+
 If you wish to use the conf/QuickCfg.h method then comment out the following lines:
+
 ```C
 //#include "bconf/inSketch.h" 
 //#define  BOARDTYPE_INSKETCH 
@@ -209,6 +209,7 @@ Now its time to add the nodes.
 
 ## Simple node on same subnet: ##
 A simple node on the same subnet as the gateway.
+
 Sketch name is Souliss_node_dynamic.ino
 ```C
 /*
@@ -331,6 +332,7 @@ void loop()
 ```
 
 The network addresses defined for this node are: 
+
 ```C
 #define network_address		0x6502        // Local address 
 #define network_my_subnet	0xFF00 
@@ -460,6 +462,7 @@ void loop() {
 }
 ```
 This node will act as a relay between the gateway and the remote node. In order to do this we have to define this as a special boardtype.
+
 ```C
 #define QC_BOARDTYPE				0x47 //	Arduino with Nordic nRF24L01 or nRF24L01+ as range extender
 
@@ -472,6 +475,7 @@ After uploading the sketch you will have a node with id#2.
 
 ## Remote node: ##
 Sketch name is Souliss_node_remote.ino
+
 ```C
 /*
  * This program is free software; you can redistribute it and/or modify
@@ -606,10 +610,11 @@ After uploading the sketch you will have a node with id#3.
 In the gateway remove the  Souliss_SetRemoteAddress calls in the setup routine.
 
 The code that is needed for this to work is this code in the examples:
+
 ```C
-		// Execute the code every 50 seconds 
-		if (!(phase_slow % 5)) { 
-			// This will enable this node to join the network dynamically, if the node already has joined then it does nothing. 
-			Souliss_JoinNetwork(); // Join network
+// Execute the code every 50 seconds 
+if (!(phase_slow % 5)) { 
+// This will enable this node to join the network dynamically, if the node already has joined then it does nothing. 
+Souliss_JoinNetwork(); // Join network
 ```
 If you have defined them in the gateway statically, then this code will do nothing. As this code is executed every 50 seconds in the example, you should be patient as the join process will take some time(up to 100 seconds).
