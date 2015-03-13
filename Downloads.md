@@ -2,7 +2,7 @@
 
 ## Souliss, networking framework for Arduino compatible boards ##
 
-The Souliss code is available as opensource and can be downloaded via [Google Driver folder](https://drive.google.com/a/souliss.net/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
+The Souliss code is available as opensource and can be downloaded via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
 
 *Description* | *Name* | *Link*
 ---|---|---
@@ -33,7 +33,7 @@ Stable custom release | [Download](https://drive.google.com/folderview?id#0BzyjH
 
 ## SoulissApp for Android ##
 
-The [AndroidApplication SoulissApp] code is available as opensource and can be downloaded via the [http://code.google.com/p/souliss/source/browse?repo#soulissapp Git Repository].
+The [SoulissApp] code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp).
 
 
 *Description* | *State* | *Link* 
