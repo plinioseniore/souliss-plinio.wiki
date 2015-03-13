@@ -1,8 +1,6 @@
-#summary Modbus Interface
-
 # Interact via Modbus #
 
-The Modbus [Interfaces interface] give access to data into the Souliss network via Modbus TCP/IP or RTU protocol. It support the [Gateway Persistance] mode, so a node running Modbus can collect data from others in the network and provide them through this interface.
+The Modbus [interface](Interfaces) give access to data into the Souliss network via Modbus TCP/IP or RTU protocol. It support the [Persistance](Gateway) mode, so a node running Modbus can collect data from others in the network and provide them through this interface.
 
 ## Application Programming Interface ##
 
@@ -58,7 +56,7 @@ The maximum addressing space is 0xFF so the MaCaco_NODES*MaCaco_SLOT should be l
 
 ## Configuration of the node for Modbus TCP or RTU ##
 
-While using the Modbus interface, the same sketch can run either in TCP/IP or RTU. If the [Gateway Persistance] mode is enabled, data collected from other nodes can be accessed via Modbus.
+While using the Modbus interface, the same sketch can run either in TCP/IP or RTU. If the [Persistance](Gateway) mode is enabled, data collected from other nodes can be accessed via Modbus.
 
 ```C
 /**************************************************************************/
@@ -84,13 +82,13 @@ gateway or peer nodes.
 
 The configuration depend on the master used, here is shown the Wintech ModbusScan that is a Modbus for Windows PC, any other master can be used.
 
-In case of Modbus TCP  the parameters to set are the [QuickConfiguration IP address] and the TCP port (by standard 502)
+In case of Modbus TCP  the parameters to set are the [IP address](QuickConfiguration ) and the TCP port (by standard 502)
 
-[https://lh4.googleusercontent.com/-H4WBI1vm9s0/UYVnNkBwmkI/AAAAAAAAAXU/Mv_0Q7a2p8E/s800/ModbusTCPConfig.png]
+![](https://lh4.googleusercontent.com/-H4WBI1vm9s0/UYVnNkBwmkI/AAAAAAAAAXU/Mv_0Q7a2p8E/s800/ModbusTCPConfig.png)
 
 In case of Modbus RTU shall be selected the COM port of the board, and the USART baudrate, parity and stop as in the picture.
 
-[https://lh3.googleusercontent.com/-GCBJolw_9tY/UYVnM1qWvDI/AAAAAAAAAXM/waIt6_7ZAdo/s800/ModbusRTUConfig.png]
+![](https://lh3.googleusercontent.com/-GCBJolw_9tY/UYVnM1qWvDI/AAAAAAAAAXM/waIt6_7ZAdo/s800/ModbusRTUConfig.png)
 
 ## Control two lights via Modbus ##
 
@@ -118,8 +116,8 @@ The state of the light is available in OUTPUT from register 0x0200 for 8 registe
 #define Souliss_T1n_OffCoil			0x00		// Output Feedback OFF
 ```
 
-[https://lh6.googleusercontent.com/-OUF5xUDJKWQ/UYVnM3BJUkI/AAAAAAAAAXI/AqQ44VaF9dA/s1200/ModbusHR.png]
+![](https://lh6.googleusercontent.com/-OUF5xUDJKWQ/UYVnM3BJUkI/AAAAAAAAAXI/AqQ44VaF9dA/s1200/ModbusHR.png)
 
 Data can be access as Coils or Discrete Inputs, in this case the values are shown as bits and commands shall be mapped in a bit-wise order. 
 
-[https://lh5.googleusercontent.com/-tn7CmZT4biQ/UYVnM4QgFZI/AAAAAAAAAXQ/2agN7jzx9ps/s1200/ModbusCL.png]
+![](https://lh5.googleusercontent.com/-tn7CmZT4biQ/UYVnM4QgFZI/AAAAAAAAAXQ/2agN7jzx9ps/s1200/ModbusCL.png)
