@@ -20,13 +20,16 @@ As legacy option you can download an older release, please note by default no su
 
 *Description* | *State* | *Link* 
 ---|---|---
-Stable release | Previous than actual | [https://drive.google.com/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#sharing#list Download]
+Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp#sharing#list)
 
 ### Custom Release ###
 
 As general approach custom release is a reduced Souliss that fits only a subset of needs, for example to support a single type of hardware. These are generally older than the last stable release.
 
-Stable custom release | [https://drive.google.com/folderview?id#0BzyjHRwlzov4Ul9PTl9mcFhYOHc&usp#sharing#list Download]
+
+*Description* | *Link* 
+---|---
+Stable custom release | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4Ul9PTl9mcFhYOHc&usp#sharing#list)
 
 ## SoulissApp for Android ##
 
@@ -35,8 +38,8 @@ The [AndroidApplication SoulissApp] code is available as opensource and can be d
 
 *Description* | *State* | *Link* 
 ---|---|---
-Stable release | Actual from !PlayStore | [https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market Download]
-Stable release | Previous than actual | [https://drive.google.com/folderview?id#0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp#sharing#list Download]
+Stable release | Actual from !PlayStore | [Download](https://play.google.com/store/apps/details?id#it.angelic.soulissclient Google Play market)
+Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp#sharing#list)
 
 ## openHAB Binding for Souliss ##
 
@@ -59,6 +62,6 @@ In order to make the use of Souliss simple user community tools are shared
 
 The Configuration Tools build sample configuration code for Souliss, refer to the compatibility note for details.
 
-*Tool Description* | *Name* | *Compatibility* | 
----|---|---
+*Tool Description* | *Name* | *Compatibility* | *Link*
+---|---|---|---
 Automatic sketch generator | !NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id#0BzyjHRwlzov4OHpxdGRjSzlULTA&usp#sharing&tid#0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
