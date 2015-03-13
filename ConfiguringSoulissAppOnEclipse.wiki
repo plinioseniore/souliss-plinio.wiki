@@ -1,0 +1,13 @@
+#summary howto compile and build app from source
+
+== Build SoulissApp from source ==
+
+It is quite easy to have [AndroidApplication SoulissApp] compiled on your computer. Basically, you need a IDE (either Eclipse or the Android studio), the basic android library/tools and then git clone the project. If you already know android development, you are just fine. If not, please refer to http://developer.android.com/index.html to get started.
+
+The app also needs [http://actionbarsherlock.com/usage.html ActionBarSherlock] to be compiled, be sure to *import the project as a library*.
+
+After the git clone ({{{git clone https://yourUsername@code.google.com/p/souliss.soulissapp/}}}) you'll probably need to fix _classpath_ and _project.properties_ since these are specific of your setup.
+
+Once adjusted, you should be able to compile the app and upload it on your device.
+
+Flavio made a good [https://www.youtube.com/watch?v=cmSAF1rbZP8 video] tutorial that can be helpful.

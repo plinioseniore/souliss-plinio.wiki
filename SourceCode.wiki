@@ -1,0 +1,23 @@
+#summary Get SourceCode
+
+= Introduction =
+
+All the activities behind Souliss are shared and you can get the source code according to GNU GPLv3 license, or asking for a re-licensing is you want to include Souliss in your commercial product.
+
+As any open-source project [Contribute contribution] are always appreciated and in some cases may be mandatory according to the license.
+
+== Get the Source Code ==
+
+The code is shared through Git, a distributed version control system and you can get it from the following links.
+
+|| Repository || ||
+|| Souliss for AVRs || [http://code.google.com/p/souliss/source/browse?repo=default#git%2FSouliss Souliss Git] ||
+|| !SoulissApp for Android || [http://code.google.com/p/souliss/source/browse?repo=soulissapp SoulissApp Git] ||
+|| Souliss binding for openHAB ||[https://code.google.com/p/souliss/source/checkout?repo=bindingopenhab openHAB Binding Git] ||
+|| Souliss Wiki || [http://code.google.com/p/souliss/source/browse?repo=wiki Wiki Git] ||
+
+If you want to get notification for changes to the source code subscribe the [https://groups.google.com/forum/?fromgroups#!forum/souliss-gittrack Git Tracking Mailing List]
+
+==== Download the Source Code ===
+
+For people that are not familiar with Git a direct download is also available from the same link as above.
