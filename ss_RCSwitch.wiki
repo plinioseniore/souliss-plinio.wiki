@@ -33,7 +33,7 @@ This code is based on [Souliss_ex02_FiatLux] example and just adds some code to 
 
 Define an RCSwitch object, this will be used to send control frames to the sockets
 
-{{{
+```C
 #include <RCSwitch.h>
 
 RCSwitch mySwitch = RCSwitch();
@@ -47,11 +47,11 @@ void Souliss_RcDigOut(U8 code1, U8 code2, U8 value, U8 *memory_map, U8 slot)
 	else
 		mySwitch.switchOff(code1, code2);
 }
-}}}
+```
 
 In the _setup()_ is declared the pin where the transmitter is connected
 
-{{{
+```C
 void setup() 
 {
 
@@ -60,17 +60,17 @@ void setup()
 // Declare the pin where the transmitter is connected
 mySwitch.enableTransmit(7);
 }
-}}}
+```
 
 In the _loop()_ if there is a new event (data change) a command is sent out
 
-{{{
+```C
 // Send an output to the socket if there is a data change
 if(data_changed) {
 	Souliss_RcDigOut1(1, 1, Souliss_T1n_Coil, memory_map, LIGHT1_NODE1);	
 	Souliss_RcDigOut2(1, 2, Souliss_T1n_Coil, memory_map, LIGHT2_NODE1);
 }
-}}}
+```
 
 These socket are preatty cheap piece of hardware and doesn't support any readback. So, Souliss cannot read the state of the RF socket but knows the last command that was sent out. This means that you can no longer use the old-fashion remote control, because Souliss will not be notified of the change in the state of the socket.
 
@@ -80,7 +80,7 @@ So, the code send out periodically a command to align the socket. This will guar
 
 Following the complete code, you can run it directly
 
-{{{
+```C
 /**************************************************************************
 Souliss - Fiat Lux mods for RCSwitch
 	
@@ -261,4 +261,4 @@ void loop()
 		}
 	}		
 } 
-}}}
+```

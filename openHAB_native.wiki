@@ -35,7 +35,7 @@ The openHAB binding isn't able to locate your Souliss gateway as [AndroidApplica
 Edit *.\openhab\configurations\openhab.cfg*
 
 Add at the bottom:
-{{{
+```C
 ################################ Souliss Binding ##########################################
 #
 # Souliss  
@@ -59,7 +59,7 @@ souliss:SEND_MIN_DELAY=100
 souliss:SECURE_SEND_TIMEOUT_TO_REQUEUE=5000
 souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 ###########################################################################################
-}}}
+```
 
 The following parameters need to be changed:
 
@@ -81,7 +81,7 @@ Edit *.\openhab\configurations\items\defaultSitemap.items*
 
 define your own items and add to the end of each line of definition
 
-   {{{ {souliss=<Typical>:<nodeID>:<slot>:[<bit>]} }}}
+   ```C {souliss=<Typical>:<nodeID>:<slot>:[<bit>]} ```
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
@@ -92,7 +92,7 @@ where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99
 
 An example of the *.items* configuration files is below, consider that openHAB has its own syntax for the configuration files.
 
-{{{
+```C
 Switch LuceSogg	"LuceSogg" (GF_Soggiorno, TechnicView_Node0) {souliss="T11:0:6", autoupdate=false}
 
 Number Temperature_GF_Soggiorno "Temperatura Soggiorno [%.1f °C]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss="T52:0:0", autoupdate=false}
@@ -110,7 +110,7 @@ Contact C2 "BIT 3" (GF_Soggiorno, TechnicView_Node3) {souliss="T1A:3:5:2"}
 Contact C3 "BIT 4" (GF_Soggiorno, TechnicView_Node3) {souliss="T1A:3:5:3"}
 
 Color  RGB_Led_Strip_1 "RGB Led Strip 1" <slider> (GF_Soggiorno)  {souliss="T16:0:2", autoupdate=false}
-}}}
+```
 
 === Service Typicals  ===
 
@@ -118,18 +118,18 @@ In order to track the health and timestamps two service Typicals has been introd
 
 Use them as :
 
-{{{
+```C
 {souliss="D98:<nodeNumber>:998"}
 {souliss="D99:<nodeNumber>:999"}
-}}}
+```
 
 Example:
 
-{{{
+```C
 Number HEALTH_Nodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D98:0:998"}
 
 String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
-}}}
+```
 
 === Download Binding Java Binary File ===
 

@@ -24,7 +24,7 @@ This gateway is capable of using dynamic joining of nodes. The nodes contains co
 Lets begin with the gateway node. 
 == Gateway node: ==
 Sketch name is Souliss_gateway_dynamic.ino
-{{{
+```C
 
 /*
  * This program is free software; you can redistribute it and/or modify
@@ -171,7 +171,7 @@ void loop()
 	}
 }
 
-}}}
+```
 
 A Souliss network needs a gateway node, this node keeps track of other nodes and acts as a gateway for interaction via interfaces, like the Souliss App or the http interface.
 It is therefore practical to have this node defined as both gateway and a bridge between different interfaces.
@@ -183,7 +183,7 @@ The gateway is always node 0, so remote nodes begin at node 1, nodes has to be n
 
 The sketch uses the insketch method where configuration is contained in the sketch, thus removing the need for modification of the conf/QuickCfg.h file.
 If you wish to use the conf/QuickCfg.h method then comment out the following lines:
-{{{
+```C
 //#include "bconf/inSketch.h" 
 //#define  BOARDTYPE_INSKETCH 
 //#define  QC_BOARDTYPE  0x44      // Arduino with Ethernet Shield and  Nordic nRF24L01 or nRF24L01+ 
@@ -191,17 +191,17 @@ If you wish to use the conf/QuickCfg.h method then comment out the following lin
 //#define  QC_GATEWAYTYPE  0x01    // Define board as gateway with data persistance 
 //#define  MAC_INSKETCH 
 //const uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01}; // mac address
-}}}
+```
 
 If you are not using the insketch method, then you will have to modify the conf/QuickCfg.h file, setting the options globally for all nodes. 
 
 The network addresses defined for the gateway are: 
-{{{
+```C
 #define eth_bridge	        0x0010  // Local ethernet address base + this gives 192.168.1.16 
 #define rf24_bridge             0x6501  // RF24 address on this node must be 0x6501 to bridge interfaces 
 #define	 network_my_subnet      0xFF00 
 #define network_my_supern	0x0000  //Means that this node will handle all packets
-}}}
+```
 
 After uploading the sketch you will have a gateway with an ip address of 192.168.1.16.
 
@@ -210,7 +210,7 @@ Now its time to add the nodes.
 == Simple node on same subnet: ==
 A simple node on the same subnet as the gateway.
 Sketch name is Souliss_node_dynamic.ino
-{{{
+```C
 /*
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -328,19 +328,19 @@ void loop()
 		}
 	}
 }
-}}}
+```
 
 The network addresses defined for this node are: 
-{{{
+```C
 #define network_address		0x6502        // Local address 
 #define network_my_subnet	0xFF00 
 #define network_my_supern	0x6501        // RF24 gateway address , same subnet
-}}}
+```
 After uploading the sketch you will have a node with id=1.
 
 == Range extender node: ==
 Sketch name is Souliss_range_extender.ino
-{{{
+```C
 /*
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -458,21 +458,21 @@ void loop() {
 		}
 	}
 }
-}}}
+```
 This node will act as a relay between the gateway and the remote node. In order to do this we have to define this as a special boardtype.
-{{{
+```C
 #define QC_BOARDTYPE				0x47 //	Arduino with Nordic nRF24L01 or nRF24L01+ as range extender
 
 The network addresses defined for this node are: 
 #define network_address			0x6601      // Local address must be the first address in the subnet to act as a range extender
 #define network_my_subnet		0xFF00 
 #define network_my_supern		0x6501      // RF24 gateway address 
-}}}
+```
 After uploading the sketch you will have a node with id=2.
 
 == Remote node: ==
 Sketch name is Souliss_node_remote.ino
-{{{
+```C
 /*
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -590,15 +590,15 @@ void loop()
 		}
 	}
 }
-}}}
+```
 This node is the remote node that communicate via the range extender node.
 
 The network addresses defined for this node are: 
-{{{
+```C
 #define network_address		0x6602        // Local address 
 #define network_my_subnet	0xFF00 
 #define network_my_supern	0x6601        // RF24 address of range extender/supernode.
-}}}
+```
 After uploading the sketch you will have a node with id=3.
 
 
@@ -606,10 +606,10 @@ After uploading the sketch you will have a node with id=3.
 In the gateway remove the  Souliss_SetRemoteAddress calls in the setup routine.
 
 The code that is needed for this to work is this code in the examples:
-{{{
+```C
 		// Execute the code every 50 seconds 
 		if (!(phase_slow % 5)) { 
 			// This will enable this node to join the network dynamically, if the node already has joined then it does nothing. 
 			Souliss_JoinNetwork(); // Join network
-}}}
+```
 If you have defined them in the gateway statically, then this code will do nothing. As this code is executed every 50 seconds in the example, you should be patient as the join process will take some time(up to 100 seconds).

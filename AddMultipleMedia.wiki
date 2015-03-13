@@ -13,15 +13,15 @@ The most often used case is the bridge to the user interface, is the case of a n
 In this case you just need to define multiple address for this node and select the proper compiling options.
 
 The _!SetAddress_ shall be used many times as the number of interfaces that needs to be used.
-{{{
+```C
 void Souliss_SetAddress(U16 addr, U16 subnetmask, U16 mysupernode);
-}}}
+```
 
 An example with Ethernet and USART node will result in,
-{{{
+```C
 Souliss_SetAddress(0x0011, 0xFF00, 0x0000);  // Ethernet
 Souliss_SetAddress(0xCE01, 0xFF00, 0x0000);  // USART
-}}}
+```
 
 Note that address are restricted as per following table, more details are available [SupportedNetworkArchitecture Supported Network Architectures],
 || Media || Range Start ||  Range End ||
@@ -48,28 +48,28 @@ Your goal is to send a frame from the USART only to the Ethernet only node (or v
 The setup of the gateway node is same as previous one, but you have to ensure that VNET_SUPERNODE option is active. This is done automatically if your are using QuickConfiguration, otherwise you have to care manually about.
 
 In the Ethernet node the init will looks like the following, resulting in a node with 0x0012 address that will bridge data through 0x0011 (the bridge) node,
-{{{
+```C
 Souliss_SetAddress(0x0012, 0xFF00, 0x0011);  // Ethernet
-}}}
+```
 
 In the USART one similar the bridged is address on the USART side,
-{{{
+```C
 Souliss_SetAddress(0xCE02, 0xFF00, 0xCE01);  // Ethernet
-}}}
+```
 
 At this time, a code like this on the USART side will turn the light on the slot _LIGHT_SLOT_ON_ETHERNET_NODE_ assigned on the Ethernet node.
-{{{
+```C
 Souliss_RemoteInput(0x012, _LIGHT_SLOT_ON_ETHERNET_NODE_, Souliss_T1n_OnCmd);
-}}}
+```
 
 == Multi-hop routing configuration ==
 
 The previous cases address cases where data shall move over no more than one bridging node, in that case the framework is able to transfer data without additional instruction.
 
 In some cases you may have more than one hop between nodes and this require an additional configuration. Basically the node itself doesn't know the communication path, so this shall be specified manually using
-{{{
+```C
 U8 vNet_SetRoutingTable(U16 dest_path, U16 src_path, U8 index)
-}}}
+```
 where the _src_path_ is the subnet to be reached and _dest_path_ is the node to route the frame.
 
 Lets consider to have three nodes as before, but the gateway is not the Ethernet only node

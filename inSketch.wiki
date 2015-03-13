@@ -30,7 +30,7 @@ The _MAC_ADDRESS_ is generally not defined in Souliss, because assigned as _loca
 
 In order to define a parameter as inSketch, is required to _#define_ an identification key as shown below:
 
-{{{
+```C
 #define  BOARDTYPE_INSKETCH
 #define  QC_BOARDTYPE  0x03      // Arduino Ethernet
 
@@ -47,48 +47,48 @@ const uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
 void setup() {
 ... 
 
-}}}
+```
 
 Note that the identification keys must be declared before the includes. As default the following statement define BOARDTYPE_INSKETCH, GATEWAYTYPE_INSKETCH and INTERFACE_INSKETCH into your sketch.
-{{{
+```C
 #include "bconf/inSketch.h"
-}}}
+```
 
 So your code will look like
-{{{
+```C
 #include "bconf/inSketch.h"
 #define	QC_BOARDTYPE    0x04	// Arduino with Ethernet Shield (W5100)
 #define	QC_GATEWAYTYPE	0x02	// Gateway and Data Persistance
 #define	QC_INTERFACE	0x02	// openHAB HTTP XML Interface
-}}}
+```
 
 == Add more parameters to inSketch ==
 
 If you would add more parameters to inSketch you need to identify that one into the relevant configuration file and use the statement to remove it at compilation time
-{{{
+```C
 #ifndef(_parametername_INSKETCH_)
 ...
 #endif
-}}}
+```
 
 So, if in the sketch is introduced a general #define _parametername_INSKETCH_ that parameter will be excluded from the configuration file, and so can be added directly into the skech.
 
 As example, if you would move to inSketch the VNET_DEBUG parameter from vNetCfg.h is just required to change is as:
 
-{{{
+```C
 #ifndef VNET_DEBUG_INSKETCH
 #  define VNET_DEBUG  0
 #endif
-}}}
+```
 
 So, including in the sketch
-{{{
+```C
 #define  VNET_DEBUG_INSKETCH
-}}}
+```
 
 the _#define_ from vNetCfg.h is automatically excluded and in the sketch you can define
-{{{
+```C
 #  define VNET_DEBUG  1
-}}}
+```
 
 to enable the debug.

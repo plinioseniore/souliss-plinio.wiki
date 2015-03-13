@@ -12,16 +12,16 @@
  * Create an account on http://www.emoncms.org ;
  * Log in with your account ;
  * You can create needed inputs for your Souliss devices using the following URL on a browser: 
-{{{
+```C
  emoncms.org/input/post.json?node=0&json={INPUT_NAME:0}
-}}}
+```
 
  These are some example:
 
-{{{
+```C
  emoncms.org/input/post.json?node=0&json={temp_node0:0}
  emoncms.org/input/post.json?node=0&json={humidity_node0:0}
-}}}
+```
 
  If the commands are correctly executed an *Ok* should appear on the windows browser;
  * On the Emoncms "Input" tab the inputs created before should be visible (see the following screenshot);

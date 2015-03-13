@@ -62,10 +62,10 @@ The Typicals are grouped in 5 collection
 As per [DataStructure Data Structure] each logics (Typicals) is associated to a slot (one or more than one) from where it gets the inputs value and set the output ones.
 
 As general syntax is only required to specify the slot,
-{{{
+```C
 Set_T16(slot)	
 Logic_T16(slot)
-}}}
+```
 
 The !Logic_T16 when executed will read input data from the relevant input _slot_ number and will place the result on the relevant output _slot_ number.
 Send a command to a logic on _slot_ means write on the relevant input slot using the [SoulissAPI] like _!DigIn_, _!DigInHold_ and others.

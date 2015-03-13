@@ -34,7 +34,7 @@ From the user point of view there is no change in the code, you can move the sam
 
 The Quick Configuration mode give that opportunity in a simple way, edit (is suggested Notepad++) conf/!QuickCfg.h according to the information included into the example:
 
-{{{
+```C
 	CONFIGURATION IS MANDATORY BEFORE COMPILING
 	Before compiling this code, is mandatory the configuration of the framework
 	this ensure the use of proper drivers based functionalities and requested
@@ -61,7 +61,7 @@ The Quick Configuration mode give that opportunity in a simple way, edit (is sug
 		QuickCfg.h			const uint8_t DEFAULT_BASEIPADDRESS[] = {...}
 		QuickCfg.h			const uint8_t DEFAULT_SUBMASK[]       = {...}
 		QuickCfg.h			const uint8_t DEFAULT_GATEWAY[]       = {...}
-}}}
+```
 
 
 As you can see there are three type of boards that runs this code: Arduino Ethernet (W5100), Arduino with Ethernet Shield (W5100) and Arduino with ENC28J60 Ethernet Shield for each of them there is an hex value that shall be included in the !QuickCfg.h file in the define for QC_BOARDTYPE.
@@ -76,18 +76,18 @@ Details on the IP configuration are available [here]
 
 In the example there is a lot of code that is recurrent in all the examples, the most important are the followings:
 
-{{{
+```C
 // network addresses
 #define network_address_1	0x0011 			// 0x0011 is equal to 17 in decimal
 #define network_my_subnet	0xFF00
 #define network_my_supern	0x0000
-}}}
+```
 
 The code above define the vNet address (that for an Ethernet node is related to the IP address) and the subnetmask.
 
 In the setup()
 
-{{{
+```C
 	// Setup the network configuration
 	//
 	//	The vNet address is 11(hex) that is 17(dec), so the IP address is
@@ -105,7 +105,7 @@ In the setup()
 	// Define inputs, outputs pins
 	pinMode(2, INPUT);					// Hardware pulldown required
 	pinMode(9, OUTPUT);					// Power the LED
-}}}
+```
 
 The vNet address is set and is declated as !LocalAddress, the !LocalAddress inform the framework on how many nodes are expected in the network. In this case we have just one node, so looks no so meaningful, but next example will clarify that.
 
@@ -119,7 +119,7 @@ Then there are the pinMode to attach the pushbutton and the LED, of cource if we
 
 In the loop() :
 
-{{{
+```C
 		// Execute the code every 3 time_base_fast		
 		if (!(phase_fast % 3))
 		{
@@ -132,21 +132,21 @@ In the loop() :
 			// Use Pin9 as output to power the LED
 			Souliss_DigOut(9, Souliss_T1n_Coil, memory_map, LEDLOGICNO);	
 		} 
-}}}
+```
 
 
 Every three times we excetute a read of the input with !Souliss_DigIn(2, !Souliss_T1n_ToogleCmd, memory_map, LEDLOGICNO), then we execute the logic !Souliss_Logic_T11(memory_map, LEDLOGICNO, &data_changed) and write the result in to the output pin !Souliss_DigOut(9, Souliss_T1n_Coil, memory_map, LEDLOGICNO).
 
 The logic itself define if the LED shall be turned ON/OFF or timed, based on the inputs. The Android application or any other gateway interface can write directly into the logic, so in this stage you don't see any input from Android in the code, but you can use the application to control the LED.
 
-{{{
+```C
 		// Execute the code every 5 time_base_fast		  
 		if (!(phase_fast % 5))
 		{   
 			// Retreive data from the communication channel
 			Souliss_CommunicationData(memory_map, &data_changed);
 		}
-}}}
+```
 
 Then every five times we process the communication data, so every data that is coming on the media (Ethernet in this case), so is here that come in the Android or any other gateway (not used in this example). From the user point of view there is no action, the framework handle automatically inputs from the Ethernet interface and process those data accordingly.
 

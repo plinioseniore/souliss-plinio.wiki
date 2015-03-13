@@ -10,7 +10,7 @@ Generally the Gateway is used only for the user interfaces that in this way get 
 
 The Gateway functionality can be selected into the QuickConfiguration file using one of the following options
 
-{{{
+```C
 /**************************************************************************/
 /*!
 Select the requested gateway type (if needed), a gateway node collects
@@ -30,7 +30,7 @@ external interfaces.
 #if(QC_ENABLE && defined(GATEWAYTYPE_INSKETCH))	
   #	define	QC_GATEWAYTYPE			0x00
 #endif
-}}}
+```
 
 A Gateway selected node (0x01) is able to collect data from other nodes via !MaCaco on an event basis, data aren't store and just goes though the Gateway to the !MaCaco user interfaces (like [AndroidApplication SoulissApp]) that have subscribed it.
 To store locally data from other nodes and serve them through the interfaces use Persistence and !LastIn mode, otherwise only data owned by the node are available.
@@ -44,9 +44,9 @@ The Persistance Mode is a functionality available for Gateway nodes that makes t
 If the Persistence Mode is active, the static use of RAM will increase drastically according to the number of NODES and SLOT configured in your network. 
 
 As rule the increase of RAM can be calculated as
-{{{
+```C
 _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
-}}}
+```
 
 || (Nodes, Slot) || Increase in RAM ||
 || 30, 35 || 1500 bytes ||
@@ -66,12 +66,12 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 
 If you are running Souliss Alpha 6 or lower you need to add manually the following _defines_ at top of your sketch.
 
-{{{
+```C
 #define	pTYP			MaCaco_P_TYP_s
 #define	pOUT			MaCaco_P_OUT_s
 #define	pTypical(node,slot)	memory_map[pTYP+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 #define	pOutput(node,slot)	memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
-}}}
+```
 
 = !LastIn Mode =
 
@@ -80,9 +80,9 @@ The !LastIn Mode is a functionality available on Gateway nodes that store the la
 Using the !LastIn Mode there is a lower RAM usage if compared to Persistance one
 
 As rule the increase of RAM can be calculated as
-{{{
+```C
 _increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
-}}}
+```
 
 As per default configuration the number of data frames stored (!MaCaco_L_BUFSIZE) is set at value 3.
 

@@ -37,11 +37,11 @@ Now that you have Git installed, you can create your clone from the [https://cod
 
 It asks few information to fill in and you will get your online repository, move to Source and then Checkout. 
 
-{{{https://code.google.com/r/yourname-yourclonename/source/checkout}}}
+```Chttps://code.google.com/r/yourname-yourclonename/source/checkout```
 
 You can now create your local clone using the _Git Clone_ function from !TortoiseGit and passing it the url of your repository, 
 
-{{{https://code.google.com/r/yourname-yourclonename/}}}
+```Chttps://code.google.com/r/yourname-yourclonename/```
 
 === Create your own Branch ===
 

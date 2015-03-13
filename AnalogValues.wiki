@@ -10,13 +10,13 @@ The AVR math libs doesn't support half-precision floating point, so all math ope
 
 Read a value from an analog pin and store it directly into the node can be done through _Souliss_!AnalogIn_ method, this read the analog input, convert and store it directly. The _scaling_ and _bias_ allow to convert the value as:
 
-{{{
+```C
 storedvalue = (readvalue * scaling) + bias
-}}}
+```
 
-{{{
+```C
 void Souliss_AnalogIn(U8 pin, U8 *memory_map, U8 slot, float scaling, float bias)
-}}}
+```
 
 Once you have stored this value, you need to process it using a relevant analog [Typicals], like T51.
 
@@ -24,9 +24,9 @@ Once you have stored this value, you need to process it using a relevant analog 
 
 If you need to perform maths, read the analog value using _analogRead()_ from Processing/Arduino and then import the value using
 
-{{{
+```C
 void Souliss_ImportAnalog(U8* memory_map, U8 slot, float* analogvalue)
-}}}
+```
 
 == Send a analog value between nodes ==
 
@@ -34,14 +34,14 @@ Analog values shall be transferred as half-precision floating point, use _Soulis
 
 Use 
 
-{{{
+```C
 U8 Souliss_RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof)
-}}}
+```
 
 === An example ===
 
 The following line of code send the analog value every time that is executed,
 
-{{{
+```C
 Souliss_RemoteInputs(dst_addr, dst_slot, &memory_map[OUT+src_slot], 2);
-}}}
+```

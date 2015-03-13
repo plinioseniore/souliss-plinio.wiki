@@ -9,7 +9,7 @@ An interface that runs over a [Gateway Gateway] node with Persistance or !LastIn
 
 Generally the available Interface are listed in the QuickConfiguration and has only an Init and a Process method
 
-{{{
+```C
 /**********************************************************************/
 /*!
 Select the interfaces for data retrieving, those can be used  either on gateway or peer nodes.
@@ -25,7 +25,7 @@ Value
 #if(QC_ENABLE && !defined(INTERFACE_INSKETCH))
 #define	QC_INTERFACE   0x00
 #endif
-}}}
+```
 
 Once activated, you need to use the relevant methods into the sketch. See details in the wiki pages dedicated to each interface.
 

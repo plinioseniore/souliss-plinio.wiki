@@ -10,18 +10,18 @@ A JSON Server over HTTP is used to expose Souliss data for exernal application o
 
 At startup, an user interface or an external application can use the an *HTTP GET /structure?all* request to have a full list of nodes and relevant devices, including their actual state. All values are considered as ASCII and can contain either discrete states or analog values.
 
-{{{
+```C
 ({"id" : [{"hlt" : "255", “ndesc” : “this node description”, "slot" : [{ "typ" : "12", "val" : "1", “ddesc” : “this device description”},{ "typ" : "12", "val" : "1", “ddesc” : “this device description”},{ "typ" : "11", "val" : "0", “ddesc” : “this device description”},{ "typ" : "0", "val" : "0", “ddesc” : “this device description”},{ "typ" : "0", "val" : "0", “ddesc” : “this device description”},{ "typ" : "51", "val" : "26.6 °C",“ddesc” : “this device description”},{ "typ" : "0", "val" : "0", “ddesc” : “this device description”},{ "typ" : "0", "val" : "0", “ddesc” : “this device description”}]}]}) 
-}}}
+```
 
 Using a JSON parser this string will be recognized as an array, data can be processed as:
 
 || Description || Data path ||
-|| Communication healty for ID n ||{{{ json_array.id[n].hlt}}} ||
-|| Node description ID n ||{{{ json_array.id[n].ndesc}}} ||
-|| Typical for ID n and SLOT m || {{{json_array.id[n].slot[m].typ}}} ||
-|| Value for ID n and SLOT m || {{{json_array.id[n].slot[m].val}}} ||
-|| Device description for ID n and SLOT m || {{{json_array.id[n].slot[m].ddesc}}} ||
+|| Communication healty for ID n ||```C json_array.id[n].hlt``` ||
+|| Node description ID n ||```C json_array.id[n].ndesc``` ||
+|| Typical for ID n and SLOT m || ```Cjson_array.id[n].slot[m].typ``` ||
+|| Value for ID n and SLOT m || ```Cjson_array.id[n].slot[m].val``` ||
+|| Device description for ID n and SLOT m || ```Cjson_array.id[n].slot[m].ddesc``` ||
 
 For each node is available a list of Typicals, that describe with a number the device type (light, LED, Air Conditioner, …), the user interface shall use an hard-coded mapping between Typicals and meaning of value (val) to be used to dynamically setup the user interface (available commands and state, description).
 
@@ -29,16 +29,16 @@ For each node is available a list of Typicals, that describe with a number the d
 
 After the startup, the user interface or an external application shall periodically request fresh data in order to show the proper state of devices. Using an *HTTP GET /status?all* request only the live data are passed to the user interface. 
 
-{{{
+```C
 ({"id" : [{"hlt" : "255", "slot" : [{ "typ" : "12", "val" : "1"},{ "typ" : "12", "val" : "1"},{ "typ" : "11", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"}]}]}) 
-}}}
+```
 
 Using a JSON parser this string will be recognized as an array, data can be processed as:
 
 || Description || Data path ||
-|| Communication healty for ID n ||{{{ json_array.id[n].hlt}}} ||
-|| Typical for ID n and SLOT m || {{{json_array.id[n].slot[m].typ}}} ||
-|| Value for ID n and SLOT m || {{{json_array.id[n].slot[m].val}}} ||
+|| Communication healty for ID n ||```C json_array.id[n].hlt``` ||
+|| Typical for ID n and SLOT m || ```Cjson_array.id[n].slot[m].typ``` ||
+|| Value for ID n and SLOT m || ```Cjson_array.id[n].slot[m].val``` ||
 
 A request for specific devices can be achieved using instead of *?all* parameter the coordinates (id and slot) of the device as *?id=n_id&slot=n_slot*.
 
@@ -46,15 +46,15 @@ A request for specific devices can be achieved using instead of *?all* parameter
 
 An user interface can request a single shot stream of data to be displayed on a graph chart using an *HTTP GET /graph?id=n_id&slot=n_slot&sdate=yyyymmdd&edate=yyyymmdd*, the JSON server will return 
 
-{{{
+```C
 ({”stream" : [{"sdate" : "yyyymmdd", "engunit" : "°C", "vals" : [{ "time" : "hh:mm", "val" : "16.3"},{ "time" : "hh:mm", "val" : "18,3"},{ "time" : "hh:mm", "val" : "21.8"},{ "time" : "hh:mm", "val" : "20.1"},{ "time" : "hh:mm", "val" : "20.1"}]}]}) 
-}}}
+```
 
 If the Starting Date (sdate) and End Date (edate) hasn't the day parameter *sdate=yyyymm&edate=yyyymm* the data will be the average over the months as per following JSON reply.
 
-{{{
+```C
 ({”stream" : [{"sdate" : "yyyy", "engunit" : "°C", "vals" : [{ "month" : "mm", "val" : "16.3"},{ "month" : "mm", "val" : "18,3"},{ "month" : "mm", "val" : "21.8"},{"month" : "mm", "val" : "20.1"},{"month" : "mm", "val" : "20.1"}]}]}) 
-}}}
+```
 
 == Send Command ==
 

@@ -16,14 +16,14 @@ To connect the Olimex's boards refer to [OlimexSupport] not all the wires of the
 
 In the description of the example are listed the Modbus registers used
 
-{{{
+```C
 Modbus Map (Register, Functional Code)
 	- Light 1 ON/OFF  Request at (R 0x00 - 0001, FC 0x01, 0x05) or (R 0x00 - 0001, FC 0x02)	
 	- Light 2 ON/OFF  Request at (R 0x08 - 0009, FC 0x01, 0x05) or (R 0x08 - 0009, FC 0x02)	
 		
 	- Light 1 State at (R 0x2000 - 8193, FC 0x01) or (R 0x2000 - 8193, FC 0x02)
 	- Light 2 State at (R 0x2008 - 8201, FC 0x01) or (R 0x2008 - 8201, FC 0x02)
-}}}
+```
 
 As important note, in the code isn't specified witch are the registers, those are automatically assigned based on the slot where the relevant logic is assigned.
 

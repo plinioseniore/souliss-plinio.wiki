@@ -12,20 +12,20 @@ The *Peer* is a node use only the USART controller connected to a Ciseco radio a
 
 For each communication interface an address in the relevant address range shall be assigned, refer to the [SupportedNetworkArchitecture supported network architectures], so the gateway node will have two address and the peer only one.
 
-{{{
+```C
 As example consider to define the following addresses
 // Define the network configuration
 #define eth_address	0x0011	// Ethernet Address for Gateway
 #define usart_address	0xCE01	// USART Address for Gateway
 #define remote_address	0xCE02	// USART Address for Peer
-}}}
+```
 
 The address are in two different subnets the 0x00nn for Ethernet and 0xCEnn for USART. The address specified in the gateway will looks like:
 
-{{{
+```C
 Souliss_SetAddress(eth_address, ..., ...);		
 Souliss_SetAddress(usart_address, ..., ...);
-}}}
+```
 
 The framework is programmed to use the USART as common interface between the two nodes. Using an USART to Wireless module (not only the Ciseco ones) nodes will go wirelessly without any additional action
 
@@ -86,7 +86,7 @@ Let's take a look over the sketches.
 
 On the *Gateway* you may upload something like this:
 
-{{{
+```C
 
 #define  BOARDTYPE_INSKETCH
 #define  QC_BOARDTYPE			0x41    //Arduino Ethernet (or Ethernet Shield) with USART 
@@ -134,11 +134,11 @@ void loop()
 ......
 
 }
-}}}
+```
 
 On the *Peer* you may upload something like this:
 
-{{{
+```C
 
 #define  BOARDTYPE_INSKETCH
 #define  QC_BOARDTYPE		0x43    //0x43 Arduino with USART
@@ -184,4 +184,4 @@ void loop()
 
 }
 
-}}}
+```

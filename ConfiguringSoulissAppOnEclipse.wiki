@@ -6,7 +6,7 @@ It is quite easy to have [AndroidApplication SoulissApp] compiled on your comput
 
 The app also needs [http://actionbarsherlock.com/usage.html ActionBarSherlock] to be compiled, be sure to *import the project as a library*.
 
-After the git clone ({{{git clone https://yourUsername@code.google.com/p/souliss.soulissapp/}}}) you'll probably need to fix _classpath_ and _project.properties_ since these are specific of your setup.
+After the git clone (```Cgit clone https://yourUsername@code.google.com/p/souliss.soulissapp/```) you'll probably need to fix _classpath_ and _project.properties_ since these are specific of your setup.
 
 Once adjusted, you should be able to compile the app and upload it on your device.
 

@@ -38,7 +38,7 @@ The code is pretty similar to previous examples, lets have a look to the differe
 
 === Node 1 ===
 
-{{{
+```C
        #define LIGHT1_NODE1		0			 
        #define LIGHT2_NODE1		1			 
        #define LIGHT1_NODE2		0			 
@@ -47,13 +47,13 @@ The code is pretty similar to previous examples, lets have a look to the differe
 	// Set the typical logic to handle the lights
 	Souliss_SetT11(memory_map, LIGHT1_NODE1);
 	Souliss_SetT11(memory_map, LIGHT2_NODE1);
-}}}
+```
 
 The T11 logic is declared two times, that is because we are planning to control two lights so we are running two instances of the logic that lets our board behave as a controller for these lights.
 
 Each instance is assigned to an unique slot (declared with #define), each node has its own declaration that (like in this case). A slot is a part of the memory data area used to run the logics.
 
-{{{
+```C
 	// Execute the code every 3 time_base_fast		
 	if (!(phase_fast % 3))
 	{
@@ -74,11 +74,11 @@ Each instance is assigned to an unique slot (declared with #define), each node h
 		Souliss_DigOut(9, Souliss_T1n_Coil, memory_map, LIGHT2_NODE1);						
 	} 
 
-}}}
+```
 
 Also in the loop() the T11 is executed two times, so that the two lights will the controlled independently.
 
-{{{
+```C
 	// Execute the code every time_base_slow
 	if (!(phase_slow % 1))
 	{                 
@@ -86,15 +86,15 @@ Also in the loop() the T11 is executed two times, so that the two lights will th
 		Souliss_T11_Timer(memory_map, LIGHT1_NODE1);
 		Souliss_T11_Timer(memory_map, LIGHT2_NODE1);						
 	} 	
-}}}
+```
 
 Last difference is in the times, that were not used in the previous example. This allow to time the ON time of the lights and are part of the typical itself.
 
 To time ON the light is enough send as command a value greater than _Souliss_T1n_Timed_ defined in _Typicals.h_
 
-{{{
+```C
        #define Souliss_T1n_Timed	0x30		// Timed ON
-}}}
+```
 
 The light is then ON for _n=input_value-Souliss_T1n_Timed_ execution of _Souliss_T11_Timer_, in this case the timer is running at _phase_slow_ that by default is 10 seconds.
 
@@ -104,15 +104,15 @@ As example, a command of value 0x35 will time on the light for 5 cycles and so f
 
 This node has no outputs pins but only input ones, this because that node is used to create a remote switch, remote by means of switches are not directly connected to the node (the number 1) that owns the lights.
 
-{{{
+```C
 	// Set the typical to use in slot 0 and 1
 	Souliss_SetT11(memory_map, LIGHT1_NODE2);
 	Souliss_SetT11(memory_map, LIGHT2_NODE2);
-}}}
+```
 
 Also this node has two T11, that will be used to drive the T11 on the first node, if we look at the loop()
 
-{{{
+```C
 	// Execute the code every 3 time_base_fast		
 	if (!(phase_fast % 3))
 	{
@@ -134,6 +134,6 @@ Also this node has two T11, that will be used to drive the T11 on the first node
 			Souliss_ResetInput(memory_map, LIGHT2_NODE2);
 		}			
 	} 
-}}}
+```
 
 Instead of running _Souliss_Logic_T11_ as in the previous case, we runs _Souliss_RemoteInput_ if there is an input _Souliss_Input_. Basically an input to a local T11 logic is translated into a remote input (a command for another node) for the node that owns the lights.

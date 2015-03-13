@@ -10,7 +10,7 @@ An HTTP/JSON parser can be added to a node in order to control it via simple URL
 
 As usual, the use of the HTTP/JSON parser shall be declared inside [QuickConfiguration] file before compiling and loading the code
 
-{{{
+```C
 /**************************************************************************/
 /*!
 	Select the requested gateway type (if needed), a gateway node collects
@@ -30,7 +30,7 @@ As usual, the use of the HTTP/JSON parser shall be declared inside [QuickConfigu
 #if(QC_ENABLE)
 #	define	QC_GATEWAYTYPE			0x05
 #endif
-}}}
+```
 
 This is enough to include into the main code a call to JSONServer() at a scheduled time rate. This method is available only for transceiver boards that have the IP stack in hardware, like [SupportedHardwarePlatform Wiznet W5100].
 
@@ -38,15 +38,15 @@ This is enough to include into the main code a call to JSONServer() at a schedul
 
 Requesting a GET /status?all result in a JSON array
 
-{{{
+```C
 ({"id" : [{"hlt" : "255", "slot" : [{ "typ" : "12", "val" : "1"},{ "typ" : "12", "val" : "1"},{ "typ" : "11", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"},{ "typ" : "0", "val" : "0"}]}]}) 
-}}}
+```
 Using a JSON parser this string will be recognized as an array, data can be processed as:
 
 || Description || Data path ||
-|| Communication healty for ID n ||{{{ json_array.id[n].hlt}}} ||
-|| Typical for ID n and SLOT m || {{{json_array.id[n].slot[m].typ}}} ||
-|| Value for ID n and SLOT m || {{{json_array.id[n].slot[m].val}}} ||
+|| Communication healty for ID n ||```C json_array.id[n].hlt``` ||
+|| Typical for ID n and SLOT m || ```Cjson_array.id[n].slot[m].typ``` ||
+|| Value for ID n and SLOT m || ```Cjson_array.id[n].slot[m].val``` ||
 
 == Interaction via HTTP ==
 

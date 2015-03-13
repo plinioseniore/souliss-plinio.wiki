@@ -24,7 +24,7 @@ Some components of Souliss has a _Debug / Logging mode_ that can be activated fr
 
 Into the sketch, add into the setup() the following code:
 
-{{{Serial.begin(9600);}}}
+```CSerial.begin(9600);```
 
 As important note, the debugging messages are loaded into the RAM and consume a quite big amount of, based on your configuration you can have one or more debugging mode set at same time. Using debugging mode can cause crash of the nodes due to the high RAM usage.
 Is mandatory to reset the debug mode for normal operations.
@@ -38,7 +38,7 @@ Once activated the debug mode, open the serial monitor to the COM port where you
 
 Before compile you need to activate the USART at a given baudrate, if you are using the Arduino IDE just type _Serial.begin()_ in your _setup()_.
 
-{{{
+```C
 (vNet)<OUT><DADDR><|0x6512><|0xB|0x17|0x6512|0x6511>
 (vNet)<IN><|0x13|0x17|0x6511|0x6512|0x11|0x9|0x3|0x7B|0x8|0x0|0x0|0x11|0xFF|0x0|0x0|0x0|0x0>
 (vNet)<OUT><DADDR><|0x6512><|0xB|0x17|0x6512|0x6511>
@@ -47,4 +47,4 @@ Before compile you need to activate the USART at a given baudrate, if you are us
 (vNet)<IN><|0x13|0x17|0x6511|0x6512|0x11|0x9|0x3|0x7B|0x8|0x0|0x0|0x11|0xFF|0x0|0x0|0x0|0x0>
 (vNet)<OUT><DADDR><|0x6512><|0xB|0x17|0x6512|0x6511>
 (vNet)<IN><|0x13|0x17|0x6511|0x6512|0x15|0x59|0x3|0xCB|0x8|0x0|0x0|0x0|0x0|0x0|0x0|0x0|0x0> 
-}}}
+```

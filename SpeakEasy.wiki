@@ -10,7 +10,7 @@ Behind *Speak Easy* there is a set of [http://en.wikipedia.org/wiki/C_preprocess
 
 The scope of this wiki isn't to list all *Speak Easy* API, because the file _Speak Easy.h_ is itself a list of macro against API. Below is shown an example of a simple code written using this style:
 
-{{{
+```C
 #include "Souliss.h"
 #include "Speak Easy.h"					// Is a library to code easy Souliss examples
 #include <SPI.h>
@@ -65,7 +65,7 @@ void loop()
 		}			
 	}
 } 
-}}}
+```
 
 == Comparison with and without !SpeakEasy ==
 
@@ -73,7 +73,7 @@ Using !SpeakEasy makes the sketch short and easy to be read, the following compa
 
 All Souliss sketches use a simple scheduler to execute multiple task at specified rates, that result in:
 
-{{{
+```C
 // define the shared memory map
 U8 memory_map[MaCaco_MEMMAP];
 
@@ -108,11 +108,11 @@ void loop()
                   ...
                 }
          }
-}}}
+```
 
 This code is repeated over all sketches and can be reduced drastically as follow
 
-{{{
+```C
 #include "SpeakEasy.h"
 
 void setup()
@@ -129,6 +129,6 @@ void loop()
 		FAST_50ms() {	// Execute every 50 milliseconds
                     ....
                 }
-}}}
+```
 
 You can simply open !SpeakEasy.h file in order to find all the way to short your sketch.

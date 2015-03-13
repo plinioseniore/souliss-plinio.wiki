@@ -28,49 +28,49 @@ There are added API needed to build a gateway (the node 2) as collector point fo
 
 These APIs just needs to be called periodically in the scheduler, 
 
-{{{
+```C
 	// Execute the code every 5 time_base_fast		  
 	if (!(phase_fast % 5))
 	{   
  		// Retreive data from the MaCaco communication channel
 		Souliss_CommunicationData(memory_map, &data_changed);		
 	}
-}}}
+```
 
 The _Souliss_CommunicationData_ process all the inputs from all the configured communication interface for that node, this call is used in all nodes.
 
 It parse also _MaCaco/vNet_ frames (that is the base protocol for Souliss) directly giving peer-to-peer facility for all nodes in the network. It doesn't parse frames out of _MaCaco/vNet_ that needs to be parsed with external calls
 
-{{{
+```C
 	// Execute the code every 7 time_base_fast		  
 	if (!(phase_fast % 7))
 	{   
 		// Retrieve data from the Modbus communication channel
 		Modbus(memory_map);
 	}		
-}}}
+```
 
 The _Modbus_ is parsed outside the _Souliss_CommunicationData_ and is defined as RTU or TCP during the Quick Configuration.
 
-{{{
+```C
 	// Execute the code every 31 time_base_fast		  
 	if (!(phase_fast % 31))
 	{   
 		// Get logic typicals once and at every refresh
 		Souliss_GetTypicals(memory_map, 1);
 	}
-}}}
+```
 
 Retrieve from all the nodes defined in the gateway the _typicals_, this gives to the user interface a detail on the devices (managed with typicals) available in the network.
 
-{{{		
+```C		
 	// Execute the code every 51 time_base_fast		  
 	if (!(phase_fast % 51))
 	{   
 		// Open a communication channel with remote nodes
 		Souliss_CommunicationChannels(memory_map, 1);
 	}
-}}}
+```
 
 It open a communication channel with all the nodes defined in the gateway, this collects data from all nodes in the network, using the event-based calls from _MaCaco_. 
 

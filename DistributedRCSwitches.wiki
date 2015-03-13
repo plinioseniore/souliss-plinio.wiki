@@ -18,7 +18,7 @@ In the below Fritzing scheme is shown a “Souliss RF Switch” (PIN numbers are
 
 The code just need to send a simple code that needs to be decoded on another side
 
-{{{
+```C
 // Radio Frequency Pushbutton 
 // Include Library
 #include <VirtualWire.h>
@@ -57,7 +57,7 @@ void rfSend(uint8_t button_to_send) {
     vw_wait_tx(); // Wait until the whole message is gone
  
 }
-}}}
+```
 
 == Read the RF Pushbutton into a Souliss Node ==
 
@@ -69,7 +69,7 @@ Note that once you have get your commands into a Souliss node, you can reach eve
 
 The following code decode the RF data from the switches
 
-{{{
+```C
 #include <VirtualWire.h>
 #define RX_PIN 9
 uint8_t buf[VW_MAX_MESSAGE_LEN];
@@ -101,11 +101,11 @@ void loop() {
  }
 
 }
-}}}
+```
 
 The _Souliss_rfIn_ decode the RF code transmitted from the switches
 
-{{{
+```C
 uint8_t Souliss_rfIn(uint8_t remote_button, uint8_t value_state1, uint8_t *memory_map, uint8_t slot)
 {
     if (rfInState) 
@@ -126,4 +126,4 @@ uint8_t Souliss_rfIn(uint8_t remote_button, uint8_t value_state1, uint8_t *memor
       return MaCaco_NODATACHANGED;
     }
 }
-}}}
+```
