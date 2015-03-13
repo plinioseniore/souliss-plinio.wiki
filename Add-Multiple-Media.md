@@ -22,7 +22,7 @@ Souliss_SetAddress(0x0011, 0xFF00, 0x0000);  // Ethernet
 Souliss_SetAddress(0xCE01, 0xFF00, 0x0000);  // USART
 ```
 
-Note that address are restricted as per following table, more details are available [SupportedNetworkArchitecture Supported Network Architectures],
+Note that address are restricted as per following table, more details are available [Supported Network Architectures](Supported Network Architectures),
 
 Media | Range Start |  Range End
 --- | --- | ---
