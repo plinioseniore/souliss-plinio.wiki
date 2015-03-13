@@ -10,9 +10,7 @@ Read a value from an analog pin and store it directly into the node can be done 
 
 ```C
 storedvalue = (readvalue * scaling) + bias
-```
 
-```C
 void Souliss_AnalogIn(U8 pin, U8 *memory_map, U8 slot, float scaling, float bias)
 ```
 
@@ -28,7 +26,7 @@ void Souliss_ImportAnalog(U8* memory_map, U8 slot, float* analogvalue)
 
 ## Send a analog value between nodes
 
-Analog values shall be transferred as half-precision floating point, use _Souliss_!RemoteInputs_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
+Analog values shall be transferred as half-precision floating point, use _Souliss_RemoteInputs()_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
 
 Use 
 
