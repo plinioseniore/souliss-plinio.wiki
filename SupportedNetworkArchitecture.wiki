@@ -63,13 +63,13 @@ The addressing rules used for vNet are mainly the same of IPv4 with one differen
 Furthermore, in vNet the addresses are split by media, this make easy identify which media has to be used for the communication.
 In the following table are shown the available ranges for all the media, the code support up to five different media (more can be added). A comparison of an address with these ranges is used to find out the media of the relevant address.
 
-|| Media || Range Start ||  Range End ||
-|| M1 – UDP/IP  ||  0x0000 || 0x00FF ||
-|| M1 – UDP/IP in User Mode || 0x0100 || 0x64FF ||
-|| M2 - 2.4 GHz IEEE 802.15.4 || 0x6500 || 0xAAFF ||
-|| M3 – MACRAW || 0xAB00 || 0xBBFF ||
-|| M4 – Not Used || 0xBC00 || 0xCCFF ||
-|| M5 – USART || 0xCE00 || 0xFDFF ||
+| Media | Range Start |  Range End |
+| M1 – UDP/IP  |  0x0000 | 0x00FF |
+| M1 – UDP/IP in User Mode | 0x0100 | 0x64FF |
+| M2 - 2.4 GHz IEEE 802.15.4 | 0x6500 | 0xAAFF |
+| M3 – MACRAW | 0xAB00 | 0xBBFF |
+| M4 – Not Used | 0xBC00 | 0xCCFF |
+| M5 – USART | 0xCE00 | 0xFDFF |
 
 Multicast address are between 0xFF01 up to 0xFFEF, rather the multicast address is 0xFFFF. For all media, the first address in the subnet is the subnet address it self and the last is the broadcast one.
 

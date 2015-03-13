@@ -12,50 +12,50 @@ Once an user interface is started it ask the list of Typicals, each node reply w
 
 The Typicals are grouped in 5 collection
 
-|| Group name || Description ||
-|| T1n || Contains all Typicals from T11 to T1F. Is used for Lights, Door and Gates ||
-|| T2n || Contains all Typicals from T21 to T2F. Is used for motorized garage door and curtains ||
-|| T3n || Contains all Typicals from T31 to T3F. Is used for temperature control ||
-|| T4n || Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration ||
-|| T5n || Contains all Typicals from T51 to T5F. Is used for analog measurements ||
+| Group name | Description |
+| T1n | Contains all Typicals from T11 to T1F. Is used for Lights, Door and Gates |
+| T2n | Contains all Typicals from T21 to T2F. Is used for motorized garage door and curtains |
+| T3n | Contains all Typicals from T31 to T3F. Is used for temperature control |
+| T4n | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
+| T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
 
 === Lights, Doors and Gates (T1n) ===
 
-|| T11 || Typical 11 : ON/OFF Digital Output with Timer Option ||
-|| T12 || Typical 12 : ON/OFF Digital Output with AUTO mode ||
-|| T13 || Typical 13 : Digital Input Value ||
-|| T14 || Typical 14 : Pulse Digital Output ||
-|| T15 || Typical 15 : RGB Light ||
-|| T16 || Typical 16 : RGB LED Strip ||
-|| T18 || Typical 18 : ON/OFF Digital Output (Step Relay) ||
-|| T19 || Typical 19 : Single Color LED Strip ||
-|| T1A || Typical 1A : Digital Input Pass Through ||
+| T11 | Typical 11 : ON/OFF Digital Output with Timer Option |
+| T12 | Typical 12 : ON/OFF Digital Output with AUTO mode |
+| T13 | Typical 13 : Digital Input Value |
+| T14 | Typical 14 : Pulse Digital Output |
+| T15 | Typical 15 : RGB Light |
+| T16 | Typical 16 : RGB LED Strip |
+| T18 | Typical 18 : ON/OFF Digital Output (Step Relay) |
+| T19 | Typical 19 : Single Color LED Strip |
+| T1A | Typical 1A : Digital Input Pass Through |
 
 === Motorized Garage Door and Curtains (T2n) ===
 
-|| T21 || Typical 21 : Motorized devices with limit switches ||
-|| T22 || Typical 22 : Motorized devices with limit switches and middle position ||
+| T21 | Typical 21 : Motorized devices with limit switches |
+| T22 | Typical 22 : Motorized devices with limit switches and middle position |
 
 === Temperature Control (T3n) ===
 
-|| T31 || Typical 31 : Temperature control with cooling and heating mode ||
-|| T32 || Typical 32 : Air Conditioner ||
+| T31 | Typical 31 : Temperature control with cooling and heating mode |
+| T32 | Typical 32 : Air Conditioner |
 
 === Anti-Theft and Anti-Intrusion Integration (T4n) ===
 
-|| T41 || Typical 41 : Anti-theft integration (Main) ||
-|| T42 || Typical 42 : Anti-theft integration (Peer) ||
+| T41 | Typical 41 : Anti-theft integration (Main) |
+| T42 | Typical 42 : Anti-theft integration (Peer) |
 
 === Analog Measurements (T5n) ===
 
-|| T51 || Typical 51 : Analog input, half-precision floating point ||
-|| T52 || Typical 52 : Temperature measure (-20, +50) °C ||
-|| T53 || Typical 53 : Humidity measure (0, 100) % ||
-|| T54 || Typical 54 : Light Sensor (0, 40) kLux ||
-|| T55 || Typical 55 : Voltage (0, 400) V ||
-|| T56 || Typical 56 : Current (0, 25)  A ||
-|| T57 || Typical 57 : Power (0, 6500)  W ||
-|| T58 || Typical 58 : Pressure measure (0, 1500) hPa ||
+| T51 | Typical 51 : Analog input, half-precision floating point |
+| T52 | Typical 52 : Temperature measure (-20, +50) °C |
+| T53 | Typical 53 : Humidity measure (0, 100) % |
+| T54 | Typical 54 : Light Sensor (0, 40) kLux |
+| T55 | Typical 55 : Voltage (0, 400) V |
+| T56 | Typical 56 : Current (0, 25)  A |
+| T57 | Typical 57 : Power (0, 6500)  W |
+| T58 | Typical 58 : Pressure measure (0, 1500) hPa |
 
 == Use of Typicals Logic ==
 

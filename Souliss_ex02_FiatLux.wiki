@@ -123,7 +123,7 @@ Also this node has two T11, that will be used to drive the T11 on the first node
 		Souliss_DigInHold(3, Souliss_T1n_ToogleCmd, 15, memory_map, LIGHT2_NODE2);
 			
 		// Make Pin2 and Pin3 remote inputs for node network_address_1
-		if((Souliss_Input(memory_map, LIGHT1_NODE2) != 0x00) || (Souliss_Input(memory_map, LIGHT2_NODE2) != 0x00))
+		if((Souliss_Input(memory_map, LIGHT1_NODE2) != 0x00) | (Souliss_Input(memory_map, LIGHT2_NODE2) != 0x00))
 		{
 			// Send data from SLOT1
 			Souliss_RemoteInput(network_address_1, LIGHT1_NODE2, Souliss_Input(memory_map, LIGHT1_NODE2));

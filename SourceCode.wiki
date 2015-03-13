@@ -10,11 +10,11 @@ As any open-source project [Contribute contribution] are always appreciated and 
 
 The code is shared through Git, a distributed version control system and you can get it from the following links.
 
-|| Repository || ||
-|| Souliss for AVRs || [http://code.google.com/p/souliss/source/browse?repo=default#git%2FSouliss Souliss Git] ||
-|| !SoulissApp for Android || [http://code.google.com/p/souliss/source/browse?repo=soulissapp SoulissApp Git] ||
-|| Souliss binding for openHAB ||[https://code.google.com/p/souliss/source/checkout?repo=bindingopenhab openHAB Binding Git] ||
-|| Souliss Wiki || [http://code.google.com/p/souliss/source/browse?repo=wiki Wiki Git] ||
+| Repository | |
+| Souliss for AVRs | [http://code.google.com/p/souliss/source/browse?repo=default#git%2FSouliss Souliss Git] |
+| !SoulissApp for Android | [http://code.google.com/p/souliss/source/browse?repo=soulissapp SoulissApp Git] |
+| Souliss binding for openHAB |[https://code.google.com/p/souliss/source/checkout?repo=bindingopenhab openHAB Binding Git] |
+| Souliss Wiki | [http://code.google.com/p/souliss/source/browse?repo=wiki Wiki Git] |
 
 If you want to get notification for changes to the source code subscribe the [https://groups.google.com/forum/?fromgroups#!forum/souliss-gittrack Git Tracking Mailing List]
 

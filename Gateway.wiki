@@ -48,11 +48,11 @@ As rule the increase of RAM can be calculated as
 _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
-|| (Nodes, Slot) || Increase in RAM ||
-|| 30, 35 || 1500 bytes ||
-|| 45, 24 || 2160 bytes ||
-|| 70, 4 || 560 bytes ||
-|| 8, 10 || 160 bytes ||
+| (Nodes, Slot) | Increase in RAM |
+| 30, 35 | 1500 bytes |
+| 45, 24 | 2160 bytes |
+| 70, 4 | 560 bytes |
+| 8, 10 | 160 bytes |
 
 As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistance mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
 
@@ -86,8 +86,8 @@ _increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 
 As per default configuration the number of data frames stored (!MaCaco_L_BUFSIZE) is set at value 3.
 
-|| (Nodes, Slot) || Increase in RAM ||
-|| 30, 35 || 330 bytes ||
-|| 45, 24 || 234 bytes ||
-|| 70, 4 || 164 bytes ||
-|| 8, 10 || 76 bytes ||
+| (Nodes, Slot) | Increase in RAM |
+| 30, 35 | 330 bytes |
+| 45, 24 | 234 bytes |
+| 70, 4 | 164 bytes |
+| 8, 10 | 76 bytes |

@@ -43,10 +43,10 @@ Requesting a GET /status?all result in a JSON array
 ```
 Using a JSON parser this string will be recognized as an array, data can be processed as:
 
-|| Description || Data path ||
-|| Communication healty for ID n ||```C json_array.id[n].hlt``` ||
-|| Typical for ID n and SLOT m || ```Cjson_array.id[n].slot[m].typ``` ||
-|| Value for ID n and SLOT m || ```Cjson_array.id[n].slot[m].val``` ||
+| Description | Data path |
+| Communication healty for ID n |```C json_array.id[n].hlt``` |
+| Typical for ID n and SLOT m | ```Cjson_array.id[n].slot[m].typ``` |
+| Value for ID n and SLOT m | ```Cjson_array.id[n].slot[m].val``` |
 
 == Interaction via HTTP ==
 

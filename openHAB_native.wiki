@@ -63,10 +63,10 @@ souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 
 The following parameters need to be changed:
 
-|| Parameter || Description || Range ||
-|| IP_LAN || The IP address of Souliss Gateway node || - ||
-|| USER_INDEX || Identify the index of the openHAB binding || 1 - 100 ||
-|| NODE_NUMBER ||Identify the node of the openHAB binding || 1 - 254 ||
+| Parameter | Description | Range |
+| IP_LAN | The IP address of Souliss Gateway node | - |
+| USER_INDEX | Identify the index of the openHAB binding | 1 - 100 |
+| NODE_NUMBER |Identify the node of the openHAB binding | 1 - 254 |
 
 Please ensure that each user interface (!SoulissApp, openHAB, ...) must have a different _USER_INDEX_ and _NODE_NUMBER_, those values are used to identify the interface.
 You can get the values used by !SoulissApp from the Networking menu.
@@ -85,10 +85,10 @@ define your own items and add to the end of each line of definition
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
-|| Parameter || Description || Range ||
-|| nodeID || Is the ID of the node, the first node listed in your !SoulissApp has nodeID 1, increase for your further nodes || 1 - 254 ||
-|| slot || Is the slot where your Typical is located, this is defined in the sketch loaded in your node || 1 - 254 ||
-|| bit || Is used only for Typicals that works bitwise as T1A || 1 - 8 ||
+| Parameter | Description | Range |
+| nodeID | Is the ID of the node, the first node listed in your !SoulissApp has nodeID 1, increase for your further nodes | 1 - 254 |
+| slot | Is the slot where your Typical is located, this is defined in the sketch loaded in your node | 1 - 254 |
+| bit | Is used only for Typicals that works bitwise as T1A | 1 - 8 |
 
 An example of the *.items* configuration files is below, consider that openHAB has its own syntax for the configuration files.
 

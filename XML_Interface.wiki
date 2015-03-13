@@ -107,21 +107,21 @@ The HTTP/XML interface runs either on Ethernet boards with embedded TCP/IP suppo
 
 There are several cases, a summary is reported in the following table:
 
-|| (Nodes, Slot) || Persistance Mode Enabled || Persistance Mode Disabled ||
-|| Default (45, 24) || Not supported || Supported ||
-|| Small (8, 10) || Supported || Supported ||
+| (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+| Default (45, 24) | Not supported | Supported |
+| Small (8, 10) | Supported | Supported |
 _Microcontroller ATmega328 with embedded TCP/IP stack_
 
 
-|| (Nodes, Slot) || Persistance Mode Enabled || Persistance Mode Disabled ||
-|| Default (45, 24) || Not supported || Not supported ||
-|| Small (8, 10) || Not supported || Not supported ||
+| (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+| Default (45, 24) | Not supported | Not supported |
+| Small (8, 10) | Not supported | Not supported |
 _Microcontroller ATmega328 with software TCP/IP stack_
 
 
-|| (Nodes, Slot) || Persistance Mode Enabled || Persistance Mode Disabled ||
-|| Default (45, 24) || Supported || Supported ||
-|| Small (8, 10) || Supported || Supported ||
+| (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+| Default (45, 24) | Supported | Supported |
+| Small (8, 10) | Supported | Supported |
 _Microcontroller ATmega2560 with embedded or software TCP/IP stack_
 
 The RAM and FLASH usage is increased either due [Gateway Persistance] mode and the needs of the Interface itself.

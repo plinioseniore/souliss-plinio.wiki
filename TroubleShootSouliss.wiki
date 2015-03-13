@@ -14,13 +14,13 @@ You can use the _Serial Monitor_ of the Arduino IDE or other equivalent software
 
 Some components of Souliss has a _Debug / Logging mode_ that can be activated from the _user configuration files_ located into the _souliss/conf_ folder of your IDE. Below the list of such components:
 
-|| Component or Layer || Debug Option || Configuration File ||
-|| vNet || VNET_DEBUG || vNetCfg.h ||
-|| !MaCaco || !MaCaco_DEBUG || !MaCacoCfg.h ||
-|| uIP || UIP_LOGGING || uIPopt.h ||
-|| Modbus || MODBUS_DEBUG || !SoulissCfg.h ||
-|| XML Interface || XMLSERVER_DEBUG || !SoulissCfg.h ||
-|| Souliss || SOULISS_DEBUG || !SoulissCfg.h ||
+| Component or Layer | Debug Option | Configuration File |
+| vNet | VNET_DEBUG | vNetCfg.h |
+| !MaCaco | !MaCaco_DEBUG | !MaCacoCfg.h |
+| uIP | UIP_LOGGING | uIPopt.h |
+| Modbus | MODBUS_DEBUG | !SoulissCfg.h |
+| XML Interface | XMLSERVER_DEBUG | !SoulissCfg.h |
+| Souliss | SOULISS_DEBUG | !SoulissCfg.h |
 
 Into the sketch, add into the setup() the following code:
 

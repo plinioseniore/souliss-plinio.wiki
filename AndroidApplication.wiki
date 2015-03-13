@@ -7,7 +7,7 @@
 
 Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 2.3 (Gingerbread) and let you send almost all available souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
 
-|| <img src="https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w497-h828-no/Screenshot_2013-09-08-13-55-30.png" width="250" alt="SoulissApp options">  || <img src="https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w497-h828-no/Screenshot_2013-10-03-01-45-12.png" width="250" alt="main screen"> ||<img src="https://lh3.googleusercontent.com/-WC-DpWkpfII/UkyxrnT2X-I/AAAAAAAAAXE/270jpDDBXGQ/w335-h558-no/Screenshot_2013-10-03-01-45-19.png" width="250" alt="SoulissApp scenes">  ||
+| <img src="https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w497-h828-no/Screenshot_2013-09-08-13-55-30.png" width="250" alt="SoulissApp options">  | <img src="https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w497-h828-no/Screenshot_2013-10-03-01-45-12.png" width="250" alt="main screen"> |<img src="https://lh3.googleusercontent.com/-WC-DpWkpfII/UkyxrnT2X-I/AAAAAAAAAXE/270jpDDBXGQ/w335-h558-no/Screenshot_2013-10-03-01-45-19.png" width="250" alt="SoulissApp scenes">  |
 
 == Options and Configuration ==
 
