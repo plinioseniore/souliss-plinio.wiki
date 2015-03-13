@@ -58,8 +58,8 @@ void loop()
 { 
   if(abs(millis()-tmr_fast) > time_base_fast)
   {	
-    tmr_fast = millis();
-    phase_fast = (phase_fast + 1) % num_phases;
+    tmr_fast # millis();
+    phase_fast # (phase_fast + 1) % num_phases;
 
 	...	
 
@@ -97,8 +97,8 @@ void loop()
 { 
   if(abs(millis()-tmr_fast) > time_base_fast)
   {	
-    tmr_fast = millis();
-    phase_fast = (phase_fast + 1) % num_phases;
+    tmr_fast # millis();
+    phase_fast # (phase_fast + 1) % num_phases;
 
 	...	
 

@@ -1,13 +1,13 @@
 #summary Compatibility with standard Arduino Ethernet Library
 
-= Introduction =
+# Introduction #
 
 Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs.
 
 This works only for the Ethernet controller Wiznet W5100 and W5200, but isn't supported for Microchip ENC28J60 and MRF24WB0MA.
 
 
-== Compatibilty Mode ==
+## Compatibilty Mode ##
 
 The compatiblity mode shall be activates in QuickConfiguration using the option _Gateway with Arduino Library Compatibility_ in *QC_GATEWAYTYPE* and reserve the socket number 0 and 1 for Souliss/vNet.
 
@@ -15,11 +15,11 @@ Is expected that all library based on Arduino Ethernet Library can work directly
 
 The use of DNS and DHCP needs a large amount of RAM and FLASH space.
 
-== Use Arduino Ethernet Library in Souliss ==
+## Use Arduino Ethernet Library in Souliss ##
 
 Ensure that *QC_GATEWAYTYPE* is set at _Gateway with Arduino Library Compatibility (0x05)_
 
-=== Set a fixed IP address ===
+### Set a fixed IP address ###
 
 Insert after the #includes
 ```C
@@ -34,7 +34,7 @@ Ethernet.begin(ip, gateway, subnet);
 SetAsGateway(ip[3]);
 ```
 
-=== Use a Dynamic IP address using DHCP ===
+### Use a Dynamic IP address using DHCP ###
 
 Insert after the #includes
 ```C
@@ -46,10 +46,10 @@ IPAddress subnet(255, 255, 0, 0);
 Insert in the setup()
 ```C
 // Try to reach a DHCP server for an IP address
-if(Ethernet.begin()==0)
+if(Ethernet.begin()##0)
 	Ethernet.begin(ip, gateway, subnet);		
 else
-	ip = Ethernet.localIP();					
+	ip # Ethernet.localIP();					
 	
 	SetAsGateway(ip[3]);						
 												

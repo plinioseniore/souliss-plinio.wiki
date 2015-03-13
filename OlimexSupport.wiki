@@ -1,12 +1,12 @@
 #summary Olimex boards supported in Souliss
 
-= Olimex Support =
+# Olimex Support #
 
 Olimex is a player in the design and manufacturing of electronics development boards, that in the last years has start to move into the Open Hardware.
 
 Souliss has started the support of the Olimex hardware to have a set of building-blocks that lets build an interacting node (or Thing) is few steps.
 
-== Olimex Hardware Supported in Souliss ==
+## Olimex Hardware Supported in Souliss ##
 
 The following boards are supported in Souliss, these can be combined using the UEXT connector to merge different functionality :
 
@@ -26,7 +26,7 @@ The following boards are supported in Souliss, these can be combined using the U
   * MOD-RGB        (12V PWM DC Controller for LEDs and resistive loads)
 
 
-== Mix building blocks via UEXT ==
+## Mix building blocks via UEXT ##
 
 The UEXT is a 10-pin bus that extend the followings over the connected boards, it has an official layout as follow:
 
@@ -52,7 +52,7 @@ For devices that are not battery operated, the interrupt on SPI isn't used and t
 So, the interrupt pins can be removed and this lets share I2C and SPI on the same UEXT bus.
 The same would not be implemented for devices that may be battery operated, in that case SPI will work using the interrupts, so I2C couldn't be shared.
 
-=== Share UEXT with a ribbon cable ===
+### Share UEXT with a ribbon cable ###
 
 The easiest way to share the UEXT bus is the use of a ribbon cable with more three headers on it, like the one in the picture
 
@@ -68,7 +68,7 @@ In the picture below we have removed the pins that are used by I2C (SDA, SCK) an
 
 [https://lh3.googleusercontent.com/-P5ARnqLxDqw/USFefsTj4oI/AAAAAAAAAOw/Gu_DNu-x2TY/s640/SDC12776.JPG]
 
-== Details on I2C Connection ==
+## Details on I2C Connection ##
 
 The I2C electrical standard uses open drain drivers to share the bus over multiple devices, the bus needs to be pulled up at one point and data transmission is achieved pulling low the bus.
 
@@ -96,7 +96,7 @@ So, you should find the proper connection based on the used hardware. For exampl
 
 For the Olimexino, by default the male connector of the MOD-IOs has to be used. Is more complicated the case of the MOD-RGB that theoretically shouldn't be used (for the Olimexino-32U4 the SMD switches can be opened to solve the problem) or precautions shall be observed as detailed below.
 
-=== Effect I2C pullups on both sides ===
+### Effect I2C pullups on both sides ###
 
 Having pullups on both ends has two major effect :
   * Current loopback in the power supply (if the boards has different power source)
@@ -107,7 +107,7 @@ Most of the UEXT boards like (MOD-IO2 and MOD-RGB) can supply power to the board
 
 The latter effect cannot be solved if more pullups are there, a lower resistance generally should not affect the I2C communication but may damage the SDA pins or cause reset of the board (an open drain without pullup resistance create a short once activated). In case of two devices with 4.7k pullups the overall will be near to half 2.35k that doesn't create over current.
 
-=== Power supply over UEXT ===
+### Power supply over UEXT ###
 
 The use of a common power supply is preferable, switches on the boards allow the sharing of the 3.3V supply over the UEXT cable. Out of the I2C pullups case, sharing of the supply allows the use of a single main AC/DC adapter.
 

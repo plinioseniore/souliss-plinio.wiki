@@ -1,8 +1,8 @@
 #summary Music and Android controlled LED Strips
 
-= Souliss - LED Strip Controller with Olimex =
+# Souliss - LED Strip Controller with Olimex #
 
-== Lets music drive ==
+## Lets music drive ##
 
 Using Souliss you can control in PWM the color of an RGB strip or simply the light intensisity of a single color strip or LED, color can be selected with a color picker from the Android phone or can be driven by the music played by your phone.
 

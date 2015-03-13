@@ -1,12 +1,12 @@
 #summary Framework Quick Configuration Mechanism
 
-= Quick Configuration Mechanism =
+# Quick Configuration Mechanism #
 
 The Quick Configuration is a simplified way for the configuration of the framework, that basically allow to specify the hardware configuration and then load the proper drivers and code. 
 
 As first option you can configure your setup directly into the conf/!QuickCfg.h file before compile and load your code in the board. But is more comfortable to define those parameters directly [inSketch into the sketch], so that you haven't to modify the !QuickCfg.h file every time that you compile a node.
 
-== Enable Quick Configuration ==
+## Enable Quick Configuration ##
 
 ```C
 /**************************************************************************/
@@ -29,7 +29,7 @@ The quick configuration is enabled by default, but is not the only way to config
 
 The next step is the selection of the hardware platform, in the file are listed the supported configuration and is just required to insert the relevant value into the QC_BOARDTYPE define.
 
-== Select the Board Type ==
+## Select the Board Type ##
 
 ```C
 /**************************************************************************/
@@ -101,7 +101,7 @@ As example, if you are planning to use an Arduino with Ethernet Shield (W5100) y
 
 From this step the framework knows which are the requested drivers to use, then we need to specify if your node shall be a gateway. 
 
-== Enable a Gateway, if needed ==
+## Enable a Gateway, if needed ##
 
 ```C
 /**************************************************************************/
@@ -131,7 +131,7 @@ If you want to transfer data using an external library based on Arduino Ethernet
 
 More the [Interfaces Persistance Mode] can be activated, this allow a single node to retrieve data from all others in the network. Refer to [Interfaces this link] for limits.
 
-== Enable an Interface, if needed ==
+## Enable an Interface, if needed ##
 
 ```C
 /**************************************************************************/
@@ -153,7 +153,7 @@ Value
 
 Interfaces are piece of code that makes data available over different type of protocol, this make easy to integrate Souliss with external user interface.
 
-== Nodes with Ethernet, IP Configuration ==
+## Nodes with Ethernet, IP Configuration ##
 
 ```C
 /**************************************************************************/
@@ -176,9 +176,9 @@ Example of wrong configuration are:
 */
 /**************************************************************************/
 #if(QC_ENABLE)
-const uint8_t DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0};
-const uint8_t DEFAULT_SUBMASK[] = {255, 255, 255, 0};
-const uint8_t DEFAULT_GATEWAY[] = {192, 168, 1, 1};
+const uint8_t DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0};
+const uint8_t DEFAULT_SUBMASK[] # {255, 255, 255, 0};
+const uint8_t DEFAULT_GATEWAY[] # {192, 168, 1, 1};
 #endif
 ```
 
@@ -198,9 +198,9 @@ You need to specify only the network of your router as DEFAULT_BASEIPADDRESS[] f
 
 ```C
 #if(QC_ENABLE)
-const uint8_t DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0};
-const uint8_t DEFAULT_SUBMASK[] = {255, 255, 255, 0};
-const uint8_t DEFAULT_GATEWAY[] = {192, 168, 1, 1};
+const uint8_t DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0};
+const uint8_t DEFAULT_SUBMASK[] # {255, 255, 255, 0};
+const uint8_t DEFAULT_GATEWAY[] # {192, 168, 1, 1};
 #endif
 ```
 
@@ -208,16 +208,16 @@ The IP address of your Souliss device will be the sum of the BAEIPADDRESS and th
 
 The MAC address is set automatically to a Locally Administered one, you need to move into a detailed configuration if you would set it to different one.
 
-=== Use a direct IP configuration or DHCP ===
+### Use a direct IP configuration or DHCP ###
 
 The IP configuration as described before gives to the user a full control of the vNet setup, but for an easy approach you can even configure an IP address directly into your sketch.
 
 Before the _setup()_ include the following to define your IP configuration parameters
 ```C
 // Define the network configuration
-uint8_t ip_address[4]  = {192, 168, 1, 17};
-uint8_t subnet_mask[4] = {255, 255, 255, 0};
-uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+uint8_t ip_address[4]  # {192, 168, 1, 17};
+uint8_t subnet_mask[4] # {255, 255, 255, 0};
+uint8_t ip_gateway[4]  # {192, 168, 1, 1};
 ```
 
 Into the _setup()_ use that parameters

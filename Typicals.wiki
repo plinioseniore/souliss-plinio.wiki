@@ -1,6 +1,6 @@
 #summary Predefined logics knows as Typicals
 
-= Introduction =
+# Introduction #
 
 In Souliss the logics that drive your lights, curtains, LED, and others are pre-configured into so called Typicals. A Typical is a logic with a predefined set of inputs and outputs and a know behavior, are used to standardize the user interface and have a configuration-less behavior.
 
@@ -8,7 +8,7 @@ Once an user interface is started it ask the list of Typicals, each node reply w
 
 [AndroidApplication SoulissApp] collects the Typicals at time of building the database, after a list of all functionality are available for remote control.
 
-== Group of Typicals ==
+## Group of Typicals ##
 
 The Typicals are grouped in 5 collection
 
@@ -19,7 +19,7 @@ The Typicals are grouped in 5 collection
 | T4n | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
 | T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
 
-=== Lights, Doors and Gates (T1n) ===
+### Lights, Doors and Gates (T1n) ###
 
 | T11 | Typical 11 : ON/OFF Digital Output with Timer Option |
 | T12 | Typical 12 : ON/OFF Digital Output with AUTO mode |
@@ -31,22 +31,22 @@ The Typicals are grouped in 5 collection
 | T19 | Typical 19 : Single Color LED Strip |
 | T1A | Typical 1A : Digital Input Pass Through |
 
-=== Motorized Garage Door and Curtains (T2n) ===
+### Motorized Garage Door and Curtains (T2n) ###
 
 | T21 | Typical 21 : Motorized devices with limit switches |
 | T22 | Typical 22 : Motorized devices with limit switches and middle position |
 
-=== Temperature Control (T3n) ===
+### Temperature Control (T3n) ###
 
 | T31 | Typical 31 : Temperature control with cooling and heating mode |
 | T32 | Typical 32 : Air Conditioner |
 
-=== Anti-Theft and Anti-Intrusion Integration (T4n) ===
+### Anti-Theft and Anti-Intrusion Integration (T4n) ###
 
 | T41 | Typical 41 : Anti-theft integration (Main) |
 | T42 | Typical 42 : Anti-theft integration (Peer) |
 
-=== Analog Measurements (T5n) ===
+### Analog Measurements (T5n) ###
 
 | T51 | Typical 51 : Analog input, half-precision floating point |
 | T52 | Typical 52 : Temperature measure (-20, +50) °C |
@@ -57,7 +57,7 @@ The Typicals are grouped in 5 collection
 | T57 | Typical 57 : Power (0, 6500)  W |
 | T58 | Typical 58 : Pressure measure (0, 1500) hPa |
 
-== Use of Typicals Logic ==
+## Use of Typicals Logic ##
 
 As per [DataStructure Data Structure] each logics (Typicals) is associated to a slot (one or more than one) from where it gets the inputs value and set the output ones.
 

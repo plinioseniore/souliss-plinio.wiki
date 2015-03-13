@@ -1,8 +1,8 @@
 # Control a garage door via Android and Modbus
 
-= Souliss Home Automation - Modbus My Garage =
+# Souliss Home Automation - Modbus My Garage #
 
-== Control the Garage via Android and Modbus ==
+## Control the Garage via Android and Modbus ##
 
 This example il build over two nodes, node one has the logics and connection to handle a garage door rather node two is a gateway to Android and Modbus interfaces.
 
@@ -14,17 +14,17 @@ Of course Android can be used also at same time, controlling the door from the p
 
 [https://lh4.googleusercontent.com/-tGyoZjtaHRo/UYLEoNGN5XI/AAAAAAAAAUU/maT_F5LAz_8/s800/soulissex03modbusmygarage.png]
 
-== Data Flow ==
+## Data Flow ##
 
 The node number 1 owns the garage door and has the logic to control it, rather the node number 2 is a gateway for Modbus and Android. The gateway node gets from the typical defined in the node number 1 and revert the commands from the user interfaces.
 
-= Looking into the Code =
+# Looking into the Code #
 
 From the user point of view Souliss offers a straight way to build nodes with different functionality, most of the code into this example are similar to what seen in previous examples.
 
 There are added API needed to build a gateway (the node 2) as collector point for the user interfaces. The concept behind the gateway is used in Souliss to collect data from multiple nodes in the network, such data are then available to the user interfaces.
 
-== Details on the APIs ==
+## Details on the APIs ##
 
 These APIs just needs to be called periodically in the scheduler, 
 

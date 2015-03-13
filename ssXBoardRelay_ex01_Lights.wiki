@@ -1,7 +1,7 @@
 #summary Lights Control with DFRobot XBoardRelay
 #labels arduino,dfrobots,xboard,souliss,w5100,wiznet,leonardo,relay
 
-= Introduction =
+# Introduction #
 
 This node can control the relays of the DFRobot XBoardRelay via Android (can also be added Modbus), is connected to the internal network (LAN) via a Wiznet W5100 Ethernet transceiver embedded on board. The logics to control the relays runs on the Atmel ATmega32U4 (same as Arduino Leonardo).
 

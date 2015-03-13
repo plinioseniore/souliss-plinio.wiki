@@ -1,12 +1,12 @@
 #summary HTTP/JSON Parser
 
-= Interact via HTTP /JSON=
+# Interact via HTTP /JSON#
 
 An HTTP/JSON parser can be added to a node in order to control it via simple URL requests and get its state via HTTP in JSON format. This feature could also ease eventual browser-based clients implementation.
 
 *Please note, starting from release Alpha 5, JSON support is no longer available in Souliss. You are requested to move to Souliss Alpha 4.5.1 as last release that support JSON.*
 
-== Configuration of the node for HTTP/JSON ==
+## Configuration of the node for HTTP/JSON ##
 
 As usual, the use of the HTTP/JSON parser shall be declared inside [QuickConfiguration] file before compiling and loading the code
 
@@ -34,7 +34,7 @@ As usual, the use of the HTTP/JSON parser shall be declared inside [QuickConfigu
 
 This is enough to include into the main code a call to JSONServer() at a scheduled time rate. This method is available only for transceiver boards that have the IP stack in hardware, like [SupportedHardwarePlatform Wiznet W5100].
 
-== Getting state updates in JSON ==
+## Getting state updates in JSON ##
 
 Requesting a GET /status?all result in a JSON array
 
@@ -48,8 +48,8 @@ Using a JSON parser this string will be recognized as an array, data can be proc
 | Typical for ID n and SLOT m | ```Cjson_array.id[n].slot[m].typ``` |
 | Value for ID n and SLOT m | ```Cjson_array.id[n].slot[m].val``` |
 
-== Interaction via HTTP ==
+## Interaction via HTTP ##
 
 A command contains the ID, SLOT and VALUE that are going to be set. The ID is the position of the target node referred to the gateway. As per Modbus, an Ethernet enabled node can be addressed directly; any other node can be addressed via the gateway.
 
-Opening a socket on the node IP address on port 80 and typing GET `/force?id=0&slot=1&val=1` will result in an HTTP header and a command on the requested device. An equivalent action is to type the board address followed by `/force?id=0&slot=1&val=1` on a web browser.
+Opening a socket on the node IP address on port 80 and typing GET `/force?id#0&slot#1&val#1` will result in an HTTP header and a command on the requested device. An equivalent action is to type the board address followed by `/force?id#0&slot#1&val#1` on a web browser.

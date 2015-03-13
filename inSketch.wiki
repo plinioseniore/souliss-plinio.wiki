@@ -1,15 +1,15 @@
 #summary inSketch Configuration Mode
 
-= inSketch Configuration Mode=
+# inSketch Configuration Mode#
 
 The inSketch mode moves selected configuration parameters from the configuration file _!QuickCfg.h_ to the sketch, giving the opportunity to store within the sketch the main affected configuration settings. You can even save those into a special header _.h_ file and include at them at top of your sketch.
 
-== Example ==
+## Example ##
 
 The followings configuration parameters can be moved to the sketch:
  * QC_BOARDTYPE
  * QC_GATEWAYTYPE
- * MAC_ADDRESS[] = {};
+ * MAC_ADDRESS[] # {};
  * DYNAMICADDRESSING
  * ETHERNETMACRAW
  * DHT_SENSOR
@@ -38,7 +38,7 @@ In order to define a parameter as inSketch, is required to _#define_ an identifi
 #define  QC_GATEWAYTYPE  0x01    // Define board as gateway
 
 #define  MAC_INSKETCH
-const uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
+const uint8_t MAC_ADDRESS[] # {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
 
 #include "Souliss.h"
 #include "SpeakEasy.h"		// Code easily Souliss examples
@@ -62,7 +62,7 @@ So your code will look like
 #define	QC_INTERFACE	0x02	// openHAB HTTP XML Interface
 ```
 
-== Add more parameters to inSketch ==
+## Add more parameters to inSketch ##
 
 If you would add more parameters to inSketch you need to identify that one into the relevant configuration file and use the statement to remove it at compilation time
 ```C

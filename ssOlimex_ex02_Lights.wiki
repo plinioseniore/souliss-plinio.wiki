@@ -1,8 +1,8 @@
 #summary AC Lights Control with Souliss and Olimex
 
-= Souliss - Lights control with Olimex relay board = 
+# Souliss - Lights control with Olimex relay board # 
 
-== Android and Modbus Control ==
+## Android and Modbus Control ##
 
 This node can control the relays of the Olimex MOD-IO2 via Android or any Modbus master application, is connected to the internal network (LAN) via Olimex MOD-ENC28J60 trasceiver based on Microchip ENC28J60. 
 
@@ -12,7 +12,7 @@ The logics to control the relays runs on the Atmel ATmega32U4 installed on the O
 
 To connect the Olimex's boards refer to [OlimexSupport] not all the wires of the UEXT shall be extended, in this case to the ENC28J60 are required only the SPI, rather the relay board needs only the I2C. Extending the I2C to the transceiver will result in lost of functionality because the pins dedicated to UEXT I2C are used in the transceiver as interrupts.
 
-== Access you relays via Modbus ==
+## Access you relays via Modbus ##
 
 In the description of the example are listed the Modbus registers used
 

@@ -1,12 +1,12 @@
 #summary Interact with your Souliss network using the User Interfaces
 
-= Introduction =
+# Introduction #
 
 The User Interface is generally the set of tools used to interact with the nodes of the network, an User Interface could be a simple wall switch to power a device remotely or a complex software. 
 
-= User Interfaces for Souliss =
+# User Interfaces for Souliss #
 
-== !SoulissApp, Android User Interface ==
+## !SoulissApp, Android User Interface ##
 
 The first and official User Interface for Android is [AndroidApplication SoulissApp], this is an application able to connect to your network using the !MaCaco protocol. It gets data using an Ethernet node as gateway to all others in the network.
 
@@ -19,7 +19,7 @@ SoulissApp allow time and geo-referenced actions, so that you can control your d
 
 Last, but extremely important, SoulissApp use !MaCaco, and event-based protocol. The time required to notify an event over your network and also event into your smartphone is impressive low.
 
-== openHAB as User Interface ==
+## openHAB as User Interface ##
 
 An increasing interest is around [http://www.openhab.org/ openHAB] and it can be used as interface to Souliss using the [openHAB_native openHAB Binding for Souliss].
 

@@ -1,12 +1,12 @@
 #summary Brief overview on the data structure and !MaCaco underlying protocol
 
-= Data Structure for Interconnection =
+# Data Structure for Interconnection #
 
 The Data Structure is an arrangement of the information  defined into the !MaCaco that drives the communication between different nodes. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data.
 
 The Souliss protocol is based on !MaCaco that defines both an event-based protocol and a data structure, this let all Souliss enabled devices to share data. Listed as Interfaces are available additional protocols like [XML_Interface HTTP/XML and UDP/XML], these are also based on the same data structure.
 
-== !MaCaco Shared Memory Area ==
+## !MaCaco Shared Memory Area ##
 
 The data structure (called *!MaCaco Shared Memory Area*) from the user point of view is split in three sub-areas:
 
@@ -28,7 +28,7 @@ Each device is assigned to a SLOT, so that a portion of the memory area (the sam
 
 [https://lh3.googleusercontent.com/-R8IaIAjSaOc/UYU7Tq5jE7I/AAAAAAAAAWs/6Xbcv6i_rYQ/s800/Typical.png]
 
-=== A small example ===
+### A small example ###
 Suppose to setup a node with a single lamp you want to control. At first, setup() function is used to insert the TYPICAL with its unique number that identifies the object lamp; this number is the same for all lights that behave in the same way and is not relevant to the position of the lights in our environment. 
 
 ```C

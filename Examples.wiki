@@ -1,14 +1,14 @@
 #summary Start in minutes with Souliss' examples
 
-= Introduction =
+# Introduction #
 
 The framework comes with a complete set of examples that cover most of the hardware and architectures solutions available with Souliss, those examples are intended as starting point for the users that want to build their own Souliss nodes.
 
-== Before start ==
+## Before start ##
 
 In any case the first step is the setup of the IDE, the goal is be sure to have a working environment, the suggestion is use the easiest examples provided with the IDE before proceed with Souliss. The [GettingStartedwithSouliss Getting started with Souliss] is a helpful checklist for the first run.
 
-== How use the Souliss examples ==
+## How use the Souliss examples ##
 
 Examples are ordered in ascendent order starting from easiest to get more complex solutions and are split in two areas:
   * General Prototyping Examples
@@ -18,15 +18,15 @@ All examples need a [QuickConfiguration configuration] before be compiled and lo
 
 Generally details that are common between different examples are reported only in first examples (the easiest) and omitted in the others, is then assumed that an user start from _General Prototyping Examples_ in order and then mode to _Hardware Dedicated Examples_.
 
-=== General Prototyping  Examples ===
+### General Prototyping  Examples ###
 
 Those are available in the Arduino IDE under _File -> Examples -> Souliss_ and cover most of the Souliss possibilities using _general_ hardware that is not directly intended to build a smart node.
 
-=== Hardware Dedicated Examples ===
+### Hardware Dedicated Examples ###
 
 Those are similar to general ones, but use dedicated [SupportedHardwarePlatform hardware platform] that are supported in Souliss, are available under _File -> Examples -> Souliss -> hardware_ and are grouped by manufacturer.
 
-== Examples ==
+## Examples ##
 
 Here the list of the examples and the relevant details
   * [Souliss_ex01_HelloWorld]

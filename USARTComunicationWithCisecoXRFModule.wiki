@@ -1,6 +1,6 @@
 #summary Use USART to Wireless Ciseco Modules
 
-= Introduction =
+# Introduction #
 
 This how to guide you in the setup of USART to Wireless modules that can be used to build a cheap wireless Souliss node. Use two nodes as starting point, a *Gateway* (Ethernet + USART) and a *Peer* (only USART).
 
@@ -8,7 +8,7 @@ The *Gateway* is a node with either an Ethernet and USART controller,
 the Ciseco XRF Radio is connected to the USART and the Souliss framework route automatically the traffic between the two communication interfaces.
 The *Peer* is a node use only the USART controller connected to a Ciseco radio and its data are bridged to the Ethernet via the *Gateway* one.
 
-== Network Configuration ==
+## Network Configuration ##
 
 For each communication interface an address in the relevant address range shall be assigned, refer to the [SupportedNetworkArchitecture supported network architectures], so the gateway node will have two address and the peer only one.
 
@@ -29,13 +29,13 @@ Souliss_SetAddress(usart_address, ..., ...);
 
 The framework is programmed to use the USART as common interface between the two nodes. Using an USART to Wireless module (not only the Ciseco ones) nodes will go wirelessly without any additional action
 
-= Ciseco XRF Modules =
+# Ciseco XRF Modules #
 
 As explained before the XRF radio send data from the USART into the air, all the addressing and collision avoidzance is handled by Souliss in background. The XRF radios runs in the 800-900 MHz band, that is more suitable for indoor use compared to 2.4 GHz.
 
 A similar setup can be obtained with XBee radios.
 
-== Hardware ==
+## Hardware ##
 
 Setup your boards as follows,
 
@@ -62,7 +62,7 @@ The pin header on XRF is similar the one on Xbee, so the pin have a distance of 
 
 There are basically 2 version of this adapter, active and passive. *Active* usually have on board the 3,3 Volt Regulator and Level Shifter and some led di show activity, so you can power this with 5 Volt. *Passive* usually is a simple connection between RF Module and a Pin Header that fit on a breadboard, so you may need an external 3,3 volt adapter.
 
-== Configure the radio ==
+## Configure the radio ##
 
 Ciseco XRF, came out of the box pre-configured at 9600 bps, with same PAN ID and without encryption. So the module permit to create a wireless serial cable between 2 Arduino, without any configuration. Using an dedicated software you may change the radio settings.
 
@@ -74,13 +74,13 @@ Now you have to set the radio side too in order to get better performance with s
 
 In the left side of Radio section there are values we nee to change.
 
-*Packet Size*: is the data frame size that XRF send out in one shot. This mean that XRF start to transfert via Radio as soon as it receive 52 chars or bytes. This value is default set to 12, but Souliss set at maximum 52 bytes eact time, so to get better performance is very usefull to not fragment the packets, and send them out in one shot. You have to set value in HEX so set it to 34, and software will show you the value in DEC=52.
+*Packet Size*: is the data frame size that XRF send out in one shot. This mean that XRF start to transfert via Radio as soon as it receive 52 chars or bytes. This value is default set to 12, but Souliss set at maximum 52 bytes eact time, so to get better performance is very usefull to not fragment the packets, and send them out in one shot. You have to set value in HEX so set it to 34, and software will show you the value in DEC#52.
 
-*Packet timeout*: this value is strictly related to USART Speed and Packet Size. This is the timeout that radio wait, in case the number of 52 byte was received buy USART. This timeout shoul be set in our case at 10ms. Each byte at 57600 will take 0,1726 ms to be received by XRF on his USART Interface. For 52 Byte, the timeout shoud be 52*0,1725=8,97ms. In additon there was one control byte added by XRF so timeout should be 9,1425 ms. Near highest value usable is 10ms, to be set in HEX=A.
+*Packet timeout*: this value is strictly related to USART Speed and Packet Size. This is the timeout that radio wait, in case the number of 52 byte was received buy USART. This timeout shoul be set in our case at 10ms. Each byte at 57600 will take 0,1726 ms to be received by XRF on his USART Interface. For 52 Byte, the timeout shoud be 52*0,1725#8,97ms. In additon there was one control byte added by XRF so timeout should be 9,1425 ms. Near highest value usable is 10ms, to be set in HEX#A.
 
 *RADIO SETTINGS MUST BE THE SAME ON ALL MODULES OF YOUR CISECO'S NETWORK*
 
-= An example Sketch =
+# An example Sketch #
 
 Let's take a look over the sketches.
 

@@ -1,12 +1,12 @@
 #summary Souliss Gateway
 
-= Introduction =
+# Introduction #
 
 Into a distributed network as the Souliss one it can be useful to collect data into a single point, this is in contrast with the distributed architecture but gives freedom for some application.
 
 Generally the Gateway is used only for the user interfaces that in this way get all data without a prior knowledge of the network itself, the result is a network that is distributed for the execution of logics and data collection rather is centralized into the data presentation to an user interface.
 
-== Configure a Gateway ==
+## Configure a Gateway ##
 
 The Gateway functionality can be selected into the QuickConfiguration file using one of the following options
 
@@ -37,7 +37,7 @@ To store locally data from other nodes and serve them through the interfaces use
 
 Additionally compatibility with standard [ArduinoEthernetLibrary Arduino Ethernet Library].
 
-= Persistence Mode =
+# Persistence Mode #
 
 The Persistance Mode is a functionality available for Gateway nodes that makes them able to store data coming from all the network, those data can later be served using polling protocol as per active Interfaces.
 
@@ -45,7 +45,7 @@ If the Persistence Mode is active, the static use of RAM will increase drastical
 
 As rule the increase of RAM can be calculated as
 ```C
-_increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
+_increasedRAM_ # 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
 | (Nodes, Slot) | Increase in RAM |
@@ -58,7 +58,7 @@ As default, the number of nodes and slot is set as (45, 24) and the increase of 
 
 If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
 
-== Retrieve data in Persistence Mode ==
+## Retrieve data in Persistence Mode ##
 
 Once data are collected in the gateway those can be used by [Interfaces] or any other custom code running on the gateway.
 
@@ -73,7 +73,7 @@ If you are running Souliss Alpha 6 or lower you need to add manually the followi
 #define	pOutput(node,slot)	memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
-= !LastIn Mode =
+# !LastIn Mode #
 
 The !LastIn Mode is a functionality available on Gateway nodes that store the last incoming data and offer it for further processing via Interfaces. It suits the needs of event-based (rather than polling) interfaces. 
 
@@ -81,7 +81,7 @@ Using the !LastIn Mode there is a lower RAM usage if compared to Persistance one
 
 As rule the increase of RAM can be calculated as
 ```C
-_increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
+_increasedRAM_ # 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
 As per default configuration the number of data frames stored (!MaCaco_L_BUFSIZE) is set at value 3.

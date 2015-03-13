@@ -1,26 +1,26 @@
 #summary How to config ZozOt for Open Energy Monitor.
 
-= Introduction =
+# Introduction #
 
 !ZozOt Open Energy Monitor is an Android application that pushes values from [AndroidApplication SoulissApp] (e.g. temperature sensors, humidity sensors, power sensors) on Emoncms Cloud Server (http://www.emoncms.org).
 
 
-= Setup =
+# Setup #
 
-== Step 1 - Emoncms Setup ==
+## Step 1 - Emoncms Setup ##
 
  * Create an account on http://www.emoncms.org ;
  * Log in with your account ;
  * You can create needed inputs for your Souliss devices using the following URL on a browser: 
 ```C
- emoncms.org/input/post.json?node=0&json={INPUT_NAME:0}
+ emoncms.org/input/post.json?node#0&json#{INPUT_NAME:0}
 ```
 
  These are some example:
 
 ```C
- emoncms.org/input/post.json?node=0&json={temp_node0:0}
- emoncms.org/input/post.json?node=0&json={humidity_node0:0}
+ emoncms.org/input/post.json?node#0&json#{temp_node0:0}
+ emoncms.org/input/post.json?node#0&json#{humidity_node0:0}
 ```
 
  If the commands are correctly executed an *Ok* should appear on the windows browser;
@@ -33,13 +33,13 @@
 
 [https://lh3.googleusercontent.com/-C9c6GmG4bA8/U-io8CVRtrI/AAAAAAAABEs/E7QZEgZDd70/w747-h567-no/ZozOt_2.png]
 
-== Step 2 - !SoulissApp Setup ==
+## Step 2 - !SoulissApp Setup ##
 
  On !SoulissApp is requested to enable the Zozzariello webserver from the following menu:
 
  Option-> Background Services -> Zozzariello (Webserver) 
 
-== Step 3 - !ZozOt !OpenEnergyMonitor Setup ==
+## Step 3 - !ZozOt !OpenEnergyMonitor Setup ##
 
  * [https://code.google.com/p/souliss/wiki/Downloads Download] !ZozOt !OpenEnergyMonitor apk installation file for Android from [https://code.google.com/p/souliss/wiki/Downloads here];
  * Install .apk file on your Android tablet or smartphone (enable Unknown sources in your Android device);

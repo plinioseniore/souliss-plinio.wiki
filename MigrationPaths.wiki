@@ -1,16 +1,16 @@
 #summary Compatiblity between different release
 
-= Introduction =
+# Introduction #
 
 In some cases there isn't the opportunity to upgrade all nodes of a deployed installation to the last Souliss release available. The following guide provides details on compatibility between different releases.
 
-== General Compatibility ==
+## General Compatibility ##
 
 The framework release are identified with a progressive number formed by at least two digits _mainrelease.subrelease_, an additional digit is added for minor release code as _mainrelease.subrelease.minorrelease_.
 
 All code releases within the same subrelease are always assumed to be compatible with others in the same subrelease. As example 6.1.1 and 6.1.3 are compatible and you can have a running network with nodes having any 6.1.x release code running on it.
 
-== Compatibility Table ==
+## Compatibility Table ##
 
 The _General Compatibility_ rule is a constrained case and for some release is given the compatibility even over different subrelease or release.
 

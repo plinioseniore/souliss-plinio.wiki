@@ -1,8 +1,8 @@
 #summary Hello World Example
 
-= Souliss - Hello World =
+# Souliss - Hello World #
 
-== Control via manual switch ==
+## Control via manual switch ##
 
 This is the simplest examples running Souliss, it use only one node (Ethernet) connected to a !WiFi router for
 remote operation from an Android device, that act on a LED. The LED can be also controller from an hardware
@@ -14,17 +14,17 @@ Every time that le LED state change, the Souliss framework report that to all su
 value. While running the Android application, it will join the Souliss node and subscribe automatically its data,
 so either a change from the wall switch or from Android itself will result into a event notification to the smartphone.
 
-== Control via Android ==
+## Control via Android ##
 
 From the smartphone or tablet you can control the LED state and get back the actual status (in case of control from the manual switch)
 
 [https://lh5.googleusercontent.com/-1bAi4i-VFC8/UX4rHBVG8EI/AAAAAAAAAS4/YbnoYqX3D7o/s800/soulissex01helloworldeth1_1.png]
 
-= Looking into the Code =
+# Looking into the Code #
 
 The code is quite simple, but before compile is requested a simple configuration of the framewor.
 
-== Quick Configuration Mode ==
+## Quick Configuration Mode ##
 
 The configuration is used to include the proper code based on the hardware platform that is available, for example, Souliss can include or not a software IP stack based on the Ethernet transceiver that is used.
 
@@ -58,9 +58,9 @@ The Quick Configuration mode give that opportunity in a simple way, edit (is sug
 		QuickCfg.h			#define	QC_BOARDTYPE		0x03, 0x04, 0x05
 
 	Is required an additional IP configuration using the following parameters
-		QuickCfg.h			const uint8_t DEFAULT_BASEIPADDRESS[] = {...}
-		QuickCfg.h			const uint8_t DEFAULT_SUBMASK[]       = {...}
-		QuickCfg.h			const uint8_t DEFAULT_GATEWAY[]       = {...}
+		QuickCfg.h			const uint8_t DEFAULT_BASEIPADDRESS[] # {...}
+		QuickCfg.h			const uint8_t DEFAULT_SUBMASK[]       # {...}
+		QuickCfg.h			const uint8_t DEFAULT_GATEWAY[]       # {...}
 ```
 
 
@@ -72,7 +72,7 @@ One more step is the configuration of the IP details, these are general and shal
 
 Details on the IP configuration are available [here]
 
-== Details on the APIs ==
+## Details on the APIs ##
 
 In the example there is a lot of code that is recurrent in all the examples, the most important are the followings:
 
@@ -92,7 +92,7 @@ In the setup()
 	//
 	//	The vNet address is 11(hex) that is 17(dec), so the IP address is
 	//	the DEFAULT_BASEIPADDRESS[] defined in ethUsrCfg.h plus 17 on last 
-	//  octect. If DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0} the IP address
+	//  octect. If DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0} the IP address
 	//  for the board will be 192.168.1.17
 	Souliss_SetAddress(network_address_1, network_my_subnet, network_my_supern);		
 
@@ -152,6 +152,6 @@ Then every five times we process the communication data, so every data that is c
 
 There is no code for timer, so in this case, you cannot time the ON state of the LED (it is available in next examples).
 
-== Compile and play ==
+## Compile and play ##
 
 If you have configured properly the framework you are now able to compile and load Souliss, control the LED from Android or a pushbutton, this is your Hello World.

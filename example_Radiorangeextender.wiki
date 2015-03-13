@@ -1,6 +1,6 @@
 #summary Radio range extender
 
-= Introduction =
+# Introduction #
 
 In this example we will look at a implementation of a Souliss network, where we have a set of nodes communicating via the RF24 radionetwork. We have a gateway that provides the interface to the Souliss network, this is the node that Souliss App communicates with.
 The other nodes are kept as simple as possible, and only contains a single typical, a switch.
@@ -22,7 +22,7 @@ This gateway is capable of using dynamic joining of nodes. The nodes contains co
 [https://lh4.googleusercontent.com/-WJhpj5PHo4k/U_24U3N_s1I/AAAAAAAABGk/IPy2DezKxMk/w640-h480-no/radio%2Brange%2Bextender.png]
 
 Lets begin with the gateway node. 
-== Gateway node: ==
+## Gateway node: ##
 Sketch name is Souliss_gateway_dynamic.ino
 ```C
 
@@ -68,7 +68,7 @@ Sketch name is Souliss_gateway_dynamic.ino
 #define  GATEWAYTYPE_INSKETCH
 #define  QC_GATEWAYTYPE  0x01    // Define board as gateway with data persistance
 #define  MAC_INSKETCH
-const uint8_t MAC_ADDRESS[] = {
+const uint8_t MAC_ADDRESS[] # {
   0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01}; // mac address
 // End of configuration block
 
@@ -90,14 +90,14 @@ U8 memory_map[MaCaco_MEMMAP];
 #define SWITCH_NODE3			3			// This is the memory slot used for a dummy switch
 
 // flag 
-U8 data_changed = 0;
+U8 data_changed # 0;
 
 #define time_base_fast		10				// Time cycle in milliseconds
 #define time_base_slow		10000			// Time cycle in milliseconds
 #define num_phases		255				// Number of phases
 
-U8 phase_speedy=0, phase_fast=0, phase_slow=0;
-unsigned long tmr_fast=0, tmr_slow=0;  
+U8 phase_speedy#0, phase_fast#0, phase_slow#0;
+unsigned long tmr_fast#0, tmr_slow#0;  
 
 //*************************************************************************
 /* Setup
@@ -134,8 +134,8 @@ void loop()
 
 	if(abs(millis()-tmr_fast) > time_base_fast)
 	{
-		tmr_fast = millis();
-		phase_fast = (phase_fast + 1) % num_phases;
+		tmr_fast # millis();
+		phase_fast # (phase_fast + 1) % num_phases;
 		// Execute the code every 30 milliseconds
 		if (!(phase_fast % 3))
 		{
@@ -166,8 +166,8 @@ void loop()
 	}
 	else if(abs(millis()-tmr_slow) > time_base_slow)
 	{
-		tmr_slow = millis();
-		phase_slow = (phase_slow + 1) % num_phases;
+		tmr_slow # millis();
+		phase_slow # (phase_slow + 1) % num_phases;
 	}
 }
 
@@ -190,7 +190,7 @@ If you wish to use the conf/QuickCfg.h method then comment out the following lin
 //#define  GATEWAYTYPE_INSKETCH 
 //#define  QC_GATEWAYTYPE  0x01    // Define board as gateway with data persistance 
 //#define  MAC_INSKETCH 
-//const uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01}; // mac address
+//const uint8_t MAC_ADDRESS[] # {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01}; // mac address
 ```
 
 If you are not using the insketch method, then you will have to modify the conf/QuickCfg.h file, setting the options globally for all nodes. 
@@ -207,7 +207,7 @@ After uploading the sketch you will have a gateway with an ip address of 192.168
 
 Now its time to add the nodes.
 
-== Simple node on same subnet: ==
+## Simple node on same subnet: ##
 A simple node on the same subnet as the gateway.
 Sketch name is Souliss_node_dynamic.ino
 ```C
@@ -269,14 +269,14 @@ U8 memory_map[MaCaco_MEMMAP];
 #define SWITCH_NODE3			3			// This is the memory slot used for a dummy switch
 
 // flag
-U8 data_changed = 0;
+U8 data_changed # 0;
 
 #define time_base_fast		10				// Time cycle in milliseconds
 #define time_base_slow		10000			// Time cycle in milliseconds
 #define num_phases			255				// Number of phases
 
-U8 phase_speedy=0, phase_fast=0, phase_slow=0;
-unsigned long tmr_fast=0, tmr_slow=0;
+U8 phase_speedy#0, phase_fast#0, phase_slow#0;
+unsigned long tmr_fast#0, tmr_slow#0;
 
 #define network_address		0x6502        // Local address
 #define network_my_subnet	0xFF00
@@ -303,8 +303,8 @@ void loop()
 	// The Souliss methods are scheduled in phases, this allow load
 	// balance and proper timing.
 	if (abs(millis() - tmr_fast) > time_base_fast) {
-		tmr_fast = millis();
-		phase_fast = (phase_fast + 1) % num_phases;
+		tmr_fast # millis();
+		phase_fast # (phase_fast + 1) % num_phases;
 		if (!(phase_fast % 3))
 		{
 			// dummy input
@@ -318,8 +318,8 @@ void loop()
 		}
 	}
 	else if (abs(millis() - tmr_slow) > time_base_slow) {
-		tmr_slow = millis();
-		phase_slow = (phase_slow + 1) % num_phases;
+		tmr_slow # millis();
+		phase_slow # (phase_slow + 1) % num_phases;
 
 		// Here we will attempt to join the network, if we already have joined then it does nothing.
 		// Executes every 50 seconds
@@ -336,9 +336,9 @@ The network addresses defined for this node are:
 #define network_my_subnet	0xFF00 
 #define network_my_supern	0x6501        // RF24 gateway address , same subnet
 ```
-After uploading the sketch you will have a node with id=1.
+After uploading the sketch you will have a node with id#1.
 
-== Range extender node: ==
+## Range extender node: ##
 Sketch name is Souliss_range_extender.ino
 ```C
 /*
@@ -400,14 +400,14 @@ U8 memory_map[MaCaco_MEMMAP];
 
 
 // flag
-U8 data_changed = 0;
+U8 data_changed # 0;
 
 #define time_base_fast		10				// Time cycle in milliseconds
 #define time_base_slow		10000			// Time cycle in milliseconds
 #define num_phases			255				// Number of phases
 
-U8 phase_speedy=0, phase_fast=0, phase_slow=0;
-unsigned long tmr_fast=0, tmr_slow=0;
+U8 phase_speedy#0, phase_fast#0, phase_slow#0;
+unsigned long tmr_fast#0, tmr_slow#0;
 
 //*******************************************************
 // setup, called once on startup
@@ -432,8 +432,8 @@ void loop() {
 	// The Souliss methods are scheduled in phases, this allow load
 	// balance and proper timing.
 	if (abs(millis() - tmr_fast) > time_base_fast) {
-		tmr_fast = millis();
-		phase_fast = (phase_fast + 1) % num_phases;
+		tmr_fast # millis();
+		phase_fast # (phase_fast + 1) % num_phases;
 		if (!(phase_fast % 3))
 		{
 			// dummy input
@@ -448,8 +448,8 @@ void loop() {
 		}
 	}
 	else if (abs(millis() - tmr_slow) > time_base_slow) {
-		tmr_slow = millis();
-		phase_slow = (phase_slow + 1) % num_phases;
+		tmr_slow # millis();
+		phase_slow # (phase_slow + 1) % num_phases;
 
 		// Execute the code every 50 seconds
 		if (!(phase_slow % 5)) {
@@ -468,9 +468,9 @@ The network addresses defined for this node are:
 #define network_my_subnet		0xFF00 
 #define network_my_supern		0x6501      // RF24 gateway address 
 ```
-After uploading the sketch you will have a node with id=2.
+After uploading the sketch you will have a node with id#2.
 
-== Remote node: ==
+## Remote node: ##
 Sketch name is Souliss_node_remote.ino
 ```C
 /*
@@ -529,14 +529,14 @@ U8 memory_map[MaCaco_MEMMAP];
 
 
 // flag
-U8 data_changed = 0;
+U8 data_changed # 0;
 
 #define time_base_fast		10				// Time cycle in milliseconds
 #define time_base_slow		10000			// Time cycle in milliseconds
 #define num_phases		255				// Number of phases
 
-U8 phase_speedy=0, phase_fast=0, phase_slow=0;
-unsigned long tmr_fast=0, tmr_slow=0;
+U8 phase_speedy#0, phase_fast#0, phase_slow#0;
+unsigned long tmr_fast#0, tmr_slow#0;
 
 #define network_address		0x6602        // Local address
 #define network_my_subnet	0xFF00
@@ -563,8 +563,8 @@ void loop()
 	// The Souliss methods are scheduled in phases, this allow load
 	// balance and proper timing.
 	if (abs(millis() - tmr_fast) > time_base_fast) {
-		tmr_fast = millis();
-		phase_fast = (phase_fast + 1) % num_phases;
+		tmr_fast # millis();
+		phase_fast # (phase_fast + 1) % num_phases;
 
 		// Execute the code every 30 milliseconds
 		if (!(phase_fast % 3))
@@ -580,8 +580,8 @@ void loop()
 		}
 	}
 	else if (abs(millis() - tmr_slow) > time_base_slow) {
-		tmr_slow = millis();
-		phase_slow = (phase_slow + 1) % num_phases;
+		tmr_slow # millis();
+		phase_slow # (phase_slow + 1) % num_phases;
 
 		// Execute the code every 50 seconds
 		if (!(phase_slow % 5)) {
@@ -599,10 +599,10 @@ The network addresses defined for this node are:
 #define network_my_subnet	0xFF00 
 #define network_my_supern	0x6601        // RF24 address of range extender/supernode.
 ```
-After uploading the sketch you will have a node with id=3.
+After uploading the sketch you will have a node with id#3.
 
 
-== Note on nodes joining dynamically: ==
+## Note on nodes joining dynamically: ##
 In the gateway remove the  Souliss_SetRemoteAddress calls in the setup routine.
 
 The code that is needed for this to work is this code in the examples:

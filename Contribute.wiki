@@ -1,6 +1,6 @@
 #summary Contribute to the Souliss project
 
-= Introduction =
+# Introduction #
 
 Souliss is an open-source project based on contribution from people that has interest in the smarthome and networked devices. There are several ways to contribute in the project, some are listed below:
 
@@ -16,7 +16,7 @@ To contribute in the [Introduction Wiki] you should be a known member of the [Co
 
 If you want to contribute to Souliss writing code, you should use the below procedure. Is always suggested to join the [Community mailing list] and introduce your self and your ideas.
 
-== Contribute with your code or share your bugfix ==
+## Contribute with your code or share your bugfix ##
 
 Souliss use [http://en.wikipedia.org/wiki/Git_%28software%29 Git] a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many clone repositories with changes of their own, and then some of those can be merged back into the main repository. 
 
@@ -27,11 +27,11 @@ If you haven't used Git before, the best is have a read through the web to under
   * Apply and commit your changes
   * Request your code to be merged back into the main repository
 
-=== Install Git ===
+### Install Git ###
 
 You can install Git from their official website, consider that it has a command line interface and you need to install separately a GUI, !TortoiseGit is the one used in Souliss but you can use any other at your option.
 
-=== Create your clone ===
+### Create your clone ###
 
 Now that you have Git installed, you can create your clone from the [https://code.google.com/p/souliss/source/checkout checkout] page using the [https://code.google.com/p/souliss/source/createClone Create a clone] button.
 
@@ -43,7 +43,7 @@ You can now create your local clone using the _Git Clone_ function from !Tortois
 
 ```Chttps://code.google.com/r/yourname-yourclonename/```
 
-=== Create your own Branch ===
+### Create your own Branch ###
 
 To maintain several working activities in parallel _Branch_ are used, every people can one one or more branch based on their activity.
 
@@ -51,13 +51,13 @@ Using !TortoiseGit you have the _Create Branch_ option, give a name and select f
 
 If you are there, right-click on any file or folder and in the Git menu you will found the name of your own branch.
 
-=== Ready to code ===
+### Ready to code ###
 
 At this point you are free to create and modify your code, test it and ask people in the [Community] to have a try and give feedbacks. Once you are ready, you can ask to merge your code back in the main repository.
 
-=== Get your code merged ===
+### Get your code merged ###
 
-At this stage, open a [https://code.google.com/p/souliss/issues/entry?template=Review%20request review request] to get your code merged in, specify the url of your clone and specify the owner of the merge.
+At this stage, open a [https://code.google.com/p/souliss/issues/entry?template#Review%20request review request] to get your code merged in, specify the url of your clone and specify the owner of the merge.
 You should _Pull_ the latest changes from the main repository, the magic of Git is that in most of the cases the merge require no manual action.
 
 At this time you can be asked for minor modification before your code get included in the main repository.

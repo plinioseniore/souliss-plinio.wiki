@@ -1,20 +1,20 @@
 #summary Show how to upload the Souliss sketch on your nodes
 
-= Introduction =
+# Introduction #
 
 In order to simply the first upload of the [http://www.souliss.net Souliss] sketches into your [http://www.souliss.net/p/hardware.html Arduino or compatible] board, we have build a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
 
-== Prerequisites ==
+## Prerequisites ##
 
 You are yet an Arduino user and you are able to load the Blink example
 
-== Lets start ==
+## Lets start ##
 
 At time of this guide the Arduino IDE supported in Souliss is the 1.0.3 and the last Souliss release is the Alpha 4.5, use the latest available at your time.
 
 In this guide it will be shown how to load the Souliss' [Souliss_ex01_HelloWorld  HelloWorld] sketch, is not shown here how to configure the [AndroidApplication  SoulissApp] Android application.
 
-=== Get the latest Souliss code ===
+### Get the latest Souliss code ###
 
 You can get the last Souliss code from the [Downloads Google Code Repository], access it from the previous link or from the [http://www.souliss.net Souliss Website]
 

@@ -1,8 +1,8 @@
 #summary Introduce a wireless button for the control of the garage door
 
-= Souliss - Wireless My Garage =
+# Souliss - Wireless My Garage #
 
-== Control Wirelessly == 
+## Control Wirelessly ## 
 
 Similar to example Souliss_ex03_ModbusMyGarage, the garage door is controller via a wall switch or Android, as main difference the wall switch is now wireless (not WiFi) and directly connected to a bridge board, Modbus is not included but just two lines of code from previous example are enough to get it.
 
