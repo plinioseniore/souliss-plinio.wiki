@@ -18,7 +18,7 @@ In the loop() into a FAST phase that runs as Souliss_CommunicationData
 U8 Modbus(U8 *memory_map);
 ```
 
-## Data Mapping ## 
+## Data Mapping 
 
 The DataStructure of the nodes (aka memory_map) can be accessed directly bit-wise (coils or discrete inputs) or word-wise (holding registers or input registers) using the relevant Modbus functional codes, note that analog points if accessed as registers are always returned as floating point.
 
@@ -54,7 +54,7 @@ For each type (input, typical and output) the first register match with the firs
 
 The maximum addressing space is 0xFF so the MaCaco_NODES*MaCaco_SLOT should be less that.
 
-## Configuration of the node for Modbus TCP or RTU ##
+## Configuration of the node for Modbus TCP or RTU
 
 While using the Modbus interface, the same sketch can run either in TCP/IP or RTU. If the [Persistance](Gateway) mode is enabled, data collected from other nodes can be accessed via Modbus.
 
@@ -78,7 +78,7 @@ gateway or peer nodes.
 #endif
 ```
 
-## Configuration of the master as Modbus TCP or RTU ## 
+## Configuration of the master as Modbus TCP or RTU
 
 The configuration depend on the master used, here is shown the Wintech ModbusScan that is a Modbus for Windows PC, any other master can be used.
 
@@ -90,7 +90,7 @@ In case of Modbus RTU shall be selected the COM port of the board, and the USART
 
 ![](https://lh3.googleusercontent.com/-GCBJolw_9tY/UYVnM1qWvDI/AAAAAAAAAXM/waIt6_7ZAdo/s800/ModbusRTUConfig.png)
 
-## Control two lights via Modbus ##
+## Control two lights via Modbus
 
 Once connected there is no care of RTU or TCP, as first step data are requested as registers (Holding Register or Input Register in Modbus). Starting from left there are INPUT, TYPICAL and OUTPUT that can be identified with the first register accessed.
 
