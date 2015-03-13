@@ -30,7 +30,7 @@ Souliss_SetRemoteAddress(memory_map, node2_address, 2);
 Souliss_SetRemoteAddress(memory_map, node10_address, 10);	
 ```
 
-The maximum number of remote nodes from your gateway is by default 45, it can be increased if needed but before proceed ask support in the [https://groups.google.com/forum/?fromgroups#!forum/souliss forum].
+The maximum number of remote nodes from your gateway is by default 45, it can be increased if needed but before proceed ask support in the [Community](Community )[https://groups.google.com/forum/?fromgroups#!forum/souliss forum].
 
 Once defined the list of nodes in your network, the next step is to get data from them. There are two type of data that needs to be retrieved:
   * _Typical Code_ Are the identification code of the logics that are running into a node,
