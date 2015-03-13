@@ -1,26 +1,24 @@
-#summary inSketch Configuration Mode
+# inSketch Configuration Mode #
 
-# inSketch Configuration Mode#
-
-The inSketch mode moves selected configuration parameters from the configuration file _!QuickCfg.h_ to the sketch, giving the opportunity to store within the sketch the main affected configuration settings. You can even save those into a special header _.h_ file and include at them at top of your sketch.
+The inSketch mode moves selected configuration parameters from the configuration file _QuickCfg.h_ to the sketch, giving the opportunity to store within the sketch the main affected configuration settings. You can even save those into a special header _.h_ file and include at them at top of your sketch.
 
 ## Example ##
 
 The followings configuration parameters can be moved to the sketch:
- * QC_BOARDTYPE
- * QC_GATEWAYTYPE
- * MAC_ADDRESS[] # {};
- * DYNAMICADDRESSING
- * ETHERNETMACRAW
- * DHT_SENSOR
+* QC_BOARDTYPE
+* QC_GATEWAYTYPE
+* MAC_ADDRESS[] # {};
+* DYNAMICADDRESSING
+* ETHERNETMACRAW
+* DHT_SENSOR
 
 using the relevant identification keys:
- * BOARDTYPE_INSKETCH
- * GATEWAYTYPE_INSKETCH
- * MAC_INSKETCH
- * DYNAMICADDRESSING_INSKETCH
- * ETHERNETMACRAW_INSKETCH
- * DHTSENSOR_INSKETCH
+* BOARDTYPE_INSKETCH
+* GATEWAYTYPE_INSKETCH
+* MAC_INSKETCH
+* DYNAMICADDRESSING_INSKETCH
+* ETHERNETMACRAW_INSKETCH
+* DHTSENSOR_INSKETCH
 
 The _BOARD_ and _GATEWAY_ type are the most often changed parameters along different nodes in a Souliss network, so moving that values directly into the sketch reduce the times that an user shall access and modify the configuration files while compiling several nodes.
 
