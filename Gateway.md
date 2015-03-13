@@ -1,5 +1,3 @@
-#summary Souliss Gateway
-
 # Introduction #
 
 Into a distributed network as the Souliss one it can be useful to collect data into a single point, this is in contrast with the distributed architecture but gives freedom for some application.
@@ -32,10 +30,10 @@ external interfaces.
 #endif
 ```
 
-A Gateway selected node (0x01) is able to collect data from other nodes via !MaCaco on an event basis, data aren't store and just goes though the Gateway to the !MaCaco user interfaces (like [AndroidApplication SoulissApp]) that have subscribed it.
+A Gateway selected node (0x01) is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the MaCaco user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
 To store locally data from other nodes and serve them through the interfaces use Persistence and !LastIn mode, otherwise only data owned by the node are available.
 
-Additionally compatibility with standard [ArduinoEthernetLibrary Arduino Ethernet Library].
+Additionally compatibility with standard [Arduino Ethernet Library](Arduino Ethernet Library).
 
 # Persistence Mode #
 
@@ -48,11 +46,12 @@ As rule the increase of RAM can be calculated as
 _increasedRAM_ # 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
-| (Nodes, Slot) | Increase in RAM |
-| 30, 35 | 1500 bytes |
-| 45, 24 | 2160 bytes |
-| 70, 4 | 560 bytes |
-| 8, 10 | 160 bytes |
+(Nodes, Slot) | Increase in RAM
+--- | ---
+30, 35 | 1500 bytes
+45, 24 | 2160 bytes
+70, 4 | 560 bytes
+8, 10 | 160 bytes
 
 As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistance mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
 
@@ -60,9 +59,9 @@ If you are using a microcontroller with less RAM, you can either reduce the numb
 
 ## Retrieve data in Persistence Mode ##
 
-Once data are collected in the gateway those can be used by [Interfaces] or any other custom code running on the gateway.
+Once data are collected in the gateway those can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
 
-Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [AndroidApplication SoulissApp] or defined in the Gateway using _Souliss_!SetRemoteAddress_ or or _!SetAsPeerNode_.  
+Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using _Souliss_SetRemoteAddress()_ or or _SetAsPeerNode()_.  
 
 If you are running Souliss Alpha 6 or lower you need to add manually the following _defines_ at top of your sketch.
 
@@ -73,21 +72,22 @@ If you are running Souliss Alpha 6 or lower you need to add manually the followi
 #define	pOutput(node,slot)	memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
-# !LastIn Mode #
+# LastIn Mode #
 
-The !LastIn Mode is a functionality available on Gateway nodes that store the last incoming data and offer it for further processing via Interfaces. It suits the needs of event-based (rather than polling) interfaces. 
+The LastIn Mode is a functionality available on Gateway nodes that store the last incoming data and offer it for further processing via Interfaces. It suits the needs of event-based (rather than polling) interfaces. 
 
-Using the !LastIn Mode there is a lower RAM usage if compared to Persistance one
+Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
 
 As rule the increase of RAM can be calculated as
 ```C
 _increasedRAM_ # 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
-As per default configuration the number of data frames stored (!MaCaco_L_BUFSIZE) is set at value 3.
+As per default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is set at value 3.
 
-| (Nodes, Slot) | Increase in RAM |
-| 30, 35 | 330 bytes |
-| 45, 24 | 234 bytes |
-| 70, 4 | 164 bytes |
-| 8, 10 | 76 bytes |
+(Nodes, Slot) | Increase in RAM
+--- | ---
+30, 35 | 330 bytes
+45, 24 | 234 bytes
+70, 4 | 164 bytes
+8, 10 | 76 bytes
