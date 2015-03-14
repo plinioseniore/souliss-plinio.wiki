@@ -224,4 +224,4 @@ Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
 SetAsGateway((U16)ip_address[3]); // Use 17 as vNet Address	
 ```
 
-Alternatively you can use the standard Arduino Ethernet Library to define an IP address or to use DHCP and DNS, follow [Arduino Ethernet Library guide](ArduinoEthernetLibrary) as reference.
+Alternatively you can use the standard Arduino Ethernet Library to define an IP address or to use DHCP and DNS, follow [Arduino Ethernet Library guide](Arduino Ethernet Library) as reference.
