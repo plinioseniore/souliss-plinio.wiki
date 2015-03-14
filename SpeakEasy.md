@@ -1,12 +1,10 @@
-#summary Speak Easy make coding easier
-
 # Speak Easy Code Style #
 
 Looking to Souliss code you will found that most of the code is repeated through sketches and is used to make a general setup of the coding environment, so in order to make the code more readable *Speak Easy* is introduced.
 
 ## Use Speak Easy Macros ##
 
-Behind *Speak Easy* there is a set of [http://en.wikipedia.org/wiki/C_preprocessor#Macro_definition_and_expansion macro] that are processed before the sketch get compiled. Basically using *Speak Easy* most of code is not written by the user, but from the C preprocessor. Note that this doesn't effect performance and resource usage.
+Behind **Speak Easy** there is a set of [macro](http://en.wikipedia.org/wiki/C_preprocessor#Macro_definition_and_expansion) that are processed before the sketch get compiled. Basically using *Speak Easy* most of code is not written by the user, but from the C preprocessor. Note that this doesn't effect performance and resource usage.
 
 The scope of this wiki isn't to list all *Speak Easy* API, because the file _Speak Easy.h_ is itself a list of macro against API. Below is shown an example of a simple code written using this style:
 
@@ -17,7 +15,7 @@ The scope of this wiki isn't to list all *Speak Easy* API, because the file _Spe
 
 // Define the network configuration
 //
-// In the QuickCfg.h file set DEFAULT_BASEIPADDRESS[] # {192,168,1,0}
+// In the QuickCfg.h file set DEFAULT_BASEIPADDRESS[] = {192,168,1,0}
 #define myvNet_address		0x0011 			// 0x0011 is equal to 17 in decimal
 #define myvNet_subnet		0xFF00
 #define myvNet_supern		0x0000
@@ -32,7 +30,7 @@ void setup()
 	//
 	// The vNet address is 11(hex) that is 17(dec), so the IP address is
 	// the DEFAULT_BASEIPADDRESS[] defined in ethUsrCfg.h plus 17 on last 
-	// octect. If DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0} the IP address
+	// octect. If DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0} the IP address
 	// for the board will be 192.168.1.17
 	Souliss_SetAddress(myvNet_address, myvNet_subnet, myvNet_supern);		
 	
@@ -67,9 +65,9 @@ void loop()
 } 
 ```
 
-## Comparison with and without !SpeakEasy ##
+## Comparison with and without SpeakEasy ##
 
-Using !SpeakEasy makes the sketch short and easy to be read, the following comparison makes easier to identify how code is affected while using SpeakEasy.
+Using SpeakEasy makes the sketch short and easy to be read, the following comparison makes easier to identify how code is affected while using SpeakEasy.
 
 All Souliss sketches use a simple scheduler to execute multiple task at specified rates, that result in:
 
@@ -78,14 +76,14 @@ All Souliss sketches use a simple scheduler to execute multiple task at specifie
 U8 memory_map[MaCaco_MEMMAP];
 
 // flag 
-U8 data_changed # 0;
+U8 data_changed = 0;
 
 #define time_base_fast		10	// Time cycle in milliseconds
 #define time_base_slow		10000	// Time cycle in milliseconds
 #define num_phases		255	// Number of phases
 
-U8 phase_speedy#0, phase_fast#0, phase_slow#0;
-unsigned long tmr_fast#0, tmr_slow#0;  
+U8 phase_speedy=0, phase_fast=0, phase_slow=0;
+unsigned long tmr_fast=0, tmr_slow=0;  
 
 void setup()
 {
@@ -99,8 +97,8 @@ void loop()
 
 	if(abs(millis()-tmr_fast) > time_base_fast)
 	{	
-		tmr_fast # millis();
-		phase_fast # (phase_fast + 1) % num_phases;
+		tmr_fast = millis();
+		phase_fast = (phase_fast + 1) % num_phases;
 
 		// Execute the code every 5 time_base_fast (50 ms)		
 		if (!(phase_fast % 5))
@@ -131,4 +129,4 @@ void loop()
                 }
 ```
 
-You can simply open !SpeakEasy.h file in order to find all the way to short your sketch.
+You can simply open SpeakEasy.h file in order to find all the way to short your sketch.
