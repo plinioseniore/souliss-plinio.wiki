@@ -1,5 +1,3 @@
-#summary Hello World Example
-
 # Souliss - Hello World #
 
 ## Control via manual switch ##
@@ -8,7 +6,7 @@ This is the simplest examples running Souliss, it use only one node (Ethernet) c
 remote operation from an Android device, that act on a LED. The LED can be also controller from an hardware
 switch (like a standard wall switch).
 
-[https://lh6.googleusercontent.com/-lCcef9lh7G0/UX4rHLpHbwI/AAAAAAAAAS0/YaD9Sa2p_jc/s800/soulissex01helloworldeth1.png]
+![](https://lh6.googleusercontent.com/-lCcef9lh7G0/UX4rHLpHbwI/AAAAAAAAAS0/YaD9Sa2p_jc/s800/soulissex01helloworldeth1.png)
 
 Every time that le LED state change, the Souliss framework report that to all subscribers giving them the update
 value. While running the Android application, it will join the Souliss node and subscribe automatically its data,
@@ -18,11 +16,11 @@ so either a change from the wall switch or from Android itself will result into 
 
 From the smartphone or tablet you can control the LED state and get back the actual status (in case of control from the manual switch)
 
-[https://lh5.googleusercontent.com/-1bAi4i-VFC8/UX4rHBVG8EI/AAAAAAAAAS4/YbnoYqX3D7o/s800/soulissex01helloworldeth1_1.png]
+![](https://lh5.googleusercontent.com/-1bAi4i-VFC8/UX4rHBVG8EI/AAAAAAAAAS4/YbnoYqX3D7o/s800/soulissex01helloworldeth1_1.png)
 
 # Looking into the Code #
 
-The code is quite simple, but before compile is requested a simple configuration of the framewor.
+The code is quite simple, but before compile is requested a simple configuration of the framework.
 
 ## Quick Configuration Mode ##
 
@@ -32,7 +30,7 @@ If you are using a device based on Wiznet W5100 (like and official Arduino Ether
 
 From the user point of view there is no change in the code, you can move the same code straightforward from board based on W5100 to ENC28J60 and viceversa. So is needed specify the used board before start the compiling.
 
-The Quick Configuration mode give that opportunity in a simple way, edit (is suggested Notepad++) conf/!QuickCfg.h according to the information included into the example:
+The Quick Configuration mode give that opportunity in a simple way, edit (is suggested Notepad++) conf/QuickCfg.h according to the information included into the example:
 
 ```C
 	CONFIGURATION IS MANDATORY BEFORE COMPILING
@@ -64,13 +62,13 @@ The Quick Configuration mode give that opportunity in a simple way, edit (is sug
 ```
 
 
-As you can see there are three type of boards that runs this code: Arduino Ethernet (W5100), Arduino with Ethernet Shield (W5100) and Arduino with ENC28J60 Ethernet Shield for each of them there is an hex value that shall be included in the !QuickCfg.h file in the define for QC_BOARDTYPE.
+As you can see there are three type of boards that runs this code: Arduino Ethernet (W5100), Arduino with Ethernet Shield (W5100) and Arduino with ENC28J60 Ethernet Shield for each of them there is an hex value that shall be included in the QuickCfg.h file in the define for QC_BOARDTYPE.
 
 In this way we are declaring the hardware platform that we are using in that moment, note that you always need to select the board type on the IDE.
 
 One more step is the configuration of the IP details, these are general and shall not be changed while loading different type of boards (like a non Ethernet one), are required if you would interact with the Android interface or with others Ethernet boards.
 
-Details on the IP configuration are available [here]
+Details on the IP configuration are available [here](QuickConfiguration)
 
 ## Details on the APIs ##
 
@@ -107,13 +105,13 @@ In the setup()
 	pinMode(9, OUTPUT);					// Power the LED
 ```
 
-The vNet address is set and is declated as !LocalAddress, the !LocalAddress inform the framework on how many nodes are expected in the network. In this case we have just one node, so looks no so meaningful, but next example will clarify that.
+The vNet address is set and is declated as LocalAddress, the LocalAddress inform the framework on how many nodes are expected in the network. In this case we have just one node, so looks no so meaningful, but next example will clarify that.
 
-The _typical_ logic is a pre-defined set of code that is used to interact with the object connected to the board, in this case we have one pushbutton and one LED. Using !Souliss_SetT11(memory_map, LEDLOGICNO) is declared a T11 object (ON/OFF Digital Output with Timer Option) that is attached to LEDLOGICNO slot.
+The _typical_ logic is a pre-defined set of code that is used to interact with the object connected to the board, in this case we have one pushbutton and one LED. Using Souliss_SetT11(memory_map, LEDLOGICNO) is declared a T11 object (ON/OFF Digital Output with Timer Option) that is attached to LEDLOGICNO slot.
 
-Have a look to the [Memory Area for !MaCaco] for a better understanding of slots.
+Have a look to the [Data Structure](Data Structure) for a better understanding of slots.
 
-If we would like to add more devices, we just need to declare more of them. For example we can add !Souliss_SetT11(memory_map, _slotnumber_) to control one more LED.
+If we would like to add more devices, we just need to declare more of them. For example we can add Souliss_SetT11(memory_map, _slotnumber_) to control one more LED.
 
 Then there are the pinMode to attach the pushbutton and the LED, of cource if we need to define more of these, additional pinMode are required.
 
@@ -135,7 +133,7 @@ In the loop() :
 ```
 
 
-Every three times we excetute a read of the input with !Souliss_DigIn(2, !Souliss_T1n_ToogleCmd, memory_map, LEDLOGICNO), then we execute the logic !Souliss_Logic_T11(memory_map, LEDLOGICNO, &data_changed) and write the result in to the output pin !Souliss_DigOut(9, Souliss_T1n_Coil, memory_map, LEDLOGICNO).
+Every three times we excetute a read of the input with Souliss_DigIn(2, Souliss_T1n_ToogleCmd, memory_map, LEDLOGICNO), then we execute the logic Souliss_Logic_T11(memory_map, LEDLOGICNO, &data_changed) and write the result in to the output pin Souliss_DigOut(9, Souliss_T1n_Coil, memory_map, LEDLOGICNO).
 
 The logic itself define if the LED shall be turned ON/OFF or timed, based on the inputs. The Android application or any other gateway interface can write directly into the logic, so in this stage you don't see any input from Android in the code, but you can use the application to control the LED.
 
