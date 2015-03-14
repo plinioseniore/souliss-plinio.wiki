@@ -1,5 +1,3 @@
-#summary Use USART to Wireless Ciseco Modules
-
 # Introduction #
 
 This how to guide you in the setup of USART to Wireless modules that can be used to build a cheap wireless Souliss node. Use two nodes as starting point, a *Gateway* (Ethernet + USART) and a *Peer* (only USART).
@@ -10,7 +8,7 @@ The *Peer* is a node use only the USART controller connected to a Ciseco radio a
 
 ## Network Configuration ##
 
-For each communication interface an address in the relevant address range shall be assigned, refer to the [SupportedNetworkArchitecture supported network architectures], so the gateway node will have two address and the peer only one.
+For each communication interface an address in the relevant address range shall be assigned, refer to the [supported network architectures](Supported Network Architecture ), so the gateway node will have two address and the peer only one.
 
 ```C
 As example consider to define the following addresses
@@ -39,26 +37,25 @@ A similar setup can be obtained with XBee radios.
 
 Setup your boards as follows,
 
-*Gateway:*
-  * Arduino Mega 2650
-  * Arduino Ethernet Shield W5100
-  * Ciseco XRF 2.0 Module
+**Gateway:**
+* Arduino Mega 2650
+* Arduino Ethernet Shield W5100
+* Ciseco XRF 2.0 Module
 
-*Peer:*
-  * Arduino Uno Rev. 3
-  * Led
-  * 270 Ohm resistor
-  * Ciseco XRF 2.0 Module
+**Peer:**
+* Arduino Uno Rev. 3
+* Led
+* 270 Ohm resistor
+* Ciseco XRF 2.0 Module
 
-You may need breadboards, some wires and USB cables. Be sure to use 3.3V power supply pin for the radio (
-[http://openmicros.org/index.php/articles/84-xrf-basics/212-using-xrf-15-with-5v-micros source]).
+You may need breadboards, some wires and USB cables. Be sure to use 3.3V power supply pin for the radio ((http://openmicros.org/index.php/articles/84-xrf-basics/212-using-xrf-15-with-5v-micros source)).
 
-[https://lh6.googleusercontent.com/-wMu84iww4qg/Ux-IOc33I4I/AAAAAAAAA6c/FTPfmQzKYXI/w480-h360-no/xrf+v1.5+5v+tolerant.jpg]
+![](https://lh6.googleusercontent.com/-wMu84iww4qg/Ux-IOc33I4I/AAAAAAAAA6c/FTPfmQzKYXI/w480-h360-no/xrf+v1.5+5v+tolerant.jpg)
 
 Connect in the same way both Arduino, and then connect the Led on Pin 10 on Peer (Arduino Uno) through the resistor.
 The pin header on XRF is similar the one on Xbee, so the pin have a distance of 2mm between them. Breadboard have a distance of 2,54mm between the pin, so you may need an adapter. You can use a Xbee adapter like this:
 
-[https://lh3.googleusercontent.com/-44QE-WmSszA/Ux-IOjJykKI/AAAAAAAAA6g/FcyV2Udz5Ow/w640-h480-no/ftdipowered.jpg]
+![](https://lh3.googleusercontent.com/-44QE-WmSszA/Ux-IOjJykKI/AAAAAAAAA6g/FcyV2Udz5Ow/w640-h480-no/ftdipowered.jpg)
 
 There are basically 2 version of this adapter, active and passive. *Active* usually have on board the 3,3 Volt Regulator and Level Shifter and some led di show activity, so you can power this with 5 Volt. *Passive* usually is a simple connection between RF Module and a Pin Header that fit on a breadboard, so you may need an external 3,3 volt adapter.
 
@@ -70,7 +67,7 @@ But from my test I found best USART Speed and Radio settings combination. Best U
 So with Ciseco XRF Software, set USART Speed at 57600 bbs.
 Now you have to set the radio side too in order to get better performance with souliss. Take a look over this screenshoot:
 
-[https://lh5.googleusercontent.com/-kCxTMPiyrMM/VDHOYewKGEI/AAAAAAAABIE/OV4TyxLrHro/w657-h430-no/Ciseco57600.JPG]
+![](https://lh5.googleusercontent.com/-kCxTMPiyrMM/VDHOYewKGEI/AAAAAAAABIE/OV4TyxLrHro/w657-h430-no/Ciseco57600.JPG)
 
 In the left side of Radio section there are values we nee to change.
 
