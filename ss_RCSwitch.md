@@ -1,35 +1,31 @@
-#summary Control power socket with Souliss and RCSwitch
-
 # Introduction on RF Power Sockets #
 
 The RF Power Sockets are one of the fast and easy way to control an electrical device without be involved in wiring and cabling activities (and either being far from your line 120/220 V), these device shall be placed in between your socket and the device that you are willing to control. These come with a remote control device that allow you to turn them ON and OFF.
 
-Is basically a quick way to get ON/OFF control of simply electrical appliance. If instead of use the original remote control you use a Souliss node, then your RF Sockets cames automatically into the net, including Android control.
+Is basically a quick way to get ON/OFF control of simply electrical appliance. If instead of use the original remote control you use a Souliss node, then your RF Sockets comes automatically into the net, including Android control.
 The RF stands for Radio Frequency, a simple burst modulated at 315 or 433 MHz allow to control the sockets, so we need a relevant RF transmitter to connect with an Arduino node with Ethernet facility.
 
-[https://lh3.googleusercontent.com/-GZvLTAa9ZyU/UjzE6uB-TtI/AAAAAAAAAoQ/WnqT8C_iGtw/w742-h554-no/RCSwitch+-+1.jpg]
+![](https://lh3.googleusercontent.com/-GZvLTAa9ZyU/UjzE6uB-TtI/AAAAAAAAAoQ/WnqT8C_iGtw/w742-h554-no/RCSwitch+-+1.jpg)
 
 ## Start to setup your RF Power Sockets ##
 
 Each RF Socket has an address that can be set via rotary or DIP switches that are located on the back, once inserted in your home socket the RF ones will goes ON and OFF from your remote control.
 
-[https://lh3.googleusercontent.com/-xu0_wp_FtNw/UjzFBIH8yMI/AAAAAAAAAoY/pbuBFw6t7kI/w742-h554-no/RCSwitch+-+2.jpg]
+![](https://lh3.googleusercontent.com/-xu0_wp_FtNw/UjzFBIH8yMI/AAAAAAAAAoY/pbuBFw6t7kI/w742-h554-no/RCSwitch+-+2.jpg)
 
 ## Use RCSwitch to control your socket with Arduino ##
 
 The RCSwitch library runs on Arduino devices and using a cheap RF 315 or 433 MHz transmitter, is an easy way to send a control frame to the sockets. Most of the RF Sockets available on the market use the same coding, these are stored into RCSwitch, so you can control mostly all RF Sockets on the market, no matter the brand.
 
-[https://lh6.googleusercontent.com/-SRoSOzsl1TA/UjzEyz-IzKI/AAAAAAAAAoI/nqADOAfPNF0/w742-h554-no/RCSwitch+-+3.jpg]
+![](https://lh6.googleusercontent.com/-SRoSOzsl1TA/UjzEyz-IzKI/AAAAAAAAAoI/nqADOAfPNF0/w742-h554-no/RCSwitch+-+3.jpg)
 
-On the project page of RCSwitch you can found the instruction to connect your RF transmitter with an Arduino compatible device, you can even change the transmit pin but ensure that is not used by other devices. If you don't know how, just ask on the [http:// forum].
+On the project page of RCSwitch you can found the instruction to connect your RF transmitter with an Arduino compatible device, you can even change the transmit pin but ensure that is not used by other devices. If you don't know how, just ask on the [Community](Community).
 
 ## Integrate RCSwitch with Souliss ##
 
 At this time you should be able to control your sockets via Arduino, the next step is to integrate this in Souliss. If quite straightforward, just need to link the output of Souliss to RCSwitch send.
 
 This code is based on [Souliss_ex02_FiatLux] example and just adds some code to integrate with RCSwitch, we will shown the adding and later the full code:
-
-[]
 
 Define an RCSwitch object, this will be used to send control frames to the sockets
 
@@ -72,11 +68,11 @@ if(data_changed) {
 }
 ```
 
-These socket are preatty cheap piece of hardware and doesn't support any readback. So, Souliss cannot read the state of the RF socket but knows the last command that was sent out. This means that you can no longer use the old-fashion remote control, because Souliss will not be notified of the change in the state of the socket.
+These socket are pretty cheap piece of hardware and doesn't support any readback. So, Souliss cannot read the state of the RF socket but knows the last command that was sent out. This means that you can no longer use the old-fashion remote control, because Souliss will not be notified of the change in the state of the socket.
 
-So, the code send out periodically a command to align the socket. This will guaratee that in case of missed command or power lost, the socket get back to the desired state in few minutes, in all the other cases, the socket goes to the state in few seconds.
+So, the code send out periodically a command to align the socket. This will guarantee that in case of missed command or power lost, the socket get back to the desired state in few minutes, in all the other cases, the socket goes to the state in few seconds.
 
-[http://youtu.be/uayn0qkfGN4 See Souliss in action with RCSwitch] 
+![](http://youtu.be/uayn0qkfGN4 See Souliss in action with RCSwitch)
 
 Following the complete code, you can run it directly
 
