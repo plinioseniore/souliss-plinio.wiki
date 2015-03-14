@@ -1,4 +1,4 @@
-# Olimex Support #
+# Use Olimex board with Souliss #
 
 Olimex is a player in the design and manufacturing of electronics development boards, that in the last years has start to move into the Open Hardware. Souliss has started the support of the Olimex hardware to have a set of building-blocks that lets build an interacting node (or Thing) is few steps.
 
