@@ -42,4 +42,5 @@ Note that the WiFi authentication will lock the board in case of failure, so if 
 The use of MOD-WIFI and Microchip MRF24WB0MA doesn't allow the use of user-defined MAC address, so what specified in 
 ```C
 const uint8_t MAC_ADDRESS[] # {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
-``` will not have effect, the MAC address of the MRF24WB0MA is printed on the front label.
+``` 
+will not have effect, the MAC address of the MRF24WB0MA is printed on the front label.
