@@ -174,9 +174,9 @@ Example of wrong configuration are:
 */
 /**************************************************************************/
 #if(QC_ENABLE)
-const uint8_t DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0};
-const uint8_t DEFAULT_SUBMASK[] # {255, 255, 255, 0};
-const uint8_t DEFAULT_GATEWAY[] # {192, 168, 1, 1};
+const uint8_t DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0};
+const uint8_t DEFAULT_SUBMASK[] = {255, 255, 255, 0};
+const uint8_t DEFAULT_GATEWAY[] = {192, 168, 1, 1};
 #endif
 ```
 
@@ -196,9 +196,9 @@ You need to specify only the network of your router as DEFAULT_BASEIPADDRESS[] f
 
 ```C
 #if(QC_ENABLE)
-const uint8_t DEFAULT_BASEIPADDRESS[] # {192, 168, 1, 0};
-const uint8_t DEFAULT_SUBMASK[] # {255, 255, 255, 0};
-const uint8_t DEFAULT_GATEWAY[] # {192, 168, 1, 1};
+const uint8_t DEFAULT_BASEIPADDRESS[] = {192, 168, 1, 0};
+const uint8_t DEFAULT_SUBMASK[] = {255, 255, 255, 0};
+const uint8_t DEFAULT_GATEWAY[] = {192, 168, 1, 1};
 #endif
 ```
 
@@ -213,9 +213,9 @@ The IP configuration as described before gives to the user a full control of the
 Before the _setup()_ include the following to define your IP configuration parameters
 ```C
 // Define the network configuration
-uint8_t ip_address[4]  # {192, 168, 1, 17};
-uint8_t subnet_mask[4] # {255, 255, 255, 0};
-uint8_t ip_gateway[4]  # {192, 168, 1, 1};
+uint8_t ip_address[4]  = {192, 168, 1, 17};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
 ```
 
 Into the _setup()_ use that parameters
