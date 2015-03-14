@@ -38,7 +38,7 @@
   * [Migration Paths](Migration Paths) 
   * [Troubleshoot Souliss](TroubleShootSouliss)
   * [Troubleshoot SoulissApp](TroubleShootSoulissApp)
-  * [Build SoulissApp]
+  * [Build SoulissApp](Build SoulissApp)
 * Source Code
  * [Source Code](Source Code)
  * [Contribute](Contribute)
