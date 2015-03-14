@@ -1,5 +1,3 @@
-#summary One-sentence summary of this page.
-
 # Souliss - Fiat Lux #
 
 ## Control via local and remote wall switches ##
@@ -8,7 +6,7 @@ In latin Fiat Lux means "Let There Be Light" and is the first example that inclu
 where the wall switches are not only connected to the node that can power the lights.
 
 In the schematic is used a Relay Board rather then an LED, using a Relay Board with an amplifier and external
-power supply the circuit is quite similar to power an LED. If using an optoinsulated amplified, is just powering
+power supply the circuit is quite similar to power an LED. If using an opto-insulated amplified, is just powering
 an LED that will then give power to the relay coil.
 
 The data flow is similar to Souliss_ex01_HelloWorld but with two light rather than one, more there is one addictional
@@ -17,13 +15,13 @@ both controlling the lights.
 
 Lights are controller by node number one and this node care of notification to Android interface.
 
-[https://lh5.googleusercontent.com/-cFPTQtooX0k/UYLElTMVlqI/AAAAAAAAAUI/1ng43YfUvH4/s800/soulissex02fiatlux.png]
+![]https://lh5.googleusercontent.com/-cFPTQtooX0k/UYLElTMVlqI/AAAAAAAAAUI/1ng43YfUvH4/s800/soulissex02fiatlux.png)
 
 ## Control via Android Smartphone or Tablet ##
 
 Command and feedback are then available on the Android device, with full control of your lights. The status of the lights is always available in the Android (or any other) interface, also if the command is issued from a wall switch or any other control point.
 
-[https://lh6.googleusercontent.com/-g5mR6Ewwzcc/UYLElG_jRTI/AAAAAAAAAUE/NpfQFMw68jI/s800/soulissex02fiatlux_1.png]
+![](https://lh6.googleusercontent.com/-g5mR6Ewwzcc/UYLElG_jRTI/AAAAAAAAAUE/NpfQFMw68jI/s800/soulissex02fiatlux_1.png)
 
 # Before Compile #
 
