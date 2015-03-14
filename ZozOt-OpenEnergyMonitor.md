@@ -60,5 +60,5 @@ At the end push the *Confirm* button at the bottom of the screen;
 ![](https://lh3.googleusercontent.com/-hW0DSyzZqaY/U-io8EH56QI/AAAAAAAABEg/I4-eeiNoyzs/w332-h567-no/ZozOt_3.png)
 ![](https://lh5.googleusercontent.com/-YlCc5GEVB9c/U-io9PAvGyI/AAAAAAAABE0/OE7RZoDXTtc/w332-h567-no/ZozOt_4.png)
 
-* Push the **Disable** button, on ZozOt OpenEnergyMonitor main screen, for start sending data on Emoncms server.
+* Push the **Enable** button, on ZozOt OpenEnergyMonitor main screen, for start sending data on Emoncms server.
   
