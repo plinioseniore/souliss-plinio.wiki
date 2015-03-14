@@ -15,7 +15,7 @@ both controlling the lights.
 
 Lights are controller by node number one and this node care of notification to Android interface.
 
-![]https://lh5.googleusercontent.com/-cFPTQtooX0k/UYLElTMVlqI/AAAAAAAAAUI/1ng43YfUvH4/s800/soulissex02fiatlux.png)
+![](https://lh5.googleusercontent.com/-cFPTQtooX0k/UYLElTMVlqI/AAAAAAAAAUI/1ng43YfUvH4/s800/soulissex02fiatlux.png)
 
 ## Control via Android Smartphone or Tablet ##
 
