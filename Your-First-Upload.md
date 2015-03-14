@@ -48,7 +48,7 @@ The highlithed row says that the configuration parametes are located into the [Q
 
 ![](https://lh3.googleusercontent.com/-TZtfB1gJ5Yo/UhjHtL3uYuI/AAAAAAAAAiU/a1VPsRDYm7Q/s800/008%2520-%2520Open%2520the%2520QuickCfg%2520file.png)
 
-We go back to the /libraries folder of the Arduino IDE and then into /souliss/conf, here there are all the configuration files available. For most of the standard use, only [QuickCfg.h](QuickConfiguration) is required. Open with [http://notepad-plus-plus.org/ Notepad++] to view properly the code, don't use the Windows Notepad.
+We go back to the /libraries folder of the Arduino IDE and then into /souliss/conf, here there are all the configuration files available. For most of the standard use, only [QuickCfg.h](QuickConfiguration) is required. Open with [Notepad++](http://notepad-plus-plus.org/) to view properly the code, don't use the Windows Notepad.
 
 ![](https://lh5.googleusercontent.com/-nw9e9P-7D2E/UhjHtbCvdII/AAAAAAAAAic/GUC5aVudF_Q/s800/009%2520-%2520Edit%2520QuickCfg%252C%2520step%25201.png)
 
