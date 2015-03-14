@@ -135,10 +135,10 @@ Use them as :
 
 Example:
 
-```C
+```java
 Number HEALTH_Nodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0) {souliss#"D98:0:998"}
 ```
-```C
+```java
 String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss#"D99:0:999"}
 ```
 
