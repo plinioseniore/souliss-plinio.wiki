@@ -6,12 +6,12 @@ Olimex is a player in the design and manufacturing of electronics development bo
 
 The following boards are supported in Souliss, these can be combined using the UEXT connector to merge different functionality :
 
-** Microcontroller Boards **
+**Microcontroller Boards**
 * Olimexino-328  (Arduino Duemilanove compatible)
 * Olimexino-32U4 (Arduino Leonardo compatible)
 * AVR-T32U4      (Arduino Leonardo compatible) 
 
-** Transceiver Boards **
+**Transceiver Boards**
 * MOD-ENC28J60   (Ethernet Trasceiver)
 * MOD-WIFI       (WiFi Transceiver)
 * ... (wireless modules are coming)
@@ -67,7 +67,7 @@ In the picture below we have removed the pins that are used by I2C (SDA, SCK) an
 
 The I2C electrical standard uses open drain drivers to share the bus over multiple devices, the bus needs to be pulled up at one point and data transmission is achieved pulling low the bus.
 
-A correct design needs only one pullup point (for both SDA and SCK) with resistor values that are based on the total capacitance (that depends on bus length and number of devices). Different pullups values affect the rising time and maximum values of the signal over the bus, have a look [http://www.dsscircuits.com/articles/effects-of-varying-i2c-pull-up-resistors.html here] for more details.
+A correct design needs only one pullup point (for both SDA and SCK) with resistor values that are based on the total capacitance (that depends on bus length and number of devices). Different pullups values affect the rising time and maximum values of the signal over the bus, have a look  [here](http://www.dsscircuits.com/articles/effects-of-varying-i2c-pull-up-resistors.html) for more details.
 
 As general rule, a 4.7k resistors are used as pullups and some boards (like the Olimex one) may include those pullups, in Olimex case all boards have pullups on both master and slave side, some special care should be carried out for that.
 
