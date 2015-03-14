@@ -2,6 +2,10 @@
 
 The wiki contains all the information needed to setup a Souliss network, it include details on supported architectures and implementations.
 
+
+Keep it open! 
+<a href#'https://pledgie.com/campaigns/27771'><img alt#'Click here to lend your support to: Souliss, Arduino-based smarthome networking framework and make a donation at pledgie.com !' src#'https://pledgie.com/campaigns/27771.png?skin_name#chrome' border#'0' >
+
 ## Brief about Souliss ##
 
 Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logics and communications.
