@@ -1,6 +1,6 @@
 # Introduction #
 
-In order to simply the first upload of the [Soulisshttp://www.souliss.net) sketches into your Arduino or compatible board, we have build a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
+In order to simply the first upload of the [Souliss](http://www.souliss.net) sketches into your Arduino or compatible board, we have build a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
 
 ## Prerequisites ##
 
@@ -20,7 +20,7 @@ You can get the last Souliss code from the [Google Code Repository](Downloads), 
 
 Go into the [Downloads](Downloads) page and select the repository link from Google Drive.
 
-![][https://lh3.googleusercontent.com/-zRWDIvSIbGM/UhjHrQyp5FI/AAAAAAAAAho/1JP-01yW6nA/s800/002%2520-%2520Souliss%2520Code%2520Repository.png]
+![](https://lh3.googleusercontent.com/-zRWDIvSIbGM/UhjHrQyp5FI/AAAAAAAAAho/1JP-01yW6nA/s800/002%2520-%2520Souliss%2520Code%2520Repository.png)
 
 Download the last available code, you will get a ZIP file that contains documents and code.
 
