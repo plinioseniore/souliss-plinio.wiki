@@ -47,7 +47,7 @@ The following HTTP GET request are accepted:
 
 
 The response is always an HTTP OK 200 followed by the XML:
-```C
+```HTTP
 <id_n_><s_m_>_val_</s_m_><s_m+1_>_val_</s_m+1_>...<s_nodes_>_val_</s_nodes_></id_n_>
 ```
 
@@ -55,19 +55,19 @@ The response is always an HTTP OK 200 followed by the XML:
 
 Some examples of valid URLs and response for a Gateway node with Persistance mode active and IP address 192.168.1.17
 
-```XML
+```HTTP
 Request typical logic data definition, node 0
 http://192.168.1.17/typicals?id=0
 <id0><s0>21</s0><s1>11</s1></id0>
 ```
 
-```XML
+```HTTP
 Request typical logic data definition, node 1
 http://192.168.1.17/typicals?id=1
 <id1><s0>11</s0><s1>11</s1><s2>11</s2><s3>11</s3></id1>
 ```
 
-```XML
+```HTTP
 Request actual state and then force the first logic, for node 0
 http://192.168.1.17/status?id=0
 <id0><s0>0</s0><s1>0</s1></id0>
@@ -76,7 +76,7 @@ http://192.168.1.17/status?id=0
 <id0><s0>1</s0><s1>0</s1></id0>
 ```
 
-```XML
+```HTTP
 Request actual state and then force the first logic, for node 1
 http://192.168.1.17/status?id=1
 <id1><s0>0</s0><s1>0</s1><s2>0</s2><s3>0</s3></id1>
@@ -85,7 +85,7 @@ http://192.168.1.17/status?id=1
 <id1><s0>0</s0><s1>0</s1><s2>0</s2><s3>0</s3></id1
 ```
 
-```XML
+```HTTP
 A request for a node that hasn't been connected
 http://192.168.1.17/status?id=2
 <id2></id2>
