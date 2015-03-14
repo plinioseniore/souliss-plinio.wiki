@@ -1,5 +1,3 @@
-#summary Guidelines for troubleshooting Souliss framework
-
 # Troubleshooting Souliss #
 
 In some cases, you are not able to get in communication with nodes within your Souliss network and needs some tools to find out the problem or gives details to the support team. For this reason the layers that empower the Souliss communication has a _debug mode that logs on a console how incoming frames are processed.
@@ -15,16 +13,19 @@ You can use the _Serial Monitor_ of the Arduino IDE or other equivalent software
 Some components of Souliss has a _Debug / Logging mode_ that can be activated from the _user configuration files_ located into the _souliss/conf_ folder of your IDE. Below the list of such components:
 
 | Component or Layer | Debug Option | Configuration File |
+|---|---|---|
 | vNet | VNET_DEBUG | vNetCfg.h |
-| !MaCaco | !MaCaco_DEBUG | !MaCacoCfg.h |
+| MaCaco | MaCaco_DEBUG | MaCacoCfg.h |
 | uIP | UIP_LOGGING | uIPopt.h |
-| Modbus | MODBUS_DEBUG | !SoulissCfg.h |
-| XML Interface | XMLSERVER_DEBUG | !SoulissCfg.h |
-| Souliss | SOULISS_DEBUG | !SoulissCfg.h |
+| Modbus | MODBUS_DEBUG | SoulissCfg.h |
+| XML Interface | XMLSERVER_DEBUG | SoulissCfg.h |
+| Souliss | SOULISS_DEBUG | SoulissCfg.h |
 
 Into the sketch, add into the setup() the following code:
 
-```CSerial.begin(9600);```
+```C
+Serial.begin(9600);
+```
 
 As important note, the debugging messages are loaded into the RAM and consume a quite big amount of, based on your configuration you can have one or more debugging mode set at same time. Using debugging mode can cause crash of the nodes due to the high RAM usage.
 Is mandatory to reset the debug mode for normal operations.
