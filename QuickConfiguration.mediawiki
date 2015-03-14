@@ -1,10 +1,8 @@
-#summary Framework Quick Configuration Mechanism
-
 # Quick Configuration Mechanism #
 
 The Quick Configuration is a simplified way for the configuration of the framework, that basically allow to specify the hardware configuration and then load the proper drivers and code. 
 
-As first option you can configure your setup directly into the conf/!QuickCfg.h file before compile and load your code in the board. But is more comfortable to define those parameters directly [inSketch into the sketch], so that you haven't to modify the !QuickCfg.h file every time that you compile a node.
+As first option you can configure your setup directly into the conf/QuickCfg.h file before compile and load your code in the board. But is more comfortable to define those parameters directly [into the setch](inSketch), so that you haven't to modify the QuickCfg.h file every time that you compile a node.
 
 ## Enable Quick Configuration ##
 
@@ -129,7 +127,7 @@ A gateway node can collect data from all other in the network and makes them ava
 
 If you want to transfer data using an external library based on Arduino Ethernet Library the proper gateway option need to be selected.
 
-More the [Interfaces Persistance Mode] can be activated, this allow a single node to retrieve data from all others in the network. Refer to [Interfaces this link] for limits.
+More the [Persistance Mode](Interfaces) can be activated, this allow a single node to retrieve data from all others in the network. Refer to [this link](Interfaces) for limits.
 
 ## Enable an Interface, if needed ##
 
@@ -226,4 +224,4 @@ Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
 SetAsGateway((U16)ip_address[3]); // Use 17 as vNet Address	
 ```
 
-Alternatively you can use the standard Arduino Ethernet Library to define an IP address or to use DHCP and DNS, follow [ArduinoEthernetLibrary Arduino Ethernet Library guide] as reference.
+Alternatively you can use the standard Arduino Ethernet Library to define an IP address or to use DHCP and DNS, follow [Arduino Ethernet Library guide](ArduinoEthernetLibrary) as reference.
