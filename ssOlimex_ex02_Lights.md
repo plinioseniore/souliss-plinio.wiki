@@ -1,6 +1,6 @@
-# Souliss - Lights control with Olimex relay board # 
+# Souliss - Lights control with Olimex relay board 
 
-## Android and Modbus Control ##
+## Android and Modbus Control 
 
 This node can control the relays of the Olimex MOD-IO2 via Android or any Modbus master application, is connected to the internal network (LAN) via Olimex MOD-ENC28J60 trasceiver based on Microchip ENC28J60. 
 
