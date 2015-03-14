@@ -1,8 +1,6 @@
-#summary Interface based on HTTP/XML
-
 # Introduction #
 
-An HTML/XML interface can be added to Souliss' sketch, this is a polling based and works either with or without [Gateway Persistance] mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data.
+An HTML/XML interface can be added to Souliss' sketch, this is a polling based and works either with or without [Persistance](Gateway) mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data.
 
 ```C
 /**************b************************************************************/
@@ -23,7 +21,7 @@ Value
 #endif
 ```
 
-In the QuickConfiguration file you need to select the HTTP XML Interface option (or using [inSketch inSketch]). It can provide data from the whole network enabling the [Gateway Persistance] mode.
+In the QuickConfiguration file you need to select the HTTP XML Interface option (or using [inSketch](inSketch)). It can provide data from the whole network enabling the [Persistance](Gateway) mode.
 
 ## Application Programming Interface ##
 
@@ -34,7 +32,7 @@ In the _setup()_ after the _Set_ of the typical logic used in the sketch
 void XMLSERVERInit(U8 *memory_map);
 ```
 
-In the _loop()_ into a _FAST_ phase that runs as [SoulissAPI Souliss_CommunicationData]
+In the _loop()_ into a _FAST_ phase that runs as [Souliss API](Souliss API)
 ```C
 void XMLSERVERInterface(U8 *memory_map);
 ```
@@ -42,10 +40,10 @@ void XMLSERVERInterface(U8 *memory_map);
 ## Interaction ##
 
 The following HTTP GET request are accepted:
-  * GET /typicals?id#_id_num_
-  * GET /status?id#_id_num_
-  * GET /force?id#_id_num_&slot#_slot_num_&val#_val_num_
-  * GET /force?typ#_typ_val_&val#_val_num_
+* GET /typicals?id=_id_num_
+* GET /status?id=_id_num_
+* GET /force?id=_id_num_&slot=_slot_num_&val=_val_num_
+* GET /force?typ=_typ_val_&val=_val_num_
 
 
 The response is always an HTTP OK 200 followed by the XML:
@@ -57,46 +55,46 @@ The response is always an HTTP OK 200 followed by the XML:
 
 Some examples of valid URLs and response for a Gateway node with Persistance mode active and IP address 192.168.1.17
 
-```C
+```XML
 Request typical logic data definition, node 0
-http://192.168.1.17/typicals?id#0
+http://192.168.1.17/typicals?id=0
 <id0><s0>21</s0><s1>11</s1></id0>
 ```
 
-```C
+```XML
 Request typical logic data definition, node 1
-http://192.168.1.17/typicals?id#1
+http://192.168.1.17/typicals?id=1
 <id1><s0>11</s0><s1>11</s1><s2>11</s2><s3>11</s3></id1>
 ```
 
-```C
+```XML
 Request actual state and then force the first logic, for node 0
-http://192.168.1.17/status?id#0
+http://192.168.1.17/status?id=0
 <id0><s0>0</s0><s1>0</s1></id0>
-http://192.168.1.17/force?id#0&slot#0&val#1
-http://192.168.1.17/status?id#0
+http://192.168.1.17/force?id=0&slot=0&val=1
+http://192.168.1.17/status?id=0
 <id0><s0>1</s0><s1>0</s1></id0>
 ```
 
-```C
+```XML
 Request actual state and then force the first logic, for node 1
-http://192.168.1.17/status?id#1
+http://192.168.1.17/status?id=1
 <id1><s0>0</s0><s1>0</s1><s2>0</s2><s3>0</s3></id1>
-http://192.168.1.17/force?id#0&slot#0&val#1
-http://192.168.1.17/status?id#1
+http://192.168.1.17/force?id=0&slot=0&val=1
+http://192.168.1.17/status?id=1
 <id1><s0>0</s0><s1>0</s1><s2>0</s2><s3>0</s3></id1
 ```
 
-```C
+```XML
 A request for a node that hasn't been connected
-http://192.168.1.17/status?id#2
+http://192.168.1.17/status?id=2
 <id2></id2>
 ```
 
 ```C
 Set Brightness intensity for T19 typical
-At slot 0 we have a T19. This command will set the brighness at 150
-http://192.168.1.17/force?id#1?slot#0?val#34,150
+At slot 0 we have a T19. This command will set the brightness at 150
+http://192.168.1.17/force?id=1?slot=0?val=34,150
 
 NB. All command and value, must send in decimal. SET command are 0x22 # 34 dec
 	command and value must be comma separated
@@ -108,20 +106,23 @@ The HTTP/XML interface runs either on Ethernet boards with embedded TCP/IP suppo
 There are several cases, a summary is reported in the following table:
 
 | (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+|---|---|---|
 | Default (45, 24) | Not supported | Supported |
 | Small (8, 10) | Supported | Supported |
 _Microcontroller ATmega328 with embedded TCP/IP stack_
 
 
 | (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+|---|---|---|
 | Default (45, 24) | Not supported | Not supported |
 | Small (8, 10) | Not supported | Not supported |
 _Microcontroller ATmega328 with software TCP/IP stack_
 
 
 | (Nodes, Slot) | Persistance Mode Enabled | Persistance Mode Disabled |
+|---|---|---|
 | Default (45, 24) | Supported | Supported |
 | Small (8, 10) | Supported | Supported |
 _Microcontroller ATmega2560 with embedded or software TCP/IP stack_
 
-The RAM and FLASH usage is increased either due [Gateway Persistance] mode and the needs of the Interface itself.
+The RAM and FLASH usage is increased either due [Persistance](Gateway) mode and the needs of the Interface itself.
