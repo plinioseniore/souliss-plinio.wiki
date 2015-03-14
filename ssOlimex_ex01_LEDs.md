@@ -44,3 +44,5 @@ The use of MOD-WIFI and Microchip MRF24WB0MA doesn't allow the use of user-defin
 const uint8_t MAC_ADDRESS[] # {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
 ``` 
 will not have effect, the MAC address of the MRF24WB0MA is printed on the front label.
+
+Please note that the firmware of MRF24WB0MA  may affect compatiblity with Souliss drivers for this module, refer to [Supported Hardware](Supported Hardware)
