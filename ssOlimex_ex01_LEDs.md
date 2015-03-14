@@ -1,5 +1,3 @@
-#summary The Hello World using Olimex boards
-
 # Souliss - Hello World with Olimex #
 
 ## Control your LEDs ## 
@@ -11,9 +9,9 @@ Every time that le LED state change, the Souliss framework report that to all su
 
 Into the example ssOlimex_ex01_LEDs there are the details for the connection and the configuration settings that must be used before compiling and loading the code.
 
-[https://lh4.googleusercontent.com/-wZBnNa0EaWo/UYLFiXSsvPI/AAAAAAAAAUo/ycTrPL289BY/s800/ssolimexex01leds.png]
+![](https://lh4.googleusercontent.com/-wZBnNa0EaWo/UYLFiXSsvPI/AAAAAAAAAUo/ycTrPL289BY/s800/ssolimexex01leds.png)
 
-Basically there is nothing different from [Souliss_ex01_HelloWorld], is only required to specify the hardware setup used.
+Basically there is nothing different from [Souliss_ex01_HelloWorld](Souliss_ex01_HelloWorld), is only required to specify the hardware setup used.
 
 ```C
 	Board Conf Code			Board Model
