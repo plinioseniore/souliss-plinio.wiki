@@ -46,5 +46,6 @@
 * [Community](Community)
 
 Keep it open! 
-
+<dl>
 <a href#'https://pledgie.com/campaigns/27771'><img alt#'Click here to lend your support to: Souliss, Arduino-based smarthome networking framework and make a donation at pledgie.com !' src#'https://pledgie.com/campaigns/27771.png?skin_name#chrome' border#'0' >
+</dl>
