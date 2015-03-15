@@ -1,4 +1,4 @@
-* [Introduction](Introduction)
+* [Introduction](Home)
 * Getting started
   * [Getting Started](Getting Started with Souliss ) 
   * [Quick Configuration](QuickConfiguration) 
