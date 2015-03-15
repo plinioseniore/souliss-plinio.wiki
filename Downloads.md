@@ -10,9 +10,9 @@ Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.co
 Next release | Souliss Friariello | [View Code](https://github.com/souliss/souliss/tree/friariello)
 
 
-Please refer to the [hardware supported board](SupportedHardwarePlatform) or ask on the [Community](Community) for more details.
+Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details.
 
-Once downloaded, a starting point if you are a beginner is [the first upload guide](YourFirstUpload) and the [getting started guide](GettingStartedwithSouliss).
+Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
 
 ### Older Release ###
 

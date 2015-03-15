@@ -22,7 +22,7 @@ Those are available in the Arduino IDE under _File -> Examples -> Souliss_ and c
 
 ### Hardware Dedicated Examples ###
 
-Those are similar to general ones, but use dedicated [hardware platform](SupportedHardwarePlatform) that are supported in Souliss, are available under _File -> Examples -> Souliss -> hardware_ and are grouped by manufacturer.
+Those are similar to general ones, but use dedicated [hardware platform](Supported Hardware Platform) that are supported in Souliss, are available under _File -> Examples -> Souliss -> hardware_ and are grouped by manufacturer.
 
 ## Examples ##
 
@@ -44,5 +44,5 @@ Here the list of the examples and the relevant details
 * [ssOlimex_ex03_Lights](ssOlimex_ex03_Lights)
 * [ssOlimex_ex04_RemoteMyGarage](ssOlimex_ex04_RemoteMyGarage)
 * [ssOlimex_ex05_RGBStrip](ssOlimex_ex05_RGBStrip)
-* [ssOpenElectronics_ex01_RGBStrip]()
-* [ssOpenElectronics_ex02_TwinStrips]()
+* [ssOpenElectronics_ex01_RGBStrip](ssOpenElectronics_ex01_RGBStrip)
+* [ssOpenElectronics_ex02_TwinStrips](ssOpenElectronics_ex02_TwinStrips)

@@ -16,7 +16,7 @@ If you want to contribute to Souliss writing code, you should use the below proc
 
 ## Contribute with your code or share your bugfix
 
-Souliss use [http://en.wikipedia.org/wiki/Git_%28software%29](Git) a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many clone repositories with changes of their own, and then some of those can be merged back into the main repository. 
+Souliss use [Git](http://en.wikipedia.org/wiki/Git_%28software%29) a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many clone repositories with changes of their own, and then some of those can be merged back into the main repository. 
 
 Git as distributed VCS allows multiple people working at same time, without have to sync continuously their work, but just doing it once at end of their activity. *Every one can clone the code and start its own repository, that later will be merged in the upstream code.*
 

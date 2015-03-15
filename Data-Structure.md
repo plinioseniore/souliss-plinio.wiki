@@ -8,7 +8,7 @@ The Souliss protocol is based on MaCaco that defines both an event-based protoco
 
 The data structure (called *MaCaco Shared Memory Area*) from the user point of view is split in three sub-areas:
 
-[](https://lh4.googleusercontent.com/-40UliMd4skY/UYU7TpWoOlI/AAAAAAAAAWo/NQJAB-vOwqA/s800/!MaCaco%2520Data%2520Protocol.png)
+![](https://lh4.googleusercontent.com/-40UliMd4skY/UYU7TpWoOlI/AAAAAAAAAWo/NQJAB-vOwqA/s800/!MaCaco%2520Data%2520Protocol.png)
 
 * TYPICAL LOGIC (in short TYPICAL) : It's a logic or a functionality that is standard for a generic type of device, representing a physical appliance (ie. sensors, lights, or a gate motor, etc.). It is addressed with an unique *identification number*. These identification numbers and the logic associated to a Typical are not defined in MaCaco, but at the application level. In the Data Structure an area for holding the defined Typicals is allocated.
 

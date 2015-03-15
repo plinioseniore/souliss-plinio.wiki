@@ -8,7 +8,7 @@ The *Peer* is a node use only the USART controller connected to a Ciseco radio a
 
 ## Network Configuration ##
 
-For each communication interface an address in the relevant address range shall be assigned, refer to the [supported network architectures](Supported Network Architecture ), so the gateway node will have two address and the peer only one.
+For each communication interface an address in the relevant address range shall be assigned, refer to the [supported network architectures](Supported Network Architecture), so the gateway node will have two address and the peer only one.
 
 ```C
 As example consider to define the following addresses

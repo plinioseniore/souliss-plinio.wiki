@@ -39,8 +39,8 @@ There are several platforms available that can run Souliss, all are based on AVR
 ## Getting Started with Souliss ##
 
 * [Supported Hardware Platform](Supported Hardware Platform)
-* [Load Souliss on your Nodes](GettingStartedwithSouliss)
-* [Step by step with screenshots](YourFirstUpload)
+* [Load Souliss on your Nodes](Getting Started with Souliss)
+* [Step by step with screenshots](Your First Upload)
 * [Examples](Examples)
 * [SoulissAPI](SoulissAPI)
 * [Data Structure](Data Structure)
@@ -51,7 +51,7 @@ There are several platforms available that can run Souliss, all are based on AVR
 
 ## Interfaces ##
 * [Interfaces](Interfaces)
-* [Interact via Modbus TCP](InteractModbus )
+* [Interact via Modbus TCP](InteractModbus)
 * [Interact via Modbus RTU](InteractModbus)
 * [Interact via HTTP (Commands only)](InteractHTTP)
 
@@ -61,4 +61,4 @@ There are several platforms available that can run Souliss, all are based on AVR
 
 ## Troubleshooting ##
 * [Data Sniffing](Data Sniffing)
-* [Troubleshoot SoulissApp](Troubleshoot SoulissApp)
+* [Troubleshoot SoulissApp](TroubleshootSoulissApp)

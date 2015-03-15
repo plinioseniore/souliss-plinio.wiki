@@ -25,7 +25,7 @@ The following list board, transceiver and I/O board that are directly supported 
 * Wiznet W5200 (Ethernet)
 * Wiznet W5500 (Ethernet)
 * Microchip ENC28J60 (Ethernet)
-* Microchip MRF24WB0MA (!WiFi) up to firmware release 0x120C
+* Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
 * Atmel AVR USART
 * Ciseco XRF 900 MHz Radio (through USART)
 * Maxim RS485 (through USART)

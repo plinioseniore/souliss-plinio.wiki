@@ -95,31 +95,31 @@ where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99
 An example of the *.items* configuration files is below, consider that openHAB has its own syntax for the configuration files.
 
 ```C
-Switch LuceSogg	"LuceSogg" (GF_Soggiorno, TechnicView_Node0) {souliss#"T11:0:6", autoupdate#false}
+Switch LuceSogg	"LuceSogg" (GF_Soggiorno, TechnicView_Node0) {souliss="T11:0:6", autoupdate=false}
 ```
 ```C
-Number Temperature_GF_Soggiorno "Temperatura Soggiorno [%.1f °C]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss#"T52:0:0", autoupdate#false}
+Number Temperature_GF_Soggiorno "Temperatura Soggiorno [%.1f °C]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss="T52:0:0", autoupdate=false}
 ```
 ```C
-Number Umidita_GF_Soggiorno "Umidità Soggiorno [%.1f %%]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss#"T53:0:2", autoupdate#false}
+Number Umidita_GF_Soggiorno "Umidità Soggiorno [%.1f %%]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss="T53:0:2", autoupdate=false}
 ```
 ```C
-Number Consumo_GF_Soggiorno "Consumo [%.1f W]" <energy>	(GF_Temperature, TechnicView_Node0) {souliss#"T57:0:4", autoupdate#false}
+Number Consumo_GF_Soggiorno "Consumo [%.1f W]" <energy>	(GF_Temperature, TechnicView_Node0) {souliss="T57:0:4", autoupdate=false}
 ```
 ```C
-Rollershutter Shutter1_GF_Soggiorno "Tenda1" (GF_Soggiorno, TechnicView_Node3 {souliss#"T22:3:0", autoupdate#false} 
+Rollershutter Shutter1_GF_Soggiorno "Tenda1" (GF_Soggiorno, TechnicView_Node3 {souliss="T22:3:0", autoupdate=false} 
 ```
 ```C
-Contact ContattoTest "Contatto" (GF_Soggiorno, Lights) {souliss#"T13:0:1", autoupdate#true}
+Contact ContattoTest "Contatto" (GF_Soggiorno, Lights) {souliss="T13:0:1", autoupdate#true}
 ```
 ```C
-Contact C2 "BIT 3" (GF_Soggiorno, TechnicView_Node3) {souliss#"T1A:3:5:2"}
+Contact C2 "BIT 3" (GF_Soggiorno, TechnicView_Node3) {souliss="T1A:3:5:2"}
 ```
 ```C
-Contact C3 "BIT 4" (GF_Soggiorno, TechnicView_Node3) {souliss#"T1A:3:5:3"}
+Contact C3 "BIT 4" (GF_Soggiorno, TechnicView_Node3) {souliss="T1A:3:5:3"}
 ```
 ```C
-Color  RGB_Led_Strip_1 "RGB Led Strip 1" <slider> (GF_Soggiorno)  {souliss#"T16:0:2", autoupdate#false}
+Color  RGB_Led_Strip_1 "RGB Led Strip 1" <slider> (GF_Soggiorno)  {souliss="T16:0:2", autoupdate=false}
 ```
 
 ### Service Typicals  ###
@@ -129,17 +129,17 @@ In order to track the health and timestamps two service Typicals has been introd
 Use them as :
 
 ```C
-{souliss#"D98:<nodeNumber>:998"}
-{souliss#"D99:<nodeNumber>:999"}
+{souliss="D98:<nodeNumber>:998"}
+{souliss="D99:<nodeNumber>:999"}
 ```
 
 Example:
 
 ```java
-Number HEALTH_Nodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0) {souliss#"D98:0:998"}
+Number HEALTH_Nodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D98:0:998"}
 ```
 ```java
-String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss#"D99:0:999"}
+String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
 ```
 
 ### Download Binding Java Binary File ###

@@ -32,7 +32,7 @@ In the _setup()_ after the _Set_ of the typical logic used in the sketch
 void XMLSERVERInit(U8 *memory_map);
 ```
 
-In the _loop()_ into a _FAST_ phase that runs as [Souliss API](Souliss API)
+In the _loop()_ into a _FAST_ phase that runs as [Souliss API](SoulissAPI)
 ```C
 void XMLSERVERInterface(U8 *memory_map);
 ```
