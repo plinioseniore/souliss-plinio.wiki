@@ -1,6 +1,6 @@
 # Introduction #
 
-All the activities behind Souliss are shared and you can get the source code according to GNU GPLv3 license, or asking for a re-licensing is you want to include Souliss in your commercial product.
+All the activities behind Souliss are shared and you can get the source code according to GNU GPLv3 license, you can use Souliss without any fee even in commercial products, share back your modified code is requested as per license constrains. At your option you can request to re-license your code.
 
 As any open-source project [contribution](Contribute) are always appreciated and in some cases may be mandatory according to the license.
 
