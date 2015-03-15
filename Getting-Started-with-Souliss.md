@@ -49,7 +49,7 @@ From the Arduino website (http://www.arduino.cc/) you can get the starting guide
 
 ## Step 6: Configure Souliss features ##
 
-You need to specify which is your hardware platform, follow the [Quick Configuration](Quick Configuration) guide to setup properly Souliss before compile. Then ensure to have a proper configuration of you network on the IP side.
+You need to specify which is your hardware platform, follow the [Quick Configuration](QuickConfiguration) guide to setup properly Souliss before compile. Then ensure to have a proper configuration of you network on the IP side.
 
 ## Step 7 : Compile and load Souliss, then have fun ##
 
