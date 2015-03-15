@@ -20,4 +20,4 @@ If you want to get notification for changes to the source code subscribe the [Gi
 
 #### Download the Source Code ###
 
-For people that are not familiar with Git a direct download is also available from the same link as above.
+For people that are not familiar with Git a direct [download](Download) is also available.
