@@ -6,7 +6,7 @@ The wiki contains all the information needed to setup a Souliss network, it incl
 
 Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logics and communications.
 
-If you already have a [compatible board](Supported Hardware Platform), you can start from any of the [Examples](http://code.google.com/p/souliss/wiki/Examples)
+If you already have a [compatible board](Supported Hardware Platform), you can start from any of the [Examples](Examples)
 
 Thanks to its scalable structure, the functionality of Souliss can be moved over different nodes or merged on a single one, the best solution can be oriented to the network size and requirements.
 

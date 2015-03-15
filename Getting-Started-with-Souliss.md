@@ -53,7 +53,7 @@ You need to specify which is your hardware platform, follow the [Quick Configura
 
 ## Step 7 : Compile and load Souliss, then have fun ##
 
-Once configured as per example guideline, load the example [_Souliss_ex01_HelloWorld_eth1_](http://code.google.com/p/souliss/wiki/Souliss_ex01_HelloWorld) from the IDE in _File -> Examples -> Souliss_ then compile it.
+Once configured as per example guideline, load the example [_Souliss_ex01_HelloWorld_eth1_](Souliss_ex01_HelloWorld) from the IDE in _File -> Examples -> Souliss_ then compile it.
 
 Then start to play with the Android application, set the IP address of your Souliss board and interact with your Things.
 
