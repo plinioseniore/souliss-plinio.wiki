@@ -10,20 +10,19 @@ Souliss is an open-source project based on contribution from people that has int
 
 You can share your feedback using the [Community mailing lists](Community) or report issues directly [Issues](Issues).
 
-To contribute you should be a known member of the [Community](Community), open a topic and discuss your proposal to gain edit access to the wiki.
-
 If you want to contribute to Souliss writing code, you should use the below procedure. Is always suggested to join the [Community mailing list](Community) and introduce your self and your ideas.
 
 ## Contribute with your code or share your bugfix
 
-Souliss use [Git](http://en.wikipedia.org/wiki/Git_%28software%29) a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many clone repositories with changes of their own, and then some of those can be merged back into the main repository. 
+Souliss use [Git](http://en.wikipedia.org/wiki/Git_%28software%29) a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many forked repositories with changes of their own, and then some of those can be merged back into the main repository. 
 
-Git as distributed VCS allows multiple people working at same time, without have to sync continuously their work, but just doing it once at end of their activity. *Every one can clone the code and start its own repository, that later will be merged in the upstream code.*
+Git as distributed VCS allows multiple people working at same time, without have to sync continuously their work, but just doing it once at end of their activity. *Every one can fork the code and start its own repository, that later will be merged in the upstream code.*
 
 If you haven't used Git before, the best is have a read through the web to understand how it works, the basic workflow is in three steps:
-* Clone the code from the main repository
+* Register an account on Github
+* Fork the repository of your interest
 * Apply and commit your changes
-* Request your code to be merged back into the main repository
+* Request a pull from Github, so that your code will be merged back in the main repository
 
 ### Install Git
 
@@ -31,19 +30,7 @@ You can install Git from their official website, consider that it has a command 
 
 ### Create your fork
 
-Now that you have Git installed, you can create your clone from the [https://code.google.com/p/souliss/source/checkout checkout] page using the [https://code.google.com/p/souliss/source/createClone Create a clone] button.
-
-It asks few information to fill in and you will get your online repository, move to Source and then Checkout. 
-
-```C
-https://code.google.com/r/yourname-yourclonename/source/checkout
-```
-
-You can now create your local clone using the _Git Clone_ function from TortoiseGit and passing it the url of your repository, 
-
-```C
-https://code.google.com/r/yourname-yourclonename/
-```
+Fork a repository on Github is straightforward, there is a button on the top left of the Souliss page. Once forked, a clone of the code is available in your repositories and you can use Git to get the code on your machine.
 
 ### Create your own Branch
 
@@ -55,11 +42,8 @@ If you are there, right-click on any file or folder and in the Git menu you will
 
 ### Ready to code
 
-At this point you are free to create and modify your code, test it and ask people in the [Community] to have a try and give feedbacks. Once you are ready, you can ask to merge your code back in the main repository.
+At this point you are free to create and modify your code, test it and ask people in the [Community] to have a try and give feedbacks. 
 
 ### Get your code merged
 
-At this stage, open a [https://code.google.com/p/souliss/issues/entry?template#Review%20request review request] to get your code merged in, specify the url of your clone and specify the owner of the merge.
-You should _Pull_ the latest changes from the main repository, the magic of Git is that in most of the cases the merge require no manual action.
-
-At this time you can be asked for minor modification before your code get included in the main repository.
+Once you are ready, request a pull so that you code will be merged back into the main repository. At this time you can be asked for minor modification before your code get included in the main repository.
