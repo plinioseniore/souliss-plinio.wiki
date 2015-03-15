@@ -42,7 +42,7 @@ If you are there, right-click on any file or folder and in the Git menu you will
 
 ### Ready to code
 
-At this point you are free to create and modify your code, test it and ask people in the [Community] to have a try and give feedbacks. 
+At this point you are free to create and modify your code, test it and ask people in the [Community](Community) to have a try and give feedbacks. 
 
 ### Get your code merged
 
