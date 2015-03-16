@@ -42,5 +42,6 @@
 * Source Code
  * [Source Code](Source Code)
  * [Contribute](Contribute)
+ * [Use Git](Use Git)
 * [Downloads](Downloads)
 * [Community](Community)
