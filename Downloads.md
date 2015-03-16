@@ -2,19 +2,22 @@
 
 ## Souliss, networking framework for Arduino compatible boards ##
 
-The Souliss code is available as opensource and can be downloaded via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list) or via the [Souliss Git repository](https://github.com/souliss/souliss).
+The framework that runs on AVRs is shared as code that you have to compile by yourself using the Arduino IDE or any other tool to compile and upload the code into your board.
+
+**Get the latest code via Git**
+Use Git gives you the opportunity to have your code always updated and share it back easily, is a bit more tricky compared with a simple download (see next paragraph) but we encourage to use it. Refer to [Use Git](Use Git) to have a quick introduction.
+
+**Standard Download**
+You can download the library via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list).
 
 *Description* | *Name* | *Link*
 ---|---|---
 Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
 Next release | Souliss Friariello | [View Code](https://github.com/souliss/souliss/tree/friariello)
 
+Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
 
-Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details.
-
-Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
-
-### Older Release ###
+#### Older Release
 
 As legacy option you can download an older release, please note by default no support is available for older release.
 
@@ -22,7 +25,7 @@ As legacy option you can download an older release, please note by default no su
 ---|---|---
 Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
-### Custom Release ###
+#### Custom Release 
 
 As general approach custom release is a reduced Souliss that fits only a subset of needs, for example to support a single type of hardware. These are generally older than the last stable release.
 
@@ -33,13 +36,14 @@ Stable custom release | [Download](https://drive.google.com/folderview?id=0BzyjH
 
 ## SoulissApp for Android ##
 
-The [SoulissApp] code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp).
+The [SoulissApp](SoulissApp) code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp). Follow the instructions in [Build SoulissApp](Build SoulissApp) to compile the code in Android Studio.
 
+You can download the binary and install them directly into your smartphone via *Play Store* or use an older release:
 
 *Description* | *State* | *Link* 
 ---|---|---
 Stable release | Actual from PlayStore | [Download](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
-Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
+Older release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## openHAB Binding for Souliss ##
 
