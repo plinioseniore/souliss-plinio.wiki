@@ -4,19 +4,19 @@
 
 If you want to have always the latest code, you can **fork** the code and create your own repository clone. If you have never used Git before, GitHub allow you to do most of the activities directly from the browser:
 
-* For the repository that you are interested in ([enlarge picture](https://github.com/souliss/wiki-images/blob/master/gitguide/1_forkrepo.gif))
+* For the repository that you are interested in (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/1_forkrepo.gif)
 
-* Rename the repository, you can use *repository-yourname* ([enlarge picture](https://github.com/souliss/wiki-images/blob/master/gitguide/2_renamerepo.gif))
+* Rename the repository, you can use *repository-yourname* (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/2_renamerepo.gif)
 
-* Create a new branch, so that your code can be merged back in the main one ([enlarge picture](https://github.com/souliss/wiki-images/blob/master/gitguide/3_createbranch.gif))
+* Create a new branch, so that your code can be merged back in the main one (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/3_createbranch.gif)
 
-* Set your branch as default
+* Set your branch as default (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/4_setasdefault.gif)
 
-* Get the code using Tortoise Git or any other client ([enlarge picture](https://github.com/souliss/wiki-images/blob/master/gitguide/5_getcode.gif))
+* Get the code using Tortoise Git or any other client (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/5_getcode.gif)
 
 ## Commit, Sync, Merge and Pull
