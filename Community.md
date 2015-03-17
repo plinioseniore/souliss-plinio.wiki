@@ -4,8 +4,8 @@ As any open source project Souliss is build around a community of people interes
 
 There are two way to communicate:
 
-* Mailing List / Google Group : Is a forum accessible via web and email, that can be used to share your result and ask for assistance and support.
-* Issue Tracker : Is used to report problems, bug or feature request. Is a way to organize requests and bugs and track the solutions.
+* **Mailing List / Google Group** : Is a forum accessible via web and email, that can be used to share your result and ask for assistance and support.
+* **Issue Tracker** : Is used to report problems, bug or feature request. Is a way to organize requests and bugs and track the solutions.
 
 ## Souliss Group
 
