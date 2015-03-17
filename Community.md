@@ -2,7 +2,7 @@
 
 As any open source project Souliss is build around a community of people interested in the topic SmartHome and Distributed Systems. The community members use a Google Group mailing list to keep in touch and share ideas and get help.
 
-There are two way to communicate:
+The following way can be used to communicate:
 
 * **Mailing List / Google Group** : Is a forum accessible via web and email, that can be used to share your result and ask for assistance and support.
 * **Issue Tracker** : Is used to report problems, bug or feature request. Is a way to organize requests and bugs and track the solutions.
