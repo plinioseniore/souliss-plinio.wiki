@@ -45,3 +45,4 @@
  * [Use Git](Use Git)
 * [Downloads](Downloads)
 * [Community](Community)
+* [Donate](https://pledgie.com/campaigns/27771)
