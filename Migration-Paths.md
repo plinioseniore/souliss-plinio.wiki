@@ -33,4 +33,4 @@ Alpha 6.0.x | FN |FN| F | P | P | - | -
 Alpha 5.2.x | P |P | P | F | F | - | -
 Alpha 5.1.x | P | P | P | F | F | - | -
 Alpha 4.0.x | - | - | - | - | - | F | -
-Alpha 3.0.x | - | - | - | - | - | F
+Alpha 3.0.x | - | - | - | - | - | -| F
