@@ -19,6 +19,8 @@ If you want to have always the latest code, you can **fork** the code and create
 * Get the code using Tortoise Git or any other client (right click and select *View Image* to enlarge)
 ![](https://github.com/souliss/wiki-images/blob/master/gitguide/5_getcode.gif)
 
+Ensure to **Checkout** into your own branch and then place the folder directly into the Arduino IDE /libraries. You are now ready to have fun and contribute back.
+
 ## Commit, Sync, Merge and Pull
 
 Once you have your code, you can modify it directly into that folder and all changes will be tracked automatically once you *commit* the code. For each commit you can specify a description.
