@@ -67,7 +67,7 @@ Is based on previous KMTronic board but use the ATmega32U4 (as Arduino Leonardo)
 
 Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration and are directly compatible with the relevant Arduino Duemilanove and Leonardo, it can be expanded with transceiver and I/O boards using the UEXT connector.
 
-Refer to the wiki's OlimexSupport page for further details.
+Refer to the wiki's [Olimex Support](Olimex Support] page for further details.
 
 ### AirQ Network Boards ###
 
