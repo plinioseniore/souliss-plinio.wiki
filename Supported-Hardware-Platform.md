@@ -7,7 +7,7 @@ Souliss is mostly written in C and can be ported easily to any microcontroller a
 The following list board, transceiver and I/O board that are directly supported in Souliss, for those are available examples to run it in minutes:
 
 **Boards :**
-* Freaklabs Chibiduino v1
+* Freaklabs Chibiduino
 * Arduino Boards (UNO, Duemilanove, Leonardo, Ethernet, Mega)
 * KMTronic DINo
 * KMP Electronics DINo II
@@ -42,8 +42,6 @@ The following list board, transceiver and I/O board that are directly supported 
 
 Runs over an Atmel ATmega328P in 8 MHz configuration and has an Atmel AT86RF230 wireless transceiver, you can use its I/O pins to link objects.
 You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60.
-
-Actually only version 1 of Chibiduino is supported.
 
 ### Arduino Boards ###
 
