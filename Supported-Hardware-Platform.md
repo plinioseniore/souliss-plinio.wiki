@@ -7,7 +7,7 @@ Souliss is mostly written in C and can be ported easily to any microcontroller a
 The following list board, transceiver and I/O board that are directly supported in Souliss, for those are available examples to run it in minutes:
 
 **Boards :**
-* Freaklabs Chibiduino
+* Freaklabs Chibiduino ver 2.4GHz 
 * Arduino Boards (UNO, Duemilanove, Leonardo, Ethernet, Mega)
 * KMTronic DINo
 * KMP Electronics DINo II
