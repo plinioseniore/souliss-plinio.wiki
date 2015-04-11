@@ -8,7 +8,7 @@
   * [Speak Easy Coding](SpeakEasy)
 * Build your Souliss
   * [Gateway](Gateway)
-  * [Add Nodes](Add Communication Channels)
+  * [Add Nodes](Add Nodes)
   * [Bridging and Routing](Add Multiple Media)
   * [inSketch Conf Mode](inSketch)
   * [Souliss API](SoulissAPI) 
