@@ -23,7 +23,7 @@ This module runs using the M1 (UDP/IP Unicast) and M3 (UDP/IP Broadcast) of vNet
 
 Add the following configuration files in order to setup your ESP8266
 
-```
+```C
 #include "conf/wifiESP8266.h"
 ```
 
@@ -34,7 +34,7 @@ If the node is used as gateway, the *Gateway.h* configuration file shall be incl
 The driver use by default the [Dynamic Addressing](Dynamic Addressing) mode because the IP address cannot be set manually, so you could only specify addresses for M3 or let the module get an M3 address automatically.
 
 In case of a gateway node, with statically assigned addresses
-```
+```C
 ...
 
 #include "conf/Gateway.h"
@@ -56,7 +56,7 @@ setup()
 ```
 
 In case of a peer node, with statically assigned addresses
-```
+```C
 ...
 
 #include "conf/wifiESP8266.h"
