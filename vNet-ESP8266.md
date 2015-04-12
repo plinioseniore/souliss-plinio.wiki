@@ -103,7 +103,7 @@ The following list the used AT commands and the expected behavior
 | AT Command | Description | ESP8266 Expected Response  |
 | ---|-------------| -----|
 | AT+RST | Software reset of the ESP8266 module | - |
-| AT+CWJAP="<ssid>","<password>"| Connect to a WiFi network | OK |
+| AT+CWJAP=...| Connect to a WiFi network | OK |
 | AT+CIFSR | Module IP address | 192.168.1.77 (example IP address) |
 | AT+CIPMUX=1 | Set multiple connection mode | OK |
 | AT+CIPSERVER=0,230 | Start listening on port 230 for UDP and TCP | OK | 
