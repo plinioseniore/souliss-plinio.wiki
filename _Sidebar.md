@@ -10,6 +10,7 @@
   * [Gateway](Gateway)
   * [Add Nodes](Add Nodes)
   * [Bridging and Routing](Add Multiple Media)
+  * [Peer to Peer](Peer2Peer)
   * [inSketch Conf Mode](inSketch)
   * [Souliss API](SoulissAPI) 
   * [Predefined Logics (Typicals)](Typicals)
