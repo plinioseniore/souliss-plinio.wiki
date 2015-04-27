@@ -1,45 +1,47 @@
 # Getting Started with Souliss #
 
-Souliss is a framework that runs with different configurations over more hardware platforms, so a bit of configuration is requested before compiling, the following checklist should help you in the first approach with Souliss. Take your time to read basic documentation, as this will help you saving time to build your first running project.
+Souliss is an interconnection framework composed of two main parts: 
+
+* The **framework** : Is the code that runs on your nodes, is distributed as source code and need to be compiled and loaded on your nodes. A node is an interacting object, based on an Arduino compatible electronics module.
+* The **user interface** : Is the way you can interact with your nodes, [SoulissApp](SoulissApp) is the starting point and lets you control your nodes from any Android based device. There are others user interfaces, but keeps things simple now.
+
+The following checklist will help you getting started with Souliss, is generally a task that require less than an hour if you are used with Arduino enviroments.
 
 ## Getting Started Checklist :
 
-* Get the last supported Arduino IDE
-* Verify the hardware platform
-* Get the last Souliss code for Arduino / AVR
-* Get the last Souliss Android application
-* Verify the Blink exampele
+* Verify if your node is supported
+* Get the latest supported Arduino IDE
+* Get the latest Souliss *framework* code for Arduino
+* Get the latest [SoulissApp](SoulissApp) Android application
+* Verify the Blink example
 * Configure the Souliss
 * Compile and load Souliss, then have fan
 
-## Step 1 : Get the last supported Arduino IDE ##
+## Step 1 : Verify if your node is supported
 
-Souliss is written mostly in C, with some C++ and can be easily ported on every microcontroller, although is released to be compiled directly with the Arduino IDE.
+The Souliss *framework* is designed to run on multiple architectures and communication interfaces, so you should first verify which are the [supported hardware platforms](Supported Hardware Platform). If your hardware is listed, then you can move further.
 
-In release notes we specify which is the latest supported Arduino IDE, actually the code is tested on Arduino IDE 1.5.4 release2 and that one is considered the supported one.
+There are two main option, get a board that contains all the required hardware (like the ProDINO boards by KMP Electronics) or assemble by your self a node with one or multiple communication interfaces and I/O based on your needs.
 
-You may use different release, but consider that support through the [Community] is offered only for that IDE release.
+## Step 2 : Get the latest supported Arduino IDE
 
-## Step 2 : Verify the hardware platform ##
+The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download Arduino IDE 1.6.3 as Souliss has been tested on that release.
 
-Souliss includes low level drivers for the interaction with hardware transiever and I/O boards, so it can run natively over selected platform. The wiki contains a list of the [SupportedHardwarePlatform  supported hardware] that you can use out of the box.
+Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards).
 
-All Arduino-compatible boards can potentially run Souliss, but not all platforms can run the full set of functionalities, as Souliss is written to *fit in ATmega328P and have a RAM footprint as low as 2 KBytes*.
+## Step 3 : Get the latest Souliss framework code
 
-If you are planning to use an Arduino compatible board that is not listed above, you should care to use a board with a supported media controller like *ENC28J60, W5100 or AT86RF230*. These can be mixed in bridges to get wired or wireless connectivity forming a distributed home automation network.
+The *framework* source code is available from the [Library Manager](http://www.arduino.cc/en/guide/libraries), follow the guide on the Arduino website, just search **souliss** in the Library Manager and install the latest available release.
 
-## Step 3 : Get the last Souliss code for Arduino / AVR ##
+You can also install manually the library, from the [download](Download) page use the *zip* file and import into the Arduino IDE.
 
-From this website you can [get](Downloads) the last code as compressed file, use WinRar or 7Zip to extract libraries and move them into the Arduino IDE "libraries" folder. If the IDE is already open, close and open again, 
-you have to see under _File -> Example->Souliss_ a list of examples.
+Once installed you have can see under **File -> Example-> Souliss** a list of examples, each one has a small description on the top. Have care, the examples include yet the configuration of a specific board and transceiver type. You can easily use the same example over different board or transceiver, changing the configuration files.
 
-## Step 4 : Get the last Souliss Android application ##
+## Step 4 : Get the latest Souliss Android application ##
 
-There are multiple user interface that can be used with Souliss, the offial [Android](SoulissApp) application is the most suitable one to start.
+The SoulissApp interface is the entry point of your Souliss network, you can download the binaries from [Google Play Store](https://play.google.com/store/apps/details?id=it.angelic.soulissclient) and install directly on your device.
 
-You can download the Souliss Android application from the [Google Play Store](https://play.google.com/store/apps/details?id=it.angelic.soulissclient) and install it on your device.
-
-Basic configuration only requires a local Souliss address, start with your local LAN network and plan more complex and secure configurations (port-forwarding, VPNs). [AndroidApplication App] background service keeps the app synchronized with Souliss network; by default it is disabled but we suggest to enable it in order to take advantage of every feature.
+If your device hasn't the Play Store, you can [download](Downloads) the binaries for manual installation (need the Enable Unknown Sources enabled).
 
 ## Step 5 : Verify the Blink example ##
 
@@ -49,12 +51,14 @@ From the Arduino website (http://www.arduino.cc/) you can get the starting guide
 
 ## Step 6: Configure Souliss features ##
 
-You need to specify which is your hardware platform, follow the [Quick Configuration](QuickConfiguration) guide to setup properly Souliss before compile. Then ensure to have a proper configuration of you network on the IP side.
+Just because Souliss runs on multiple architectures and transceiver, it requires a [configuration](Configuration). In the configuration you specify the board, transceiver and functionality that want on your node.
+
+If you are starting with a simple Arduino Ethernet (or compatible) you just have to specify an IP address and define your Souliss [Gateway](Gateway) node.
 
 ## Step 7 : Compile and load Souliss, then have fun ##
 
-Once configured as per example guideline, load the example [_Souliss_ex01_HelloWorld_eth1_](Souliss_ex01_HelloWorld) from the IDE in _File -> Examples -> Souliss_ then compile it.
+You are now ready, compile and load your code and you will be ready to play with Souliss and SoulissApp.
 
-Then start to play with the Android application, set the IP address of your Souliss board and interact with your Things.
+If you feel that some more explanation is required, have a look at [Your First Upload](Your First Upload) to have a step-by-step description for a simple case with one Ethernet board.
 
-Enjoy and use the forum if more support is requested.
+You can ask for support using the [community](Community) mailing list.
