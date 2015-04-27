@@ -41,7 +41,7 @@ The example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/
 The Microchip ENC28J60 Ethernet controller doesn't offer an embed IP stack, so you should use the uIP stack included in vNet. Due to RAM size constrain, in this case the IP address is static and assigned in the sketch and no DHCP support is offered.
 
 So just change the below lines in your sketch to match a valid IP address in your network
-<code>
+```C
 // Define the network configuration according to your router settings
 uint8_t ip_address[4]  = {192, 168, 1, 77};
 uint8_t subnet_mask[4] = {255, 255, 255, 0};
@@ -50,7 +50,7 @@ uint8_t ip_gateway[4]  = {192, 168, 1, 1};
 #define myvNet_address  ip_address[3]       // The last byte of the IP address (77) is also the vNet address
 #define myvNet_subnet   0xFF00
 #define myvNet_supern   Gateway_address
-</code>
+```
 
 Ensure that the last byte in *ip_address* match the *Gateway_address* and then compile and load the sketch.
 
