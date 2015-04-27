@@ -1,79 +1,72 @@
 # Introduction #
 
-In order to simply the first upload of the [Souliss](http://www.souliss.net) sketches into your Arduino or compatible board, we have build a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
+If you are not used with Arduino and its enviroments, here there is a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
 
 ## Prerequisites ##
 
-You are yet an Arduino user and you are able to load the Blink example
+You should be able at least to compile and have the [Blink](http://www.arduino.cc/en/Tutorial/Blink) example running on your board, if not start from the [Getting started guide](http://www.arduino.cc/en/Guide/HomePage) from Arduino.
 
 ## Lets start ##
 
-At time of this guide the Arduino IDE supported in Souliss is the 1.5.4 and the last Souliss release is the Alpha 6.1.4, use the latest [available](Download) at your time.
+At time of this guide the Arduino IDE supported in Souliss is the 1.6.3, the latest Souliss release is the v7.0.3 and latest SoulissApp is the 1.5.1, use the latest [available](Download) at your time.
 
-In this guide it will be shown how to load the Souliss' [HelloWorld](Souliss_ex01_HelloWorld) sketch, is not shown here how to configure the [SoulissApp](SoulissApp) Android application.
+In this guide it will be shown how to load the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) sketch on an Arduino Ethernet or any other compatible board/shield based on Wiznet W5100, if you have an Ethernet Shield based on Microchip ENC28J60 the reference example is [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
-### Get the latest Souliss code ###
+### Get the latest Souliss framework code ###
 
-You can get the last Souliss code from the [Google Code Repository](Downloads), access it from the previous link or from the [Souliss website](http://www.souliss.net)
+From your IDE, using the [Library Manager](http://www.arduino.cc/en/guide/libraries) you can download the latest public available release
 
-![](https://lh5.googleusercontent.com/-662K5jg1dTo/UhjHreHH1JI/AAAAAAAAAhw/jzPhB0a6nmM/s640/001%2520-%2520Souliss%2520Website.png)
+![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/01_LibraryManager.png?raw=true)
 
-Go into the [Downloads](Downloads) page and select the repository link from Google Drive.
+Type *souliss* in the search bar, and click on Install
 
-![](https://lh3.googleusercontent.com/-zRWDIvSIbGM/UhjHrQyp5FI/AAAAAAAAAho/1JP-01yW6nA/s800/002%2520-%2520Souliss%2520Code%2520Repository.png)
+![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/02_DownloadSouliss.png?raw=true)
 
-Download the last available code, you will get a ZIP file that contains documents and code.
+You can also install manually the library, from the [download](https://github.com/plinioseniore/souliss-plinio/wiki/Download) page use the zip file and import into the Arduino IDE.
 
-![](https://lh4.googleusercontent.com/-CL0aHyscU1A/UhjHrcCuH7I/AAAAAAAAAh0/2A42Vmhet4E/s800/003%2520-%2520Souliss%2520code%2520and%2520docs.png)
+### For Arduino Ethernet or Shield based on Wiznet W5100 (official Arduino Ethernet Shield)
 
-The /docs folder contains some PDF documents, are not for beginners so skip directly to the /souliss folder and copy and paste it into the /libraries folder of your Arduino IDE.
+Now you should see the *souliss* library into the Example menu, select the first example in the *ethernet* submenu
 
-![](https://lh5.googleusercontent.com/-N4M29oY8xKI/UhjHr8WJ9tI/AAAAAAAAAh8/Ks-0kvxp4Pc/s800/004%2520-%2520Copy%2520and%2520paste%2520Souliss%2520in%2520the%2520Arduino%2520IDE.png)
+![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/03_Example01.png?raw=true)
 
-Is suggested to avoid the use of the Arduino IDE into the Program Files folder, use the Desktop instead. Once loaded the /souliss folder into the /libraries folder of the IDE, you can start the IDE from the arduino.exe file
+In the description of the example are listed the hardware devices for which that example is configured
 
-![](https://lh6.googleusercontent.com/-NtbuJdOv76I/UhjHsJn9y-I/AAAAAAAAAjE/noqqIiwZPYQ/s800/005%2520-%2520Load%2520Hello%2520World%2520Example.png)
+![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/04_Runthiscodeon.png?raw=true)
 
-Now the in File->Example there is the souliss submenu that contains all the example, start with the Hello World one on the top of the list.
+The example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) get the IP address in DHCP from your router, so you don't need to setup any network configuration in your sketch. This isn't always true, but is the easiest way to start.
 
-![](https://lh4.googleusercontent.com/-Zu7ktXnawQ0/UhjHsCgrj8I/AAAAAAAAAiM/GH5KVBMdCwE/s800/006%2520-%2520Configuration%252C%2520step%25201.png)
+### For Arduino Ethernet or Shield based on Microchip ENC28J60
 
-Once opened at the top of the sketches there are some comments (in grey) that describe the purpose and give some information to be followed before compiling and load the code.
+The Microchip ENC28J60 Ethernet controller doesn't offer an embed IP stack, so you should use the uIP stack included in vNet. Due to RAM size constrain, in this case the IP address is static and assigned in the sketch and no DHCP support is offered.
 
-Basically, Souliss runs on several platforms and before compile shall be specified your one. Suppose to use Arduino Ethernet (that is listed in the supported for that sketch).
+So just change the below lines in your sketch to match a valid IP address in your network
+<code>
+// Define the network configuration according to your router settings
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+#define Gateway_address 77
+#define myvNet_address  ip_address[3]       // The last byte of the IP address (77) is also the vNet address
+#define myvNet_subnet   0xFF00
+#define myvNet_supern   Gateway_address
+</code>
 
-![](https://lh3.googleusercontent.com/-RUbk0VuL4cU/UhjHsT4R7EI/AAAAAAAAAiE/0BBitwOvTT0/s800/007%2520-%2520Configuration%252C%2520step%25202.png)
+Ensure that the last byte in *ip_address* match the *Gateway_address* and then compile and load the sketch.
 
-The highlithed row says that the configuration parametes are located into the [QuickCfg.h](QuickConfiguration) file, we can select 0x03, 0x04 and 0x05 that as seen before, correspond to the board that we are willing to use. Arduino Ethernet has code 0x03.
+### Open SoulissApp and connect to your device
 
-![](https://lh3.googleusercontent.com/-TZtfB1gJ5Yo/UhjHtL3uYuI/AAAAAAAAAiU/a1VPsRDYm7Q/s800/008%2520-%2520Open%2520the%2520QuickCfg%2520file.png)
+Connecting you smartphone on the same LAN/WLAN network where your Arduino Ethernet is connected, it will be enough to open SoulissApp to see the IP address of your nodes displayed.  
 
-We go back to the /libraries folder of the Arduino IDE and then into /souliss/conf, here there are all the configuration files available. For most of the standard use, only [QuickCfg.h](QuickConfiguration) is required. Open with [Notepad++](http://notepad-plus-plus.org/) to view properly the code, don't use the Windows Notepad.
+![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/05_SoulissApp.png?raw=true)
 
-![](https://lh5.googleusercontent.com/-nw9e9P-7D2E/UhjHtbCvdII/AAAAAAAAAic/GUC5aVudF_Q/s800/009%2520-%2520Edit%2520QuickCfg%252C%2520step%25201.png)
+Now SoulissApp will guide you through the first setup process, it will collect from the [Gateway](Gateway) the list of [Typicals](Typicals) (Typicals are the functionality available with the node) and so without any further configuration [SoulissApp](SoulissApp) can control your node.
 
-Scroll down up to the QC_BOARDTYPE and select the Arduino Ethernet 0x03 code, save the file and go back to the Arduino IDE (don't close Notepad++).
+## What's Next
 
-In the sketch is also requested to define some base IP configuration, that are available in the [QuickCfg.h](QuickConfiguration) file
+If what you got looks promising, consider that this is just a few of the potential of Souliss. There are several steps that you can move forward:
 
-![](https://lh3.googleusercontent.com/-BEgUDv1VnLw/UhjHtoOwy7I/AAAAAAAAAio/ghXI_wNuoyU/s800/010%2520-%2520Edit%2520QuickCfg%252C%2520step%25202.png)
-
-A [QuickConfiguration detailed] description of how to configure the BASE IP ADDRESS is available in the wiki, but as thumb rule just get your PC local address and put the last values as zero.
-
-![](https://lh4.googleusercontent.com/-rBwivqIhi7U/UhjHtzyEqQI/AAAAAAAAAis/0_a5n-4p7PA/s800/011%2520-%2520Check%2520for%2520your%2520IP%2520address.png)
-
-The default configuration contained in QuickCfg.h is working for most of the home network.
-
-![](https://lh5.googleusercontent.com/-LClqyVZUZJc/UhjHuE9EJEI/AAAAAAAAAiw/IyQMQwPh390/s800/012%2520-%2520You%2520Souliss%2520Board%2520Address.png)
-
-Now you need to understand which is the IP address of your board, into the sketches is used as node address 0x0011 that in decimal is equal to 17, as rule the IP address of your board is the BASE IP ADDRESS where the last number is the node address. In this case BASE IP ADDRESS is 192.168.1.0 and the node address is 17, so 192.168.1.17 is your one.
-
-![](https://lh5.googleusercontent.com/-bGLt2Tx4C-s/UhjHui4CjMI/AAAAAAAAAjI/BfMtMoeU-J8/s800/013%2520-%2520Sketch%2520Uploaded.png)
-
-You should ensure that no other device has such IP address, if so, change the node address as 0x00nn where nn is a number that you like in hexadecimal.
-
-Then save the QuickCfg.h file and load from the Arduino IDE your board.
-
-![](https://lh4.googleusercontent.com/-QmG8O95oNCw/UhjHus1ZUsI/AAAAAAAAAjA/nXptxPJACR4/s800/014%2520-%2520Ping%2520your%2520board.png)
-
-If all is ok, you can ping your board. You first Souliss node is online, just rember that IP address and move to the [SoulissApp](SoulissApp).
+* Build a network with multiple nodes
+* Include in your network nodes connected in wireless (point-to-point) and wired (RS485)
+* Create logic that runs on nodes in a distributed fashion, without be based on a central node
+* Use openHAB as automation server to connect your nodes to Internet
