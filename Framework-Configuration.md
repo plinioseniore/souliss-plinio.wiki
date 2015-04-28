@@ -28,8 +28,8 @@ The files **must be included before the `#include "Souliss.h"` statement, otherw
 
 The following files are located in the `/conf` folder and are used to specify a single piece or functionality required
 
-|---|---|
 | File Name | Description |
+|-----|-----|
 | DynamicAddressing.h | Enable the dynamic addressing |
 | ethENC28J60.h | Use the Ethernet transceiver Microchip ENC28J60 |
 | ethW5100.h | Use the Ethernet transceiver Wiznet W5100 |
@@ -57,8 +57,8 @@ You should refer to the guide of each of this functionality to understand when a
 
 The following files are located in the `/bconf` folder and are used to specify a full board including all available functionality.
 
-|---|---|
 | File Name | Description |
+|---|---|
 | Chibiduino_v1.h | Chibiduino, Arduino Duemilanove (compatible) with integrated 2.4 GHz radio |
 | DevDuino_v2.h | Arduino UNO (compatible) with nRF24L01 socket for battery operated nodes |
 | DINo_v1.h | Arduino Duemilanove (compatible) with relay and Microchip ENC28J60 Ethernet transceiver |
