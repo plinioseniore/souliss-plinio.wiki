@@ -1,75 +1,36 @@
 # inSketch Configuration Mode #
 
-The inSketch mode moves selected configuration parameters from the configuration file _QuickCfg.h_ to the sketch, giving the opportunity to store within the sketch the main affected configuration settings. You can even save those into a special header _.h_ file and include at them at top of your sketch.
+The **inSketch** mode allow to define some configuration parameters directly into the sketch, overwriting the ones defined in the relevant configuration files, this method is used to define the [configuration](Framework Configuration) files. Generally the options that change node by node are available as inSketch, this gives the freedom to have the configuration settings directly into the sketch without have to change files at every node compiled.
 
-## Example ##
-
-The followings configuration parameters can be moved to the sketch:
-* QC_BOARDTYPE
-* QC_GATEWAYTYPE
-* MAC_ADDRESS[] # {};
-* DYNAMICADDRESSING
-* ETHERNETMACRAW
-* DHT_SENSOR
-
-using the relevant identification keys:
-* BOARDTYPE_INSKETCH
-* GATEWAYTYPE_INSKETCH
-* MAC_INSKETCH
-* DYNAMICADDRESSING_INSKETCH
-* ETHERNETMACRAW_INSKETCH
-* DHTSENSOR_INSKETCH
-
-The _BOARD_ and _GATEWAY_ type are the most often changed parameters along different nodes in a Souliss network, so moving that values directly into the sketch reduce the times that an user shall access and modify the configuration files while compiling several nodes.
-
-In most of cases, all other parameters are set just once and remains the same along different node compiles.
-
-The _MAC_ADDRESS_ is generally not defined in Souliss, because assigned as _local administered_ and changed for every device. In some cases you many need to specify for each node a MAC address, in that case the inSketch mode makes it easy.
-
-In order to define a parameter as inSketch, is required to _#define_ an identification key as shown below:
+Parameters that has yet an *inSketch* option are defined as ```#ifndef parametername_INSKETCH``` as example from [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h)
 
 ```C
-#define  BOARDTYPE_INSKETCH
-#define  QC_BOARDTYPE  0x03      // Arduino Ethernet
-
-#define  GATEWAYTYPE_INSKETCH
-#define  QC_GATEWAYTYPE  0x01    // Define board as gateway
-
-#define  MAC_INSKETCH
-const uint8_t MAC_ADDRESS[] # {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
-
-#include "Souliss.h"
-#include "SpeakEasy.h"		// Code easily Souliss examples
-#include <SPI.h>
-
-void setup() {
-... 
-
+#ifndef MAC_INSKETCH
+uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
+#define AUTO_MAC         1
+#define MAC_DEBUG        0
+#endif	
 ```
 
-Note that the identification keys must be declared before the includes. As default the following statement define BOARDTYPE_INSKETCH, GATEWAYTYPE_INSKETCH and INTERFACE_INSKETCH into your sketch.
-```C
-#include "bconf/inSketch.h"
-```
+So, including ```#define MAC_INSKETCH ``` at top of your sketch will prevent the compiler to include whatever has been defined in [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h) and the definition in your sketch will be used instead.
 
-So your code will look like
+Your sketch will looks like
 ```C
-#include "bconf/inSketch.h"
-#define	QC_BOARDTYPE    0x04	// Arduino with Ethernet Shield (W5100)
-#define	QC_GATEWAYTYPE	0x02	// Gateway and Data Persistance
-#define	QC_INTERFACE	0x02	// openHAB HTTP XML Interface
+#define MAC_INSKETCH
+uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0xAA};
+#define AUTO_MAC         0
+#define MAC_DEBUG        0
 ```
 
 ## Add more parameters to inSketch ##
 
 If you would add more parameters to inSketch you need to identify that one into the relevant configuration file and use the statement to remove it at compilation time
+
 ```C
-#ifndef(_parametername_INSKETCH_)
+#ifndef(parametername_INSKETCH)
 ...
 #endif
 ```
-
-So, if in the sketch is introduced a general #define _parametername_INSKETCH_ that parameter will be excluded from the configuration file, and so can be added directly into the skech.
 
 As example, if you would move to inSketch the VNET_DEBUG parameter from vNetCfg.h is just required to change is as:
 
@@ -84,7 +45,8 @@ So, including in the sketch
 #define  VNET_DEBUG_INSKETCH
 ```
 
-the _#define_ from vNetCfg.h is automatically excluded and in the sketch you can define
+the *#define* from [vNetCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/vNetCfg.h) is automatically excluded and in the sketch you can define
+
 ```C
 #  define VNET_DEBUG  1
 ```
