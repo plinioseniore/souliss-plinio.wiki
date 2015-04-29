@@ -6,34 +6,22 @@ Generally the Gateway is used only for the user interfaces that in this way get 
 
 ## Configure a Gateway ##
 
-The Gateway functionality can be selected into the QuickConfiguration file using one of the following options
+The Gateway functionality can be enabled using the followinig configuration files, all contained in ```conf/``` folder
+
+| Filename | Description |
+| --- | --- |
+| Gateway.h | Enable Gateway |
+| Gateway_wPersistence.h | Enable Gateway and full data persistence |
+| Gateway_wLastin.h | Enable Gateway and partial data persistence |
+
+As example, to enable a standard Gateway is enough the following configuration file on top of your sketch
 
 ```C
-/**************************************************************************/
-/*!
-Select the requested gateway type (if needed), a gateway node collects
-data from all the other in the network and make the same available to
-external interfaces.
-	        
-	Value       
-        0x00    No selection (Default)
-	0x01	Gateway
-	0x02	Gateway and Data PERSISTANCE Mode
-	0x03	Gateway with Arduino Ethernet Library Compatibility
-	0x04	Gateway with Arduino Ethernet Lib Comp and Data PERSISTANCE Mode
-	0x05	Gateway with LASTIN Mode
-	0x06 	Gateway with Arduino Ethernet Lib Comp and LASTIN Mode
-*/
-/**************************************************************************/
-#if(QC_ENABLE && defined(GATEWAYTYPE_INSKETCH))	
-  #	define	QC_GATEWAYTYPE			0x00
-#endif
+#include "conf/Gateway.h"
 ```
 
-A Gateway selected node (0x01) is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the MaCaco user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
-To store locally data from other nodes and serve them through the interfaces use Persistence and !LastIn mode, otherwise only data owned by the node are available.
-
-Additionally compatibility with standard [Arduino Ethernet Library](Arduino Ethernet Library).
+A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
+To store locally data from other nodes and serve them through the interfaces use Persistence and LastIn mode, otherwise only data owned by the node are available.
 
 # Persistence Mode #
 
@@ -41,9 +29,9 @@ The Persistance Mode is a functionality available for Gateway nodes that makes t
 
 If the Persistence Mode is active, the static use of RAM will increase drastically according to the number of NODES and SLOT configured in your network. 
 
-As rule the increase of RAM can be calculated as
+As rule the increase of RAM can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
 ```C
-_increasedRAM_ # 2 * MaCaco_SLOT * MaCaco_NODES
+_increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
 (Nodes, Slot) | Increase in RAM
@@ -53,7 +41,7 @@ _increasedRAM_ # 2 * MaCaco_SLOT * MaCaco_NODES
 70, 4 | 560 bytes
 8, 10 | 160 bytes
 
-As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistance mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
+As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
 
 If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
 
@@ -61,9 +49,7 @@ If you are using a microcontroller with less RAM, you can either reduce the numb
 
 Once data are collected in the gateway those can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
 
-Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using _Souliss_SetRemoteAddress()_ or or _SetAsPeerNode()_.  
-
-If you are running Souliss Alpha 6 or lower you need to add manually the following _defines_ at top of your sketch.
+Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using *SetAsPeerNode()*.  
 
 ```C
 #define	pTYP			MaCaco_P_TYP_s
