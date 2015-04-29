@@ -65,7 +65,7 @@ Start the compatibility mode require to include ```#include "conf/Webhook.h"``` 
 
 ### Static IP Address
 
-Insert after the #includes
+Insert after the includes
 ```C
 IPAddress ip(192, 168, 1, 77);
 IPAddress gateway(192, 168, 1, 1);
