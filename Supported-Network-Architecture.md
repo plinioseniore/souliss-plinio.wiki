@@ -66,11 +66,18 @@ In the following table are shown the available ranges for all the media, the cod
 | M1 – UDP/IP  |  0x0000 | 0x00FF |
 | M1 – UDP/IP in User Mode | 0x0100 | 0x64FF |
 | M2 - 2.4 GHz IEEE 802.15.4 | 0x6500 | 0xAAFF |
-| M3 – MACRAW | 0xAB00 | 0xBBFF |
+| M3 – UDP/IP Broadcast | 0xAB00 | 0xBBFF |
 | M4 – Not Used | 0xBC00 | 0xCCFF |
-| M5 – USART | 0xCE00 | 0xFDFF |
+| M5 – USART | 0xCE00 | 0xDFFF |
 
-Multicast address are between 0xFF01 up to 0xFFEF, rather the multicast address is 0xFFFF. For all media, the first address in the subnet is the subnet address it self and the last is the broadcast one.
+| Address | Description |
+| --- | --- |
+| 0xFF01 - 0xFCFF | Multicast address |
+| 0xFDFF | Broadcast (that cannot be re-broadcasted) |
+| 0xFEFF | Broadcast (that has been re-broadcasted) |
+| 0xFFFF | Broadcast (that can be re-broadcasted) |
+
+Multicast address are between 0xFF01 up to 0xFCFF, rather the broadcast addresses are 0xFDFF (non rebroadcastable) is 0xFFFF. For all media, the first address in the subnet is the subnet address it self and the last is the broadcast one.
 
 Each media has an associated subnet mask, using a bit-wise AND between address and subnet mask, is obtained the subnet of the device. The subnet mask is fixed for M1 medias as 0x0000 and is user configurable for others, using 0xFF00 as default. Some configuration may request fixed subnet mask.
 
