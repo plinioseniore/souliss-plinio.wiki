@@ -2,7 +2,7 @@
 
 The framework configuration is just a collection of settings required to specify the architecture, transceiver and I/O module used in your node, in this way the proper code is automatically compiled and you can run the same sketch over different architectures.
 
-The configuration is done through `#define` statements that are listed into the general configuration files that are located in `/conf` and `/bconf` folders, you can `#define` most of these setting into the sketch having the opportunity to bind sketch and relevant configuration together, this is called **INSKETCH**.
+The configuration is done through `#define` statements that are listed into the general configuration files that are located in `/conf` and `/bconf` folders, you can `#define` most of these setting into the sketch having the opportunity to bind sketch and relevant configuration together, this is called [**INSKETCH**](inSketch).
 
 ## An example configuration
 
