@@ -5,7 +5,6 @@
   * [Your first upload](Your First Upload)
   * [Addressing](Addressing) 
   * [SoulissApp](SoulissApp) 
-  * [Speak Easy Coding](SpeakEasy)
 * Build your Souliss
   * [Gateway](Gateway)
   * [Add Nodes](Add Nodes)
