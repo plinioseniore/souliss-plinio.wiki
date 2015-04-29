@@ -3,7 +3,7 @@
   * [Getting Started](Getting Started with Souliss ) 
   * [Configuration](Framework Configuration) 
   * [Your first upload](Your First Upload)
-  * [Use Arduino Eth Library](Arduino Ethernet Library) 
+  * [Addressing](Addressing) 
   * [SoulissApp](SoulissApp) 
   * [Speak Easy Coding](SpeakEasy)
 * Build your Souliss
