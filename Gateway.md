@@ -52,10 +52,10 @@ Once data are collected in the gateway those can be used by [Interfaces](Interfa
 Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using *SetAsPeerNode()*.  
 
 ```C
-#define	pTYP			MaCaco_P_TYP_s
-#define	pOUT			MaCaco_P_OUT_s
-#define	pTypical(node,slot)	memory_map[pTYP+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
-#define	pOutput(node,slot)	memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
+#define	pTYP                    MaCaco_P_TYP_s
+#define	pOUT                    MaCaco_P_OUT_s
+#define	pTypical(node,slot)     memory_map[pTYP+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
+#define	pOutput(node,slot)      memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
 # LastIn Mode #
