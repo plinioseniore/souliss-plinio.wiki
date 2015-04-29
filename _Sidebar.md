@@ -1,7 +1,7 @@
 * [Introduction](Home)
 * Getting started
   * [Getting Started](Getting Started with Souliss ) 
-  * [Quick Configuration](QuickConfiguration) 
+  * [Configuration](Framework Configuration) 
   * [Your first upload](Your First Upload)
   * [Use Arduino Eth Library](Arduino Ethernet Library) 
   * [SoulissApp](SoulissApp) 
