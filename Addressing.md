@@ -21,7 +21,7 @@ Communication between Souliss nodes is based on vNet a transport protocol that a
 The vNet frames itself can be included in other transport protocol used for the communication, this happen when IP is used, and in that case a match between the vNet and relevant IP address is required.
 
 Assign an address require the use of
-```C SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
+```SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
 
 ## Use of Ethernet / IP nodes
 
@@ -90,10 +90,10 @@ IPAddress subnet(255, 255, 0, 0);
 Insert in the setup()
 ```C
 // Try to reach a DHCP server for an IP address
-if(Ethernet.begin()##0)
+if(Ethernet.begin()==0)
 	Ethernet.begin(ip, gateway, subnet);		
 else
-	ip # Ethernet.localIP();					
+	ip = Ethernet.localIP();					
 	
 	SetAsGateway(ip[3]);						
 												
