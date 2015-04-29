@@ -66,7 +66,7 @@ Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
 
 As rule the increase of RAM can be calculated as
 ```C
-_increasedRAM_ # 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
+_increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
 As per default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is set at value 3.
