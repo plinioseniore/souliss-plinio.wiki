@@ -1,4 +1,4 @@
-# Data Structure for Interconnection
+# Introduction
 
 The Data Structure is an arrangement of the information  defined into the node and exchanged with the MaCaco protocol, it drives the communication between different nodes and user interfaces. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data.
 
