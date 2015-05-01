@@ -5,25 +5,15 @@ An interface that runs over a [Gateway](Gateway) node with Persistance or LastIn
 
 # Setup #
 
-Generally the available Interface are listed in the QuickConfiguration and has only an Init and a Process method
+In order to activate an interface is enough to include the relevant configuration files
 
-```C
-/**********************************************************************/
-/*!
-Select the interfaces for data retrieving, those can be used  either on gateway or peer nodes.
-	
-Value
-0x00    No selection (Default)
-0x01	HTTP Command Parser
-0x02	openHAB HTTP XML Interface
-0x03	openHAB	UDP  XML Interface
-		
-*/
-/**********************************************************************/
-#if(QC_ENABLE && !defined(INTERFACE_INSKETCH))
-#define	QC_INTERFACE   0x00
-#endif
-```
+| File Name | Description |
+| --- | --- |
+|conf/XMLinterface.h | Control and Get data in HTTP/XML format |
+|conf/ModbusTCP.h | Control and read data in Modbus TCP |
+|conf/ModbusRTU.h | Control and read data in Modbus RTU |
+|conf/HTTPinterface.h | Control only via HTTP |
+
 
 Once activated, you need to use the relevant methods into the sketch. See details in the wiki pages dedicated to each interface.
 
