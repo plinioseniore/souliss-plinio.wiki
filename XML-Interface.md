@@ -1,29 +1,10 @@
-# Introduction #
+# Introduction
 
-An HTML/XML interface can be added to Souliss' sketch, this is a polling based and works either with or without [Persistance](Gateway) mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data.
+An HTML/XML interface can be added to Souliss' sketch, this is a polling based and works either with or without [Persistance](Gateway) mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data. It can provide data from the whole network enabling the [Persistance](Gateway) mode.
 
-```C
-/**************b************************************************************/
-/*!
-Select the interfaces for data retrieving, those can be used either on gateway or peer nodes.
-	
-Value
-0x00        No selection (Default)
-0x01	    HTTP Command Parser
-0x02	    Polling based HTTP XML Interface
-0x03	    Event-driven UDP XML Interface
-0x04	    Modbus TCP/IP
-0x05	    Modbus RTU	
-*/
-/**************************************************************************/
-#if(QC_ENABLE && !defined(INTERFACE_INSKETCH))
-#	define	QC_INTERFACE		0x02
-#endif
-```
+To enable the interface use ```#include "conf/XMLInterface.h```
 
-In the QuickConfiguration file you need to select the HTTP XML Interface option (or using [inSketch](inSketch)). It can provide data from the whole network enabling the [Persistance](Gateway) mode.
-
-## Application Programming Interface ##
+## Application Programming Interface
 
 Once activated in the QuickConfiguration, you need to add the Init and Interface API to your sketch
 
@@ -37,7 +18,7 @@ In the _loop()_ into a _FAST_ phase that runs as [Souliss API](SoulissAPI)
 void XMLSERVERInterface(U8 *memory_map);
 ```
 
-## Interaction ##
+## Interaction
 
 The following HTTP GET request are accepted:
 * GET /typicals?id=_id_num_
@@ -51,7 +32,7 @@ The response is always an HTTP OK 200 followed by the XML:
 <id_n_><s_m_>_val_</s_m_><s_m+1_>_val_</s_m+1_>...<s_nodes_>_val_</s_nodes_></id_n_>
 ```
 
-### Examples ###
+### Examples
 
 Some examples of valid URLs and response for a Gateway node with Persistance mode active and IP address 192.168.1.17
 
@@ -99,7 +80,7 @@ http://192.168.1.17/force?id=1?slot=0?val=34,150
 NB. All command and value, must send in decimal. SET command are 0x22 # 34 dec
 	command and value must be comma separated
 ```
-## Hardware Compatiblity ##
+## Hardware Compatiblity
 
 The HTTP/XML interface runs either on Ethernet boards with embedded TCP/IP support or boards with uIP software TCP/IP stack. In most of the cases this interface cannot run over a standard ATmega328 microcontroller for either short availability of RAM and FLASH.
 
