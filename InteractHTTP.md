@@ -1,42 +1,25 @@
-# Introduction #
+# Introduction 
 
 An HTTP Interface is designed to allow any HTTP enabled device to send command via simple GET request, in most of the cases any application that is able to call an URL (webpage) is able to control the node via this interface.
 
 Mostly this is used with application related to NFC tags or scheduler like Tasker. It use the same syntax of [HTTP/XML](openHAB Binding) Interface but has a lower RAM and FLASH consumption and runs on all supported boards.
 
-## Configuration of the node for HTTP ##
+## Configuration and Application Programming Interfaces (API)
 
-As usual the use of the HTTP parser shall be declared in the [Quick Configuration](QuickConfiguration) file before compile and load the code
+To enable the HTTP Interface is enough to add ```#include "conf/HTTPInterface.h"``` within your configuration files, and use the following API
 
+In the *setup()* init with
 ```C
-/**************************************************************************/
-/*!
-Select the interfaces for data retrieving, those can be used either on gateway or peer nodes.
-        
-Value
-0x00        No selection (Default)
-0x01        HTTP Command Parser
-0x02        openHAB HTTP XML Interface
-0x03        openHAB UDP XML Interface           
-*/
-/**************************************************************************/
-#if(QC_ENABLE && !defined(INTERFACE_INSKETCH))
-#       define  QC_INTERFACE            0x01
-#endif
+Init_HTTPServer();
 ```
 
-In the QuickConfiguration file you need to select the HTTP Command Parser Interface option (or using [inSketch](inSketch)). 
 
-## Application Programming Interface ##
-
-Once activated in the QuickConfiguration, you need to add the Init and Interface API to your sketch
-
-In the _loop()_ into a _FAST_ phase that runs as [Souliss_CommunicationData()](SoulissAPI)
+In the *loop()* into a *FAST* phase 
 ```C
-void HTTPServer(U8 *memory_map);
+Run_HTTPServer();
 ```
 
-## Interaction ##
+## Interaction
 
 The following HTTP GET request are accepted:
 * GET /typicals?id=_id_num_
@@ -49,7 +32,7 @@ The response is always an HTTP OK 200 followed by the XML:
 <id_n_><s_m_>_val_</s_m_><s_m+1_>_val_</s_m+1_>...<s_nodes_>_val_</s_nodes_></id_n_>
 ```
 
-### Examples ###
+### Examples 
 
 Some examples of valid URLs and response for a Gateway node with Persistance mode active and IP address 192.168.1.17
 
