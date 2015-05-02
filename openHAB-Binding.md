@@ -1,14 +1,14 @@
-# openHAB Native Binding for Souliss #
+# openHAB Native Binding for Souliss
 
-## Introduction ##
+## Introduction 
 
 OpenHAB is a vendor and technology agnostic open source automation software. A *native binding* is  [available](https://github.com/souliss/bindingopenhab) in order to control and collect data from a Souliss network.
 
 The code for networking activities of this binding is based on [SoulissApp](SoulissApp) code. It use the same approach getting from the gateway node the network structure and the relevant data. You can use [SoulissApp](SoulissApp) and the *openHAB binding* binding at same time.
 
-## General Configuration Requirements ##
+## General Configuration Requirements 
 
-### Prerequisites ###
+### Prerequisites 
 
 In order to use this binding a little knowledge of openHAB is required because it offers services on top of the openHAB platform so you have to deal with its characteristics and requirements.
 
@@ -16,7 +16,7 @@ The best is start with the [openHAB Getting Started](http://www.openhab.org/gett
 
 Once done, use the demo configuration only to ensure that your openHAB is working fine, then delete it and create your own configuration as follow.
 
-### Overview ###
+### Overview 
 
 A minimum openHAB configuration requires fours files:
 * The Souliss binding for openHAB (is a Java plugin)
@@ -122,7 +122,7 @@ Contact C3 "BIT 4" (GF_Soggiorno, TechnicView_Node3) {souliss="T1A:3:5:3"}
 Color  RGB_Led_Strip_1 "RGB Led Strip 1" <slider> (GF_Soggiorno)  {souliss="T16:0:2", autoupdate=false}
 ```
 
-### Service Typicals  ###
+### Service Typicals  
 
 In order to track the health and timestamps two service Typicals has been introduced: D98 (Health) e D99 (Timestamp), those are not defined in Souliss sketches and are only available on the binding.
 
@@ -142,15 +142,15 @@ Number HEALTH_Nodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, Tec
 String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
 ```
 
-### Download Binding Java Binary File ###
+### Download Binding Java Binary File 
 
 The binding is a Java plugin that you should place in *.\openhab\addons* folder. Is actually available only from our [Download](Download) page.
 
-### Restart openHAB ###
+### Restart openHAB 
 
 At this time you can restart your openHAB runtime, then the integrated web server will be available and you should be able to control your Souliss nodes through it.
 
 Using a WebKit enable browser (like Chrome or Firefox) open the link
-http://openHAB_IP_ADDRESS:8080/openhab.app?sitemap#YOUR_SITEMAP_NAME
+```http://openHAB_IP_ADDRESS:8080/openhab.app?sitemap#YOUR_SITEMAP_NAME```
 
-If the browser is located on the same machine where you are running the openHAB runtime, you can use 127.0.0.1 as openHAB_IP_ADDRESS.
+If the browser is located on the same machine where you are running the openHAB runtime, you can use ```127.0.0.1``` as openHAB_IP_ADDRESS.
