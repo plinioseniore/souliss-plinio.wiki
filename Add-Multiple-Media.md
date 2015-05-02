@@ -83,6 +83,13 @@ Lets consider to have three nodes as before, but the gateway is not the Ethernet
 
 The gateway node node to get data from the USART only one, but it cannot compute directly which is the path to follow. Using the RoutingTable you can specify which other Ethernet node shall be addressed as brdige.
 
+### Automatic path detection
+
+Using the ```SetRoutingTable``` specify the network structure to nodes and gives the required information to reach nodes within the network, as option nodes can declare them-self and this allow the SuperNodes to create automatically the entries in the routing table.
+
+Use the START_PeerJoin() in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
+In order to refresh periodically the routing table of SuperNodes the use of SLOW_PeerJoin() in the *SLOW* phases of *loop()* is required.
+
 ## Route a frame to extend the listening range
 
 For wireless based nodes you may need to extend the listening range, so that a node repeat a frame that has destination a node far to be reached directly by the sender. In this case is enough to define the nodes over different subnets, since is assumed that nodes in different subnets are not in the listening range.
@@ -96,3 +103,5 @@ As example, having nodes defined as:
 | Node 3 | 0x6602 / 0xFF00 / 0x6601 | Out of Node 1 listening range |
 
 In this case Node 3 is out of listening range of Node 1, so it will route its frames through Node 2 that acts as a wireless range extender as its in between Node 1 and Node 3. The nodes 1 and 2 shall be configured as SuperNode.
+
+An example is available [here](example Radio range extender).
