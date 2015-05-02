@@ -88,8 +88,8 @@ Using 0x01 as value the light will toogle from ON to OFF or viceversa, rathern 0
 The state of the light is available in OUTPUT from register 0x0200 for 8 register, in the picture both lights are ON, the meaning of each values is available in !Typical.h file
 
 ```C
-#define Souliss_T1n_OnCoil         0x01    // Output Feedback ON
-#define Souliss_T1n_OffCoil        0x00    // Output Feedback OFF
+#define Souliss_T1n_OnCoil            0x01    // Output Feedback ON
+#define Souliss_T1n_OffCoil           0x00    // Output Feedback OFF
 ```
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/modbus/modbus3.png)
