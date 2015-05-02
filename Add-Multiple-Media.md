@@ -87,8 +87,8 @@ The gateway node node to get data from the USART only one, but it cannot compute
 
 Using the ```SetRoutingTable``` specify the network structure to nodes and gives the required information to reach nodes within the network, as option nodes can declare them-self and this allow the SuperNodes to create automatically the entries in the routing table.
 
-Use the START_PeerJoin() in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
-In order to refresh periodically the routing table of SuperNodes the use of SLOW_PeerJoin() in the *SLOW* phases of *loop()* is required.
+Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
+In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
 
 ## Route a frame to extend the listening range
 
