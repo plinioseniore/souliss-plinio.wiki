@@ -4,18 +4,18 @@ The Modbus [interface](Interfaces) give access to data into the Souliss network 
 
 ## Application Programming Interface ##
 
-Once activated in the QuickConfiguration, you need to add the Init and Interface API to your sketch
+Once added the ```#include "conf/ModbusTCP-h"``` (or ModbusRTU.h), you need to add the Init and Interface API to your sketch
 
 In the setup() after the Set of the typical logic used in the sketch
 
 ```C
-U8 ModbusInit();
+Init_Modbus();
 ```
 
-In the loop() into a FAST phase that runs as Souliss_CommunicationData
+In the loop() into a FAST phase 
 
 ```C
-U8 Modbus(U8 *memory_map);
+Run_Modbus();
 ```
 
 ## Data Mapping 
@@ -54,30 +54,6 @@ For each type (input, typical and output) the first register match with the firs
 
 The maximum addressing space is 0xFF so the MaCaco_NODES*MaCaco_SLOT should be less that.
 
-## Configuration of the node for Modbus TCP or RTU
-
-While using the Modbus interface, the same sketch can run either in TCP/IP or RTU. If the [Persistance](Gateway) mode is enabled, data collected from other nodes can be accessed via Modbus.
-
-```C
-/**************************************************************************/
-/*!
-Select the interfaces for data retrieving, those can be used either on
-gateway or peer nodes.
-	
-	Value
-        0x00            No selection (Default)
-	0x01	        HTTP Command Parser
-	0x02		openHAB HTTP XML Interface
-	0x03		openHAB	UDP  XML Interface
-	0x04		Modbus TCP/IP
-	0x05		Modbus RTU
-*/
-/**************************************************************************/
-#if(QC_ENABLE && !defined(INTERFACE_INSKETCH))	
-#	define	QC_INTERFACE		0x00
-#endif
-```
-
 ## Configuration of the master as Modbus TCP or RTU
 
 The configuration depend on the master used, here is shown the Wintech ModbusScan that is a Modbus for Windows PC, any other master can be used.
@@ -102,7 +78,7 @@ The TYPICAL from address 0x0100 for 8 register shown two 0x0011 that corresponds
 
 ```C
 // General defines for T1n
-#define Souliss_T1n_ToogleCmd			0x01		// Toogle Command
+#define Souliss_T1n_ToggleCmd			0x01		// Toogle Command
 #define Souliss_T1n_OnCmd			0x02		// ON Command
 #define Souliss_T1n_OffCmd			0x04		// OFF Command
 ```
