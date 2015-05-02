@@ -6,16 +6,16 @@ To enable the interface use ```#include "conf/XMLInterface.h"```
 
 ## Application Programming Interface
 
-Once activated in the QuickConfiguration, you need to add the Init and Interface API to your sketch
+Once included the configuration file, you need to add the Init and Interface API to your sketch
 
-In the _setup()_ after the _Set_ of the typical logic used in the sketch
+In the *setup()* after the Set of the typical logic used in the sketch
 ```C
-void XMLSERVERInit(U8 *memory_map);
+Init_XMLServer();
 ```
 
-In the _loop()_ into a _FAST_ phase that runs as [Souliss API](SoulissAPI)
+In the *loop()* into a *FAST* phase that runs as [Souliss API](SoulissAPI)
 ```C
-void XMLSERVERInterface(U8 *memory_map);
+Run_XMLServer();
 ```
 
 ## Interaction
