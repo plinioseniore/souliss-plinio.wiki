@@ -26,13 +26,11 @@ The Application Programming Interface are the methods used into an user sketch, 
 
 * Network Setup
 * Communication
-* Local I/O
 * Publish/Subscribe
+* Local I/O
 * Sleeping
 
 ## Network Setup
-
-The followin API are generally used in the ```setup()``` and are used to define the addressing properties of the nodes:
 
 ### SetAddress
 Set the vNet network configuration parameters, in case of devices with multiple interfaces shall be multiple times, is not allowed the change of the network parameters out of the setup()
@@ -95,7 +93,7 @@ Is a composite macro and doesn't need to be placed inside a *PHASE*.
 FAST_GatewayComms();
 ```
 
-### FAST_BridgeComms()
+### FAST_BridgeComms
 Process the communication and data routing/bridging in case of nodes with multiple communication interface.
 
 Is a composite macro and doesn't need to be placed inside a *PHASE*.
@@ -104,7 +102,7 @@ Is a composite macro and doesn't need to be placed inside a *PHASE*.
 FAST_BridgeComms();
 ```
 
-### FAST_PeerComms()
+### FAST_PeerComms
 Process the communication for a standard Peer node.
 
 Is a composite macro and doesn't need to be placed inside a *PHASE*.
@@ -133,4 +131,47 @@ SLOW_PeerJoin()
 
 ## Communication
 
+### RemoteInput 
 
+Let a node act as a remote input for another node, it simply force a command into a peer node. It can be used to transfer a pushbutton from a node to a peer one.
+
+```C
+RemoteInput(U16 addr, U8 slot, U8 command);
+```
+
+### Souliss_RemoteInputs
+
+As previous one, but transfer an array of commands and not a single one.
+
+```C
+RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof);
+```
+
+### Souliss_Watchdog 
+
+Build a network watchdog as a virtual chain of nodes, a token is passed from each node to the next one. If one node goes off, the next in the chain didn't receive the token and goes in alarm.
+Each node in the chain can go in alarm, that shall be transferred to a node able to sound the alarm out. Or all nodes shall be able to sound the alarm out.
+
+```C
+Watchdog(U16 chain_address, U8 chain_slot, U8 alarm_command);
+```
+
+## Publish/Subscribe
+
+Using this methods gives a communication path that is free from the *SLOT* and *TYPICAL* relation, more details in [peer to peer communication](Peer2Peer).
+
+### Publish
+
+Broadcast (a multicast option is available) a topic to other nodes, optionally data can be send together with a specific topic.
+
+```C
+publish(topic);
+```
+
+### Subscribe
+
+Is a trigger for any user code relevant to specific topic
+
+```C
+subscribe(topic);
+```
