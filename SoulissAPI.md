@@ -28,7 +28,6 @@ The Application Programming Interface are the methods used into an user sketch, 
 * Communication
 * Publish/Subscribe
 * Local I/O
-* Sleeping
 
 ## Network Setup
 
