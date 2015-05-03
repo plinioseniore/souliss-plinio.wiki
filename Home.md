@@ -9,39 +9,33 @@ The wiki contains all the information needed to setup a Souliss network, it incl
 
 ## Brief about Souliss
 
-Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logics and communications.
+Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logic and communications.
 
 If you already have a [compatible board](Supported Hardware Platform), you can start from any of the [Examples](Examples)
 
 Thanks to its scalable structure, the functionality of Souliss can be moved over different nodes or merged on a single one, the best solution can be oriented to the network size and requirements.
 
-![](https://lh3.googleusercontent.com/-kRMZdBxN1H0/UX2iDCxVHPI/AAAAAAAAARw/kutVZ8TrDJ0/s800/Souliss%2520Overview.png)
+## Network Architecture and User Interfaces
 
-## Souliss Layers ##
+You can define an architecture that mix different communication media like Ethernet, Wireless point-to-point and RS485 as per your needs having all the data reported to a [Gateway](Gateway) node that acts as collector of data for [user interface](User Interfaces) like [SoulissApp](SoulissApp) Android application or [openHAB](openHAB Binding).
 
-A flexible installation is a simple goal thanks to the implementation build in layers. From the user point of view, these layers are not directly used, because are embedded into the Souliss API. 
+You can start from a single Ethernet node as [Gateway](Gateway) adding other nodes time by time.
 
-### vNet ###
+### Logics and Interfaces
 
-Communication runs over vNet, it build a virtual flat network, carrying out bridging and routing over different communication media (wired and wireless) at a lower level, without require any special setup of your own network.
+Every node runs a set of user defined [logic](Typicals) (aka Typicals), these offer a common way of interacting with the [user interface](User Interfaces), reducing the configuration effort and increasing the standardization between nodes. 
 
-vNet include drivers for many transceiver and potentially runs over all media controllers even if they hasn't a collision detection mechanism.
+Data are not by default stored in the [Gateway](Gateway) that acts as pass-through, if required you can setup the [Interfaces](Interfaces), a collection of protocols for data transfer designed to integrate Souliss with other devices.
 
-### MaCaco ###
-
-Is an event-based and stateless protocol, is binary and tiny and allows peer to peer communication between nodes. Is implemented also in the Android application giving a straightforward connection, the event-based mechanism save battery and offer fast interaction.
-
-### Logics and Interfaces ###
-
-Things handling (lights, windows, gate, ...) is build as _typical_, a set of pre-configured logics that has also an available interface in the [SoulissApp Android application](SoulissApp) and [openHAB](openHAB_native). All nodes can provide a list of _typical_ used in it. Read [Data Structure](Data Structure) page to know more.
-
-Data from the Souliss network can be retrieved using [Interfaces](Interfaces), a collection of protocols for data transfer designed to integrate Souliss with other devices or user interfaces.
-
-## Souliss Hardware ##
+## Souliss Hardware
 
 There are several platforms available that can run Souliss, all are based on AVR microcontrollers and has different transceiver of I/O extension. Have a look to the [Supported Hardware Platform](Supported Hardware Platform).
 
-## Getting Started with Souliss ##
+## Getting Started with Souliss
+
+If you are new to the Arduino world and its IDE, follow the [first upload](Your First Upload) and [getting started](Getting Started with Souliss) guide.
+
+The [examples](Examples) are the best starting point, start from an [Ethernet](https://github.com/souliss/souliss/tree/friariello/examples/ethernet) node. Consider that you always need to [configure](Framework Configuration) the framework in order to specify the hardware platform and the option to enable.
 
 * [Supported Hardware Platform](Supported Hardware Platform)
 * [Load Souliss on your Nodes](Getting Started with Souliss)
@@ -51,19 +45,20 @@ There are several platforms available that can run Souliss, all are based on AVR
 * [Data Structure](Data Structure)
 * [Community](Community)
 
-## Getting Started with Souliss Android Application ##
-* [Souliss over Android](SoulissApp)
+## Getting Started with Souliss Android Application
 
-## Interfaces ##
-* [Interfaces](Interfaces)
-* [Interact via Modbus TCP](InteractModbus)
-* [Interact via Modbus RTU](InteractModbus)
-* [Interact via HTTP (Commands only)](InteractHTTP)
+The [Android application](SoulissApp) is your interface to the network.
 
-## Advanced Configuration and Customization ##
+* [SoulissApp](SoulissApp)
+
+## Next step
+
+Once you are ready to learn more, the following topic will be of interest
+
+### Advanced Configuration and Customization
 * [Data Structure for Interaction](Data Structure)
 * [Supported Network Architectures](Supported Network Architectures)
 
-## Troubleshooting ##
+### Troubleshooting
 * [Data Sniffing](Data Sniffing)
 * [Troubleshoot SoulissApp](TroubleshootSoulissApp)
