@@ -1,13 +1,21 @@
 # Souliss Download #
 
-## Souliss, networking framework for Arduino compatible boards ##
+Here you can download directly the following parts of the Souliss project
+
+* Souliss framework
+* SoulissApp for Android
+* Souliss binding for openHAB
+* ZozOT cloud Android application
+* NodoSouliss, automatic sketch generator
+
+## Souliss, networking framework
 
 The framework that runs on AVRs is shared as code that you have to compile by yourself using the Arduino IDE or any other tool to compile and upload the code into your board.
 
 **Get the latest code via Git**
 Use Git gives you the opportunity to have your code always updated and share it back easily, is a bit more tricky compared with a simple download (see next paragraph) but we encourage to use it. Refer to [Use Git](Use Git) to have a quick introduction.
 
-**Standard Download**
+### Standard Download
 You can download the library via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list).
 
 *Description* | *Name* | *Link*
