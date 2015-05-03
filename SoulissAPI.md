@@ -175,3 +175,91 @@ Is a trigger for any user code relevant to specific topic
 ```C
 subscribe(topic);
 ```
+
+## Local I/O
+
+### DigIn 
+
+Read a value from a digital input pin and assign the _value_ into the _slot_, is used to define the action (example Turn On Light) to a digital input.
+
+The action is triggered on the HIGH value of the input pin, so is suggested to use a pull-down resistor in order to avoid false reading. This function, like all others input ones, act on the edge of the signal.
+
+```C
+U8 DigIn(U8 pin, U8 value, U8 slot);
+```
+
+### LowDigIn
+
+As DigIn but acts on LOW value and needs a pull-up value.
+
+```C
+U8 LowDigIn(U8 pin, U8 value, U8 slot);
+```
+
+### DigIn2State 
+
+Detect the steady state of an input (like a pushbutton) with two different action (_values_) for HIGH and LOW state. Wiring shall force the input to HIGH or LOW and cannot be floating or pulled-down/up.
+
+Can be used to convert a bistable push-button into an ON/OFF command.
+
+```C
+U8 DigIn2State(U8 pin, U8 value_state_on, U8 value_state_off, U8 slot);
+```
+
+### DigInHold 
+
+Detect the edge of the signal on the HIGH value or if the inputs is forced HIGH for more than some seconds (see the code for details), a single pushbutton has two different actions based on single press or long press.
+
+The pull-down resistor must be applied and tuned properly, too high resistor values may drive a false long press.
+
+```C
+U8 DigInHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
+```
+
+### LowDigInHold 
+
+As LowDigInHold but active on LOW input values.
+
+```C
+U8 LowDigInHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
+```
+
+### DigOut 
+
+Force to HIGH value a digital output pin if a _slot_ match a _value_, is used to assign an output pin to a logic.
+
+```C
+DigOut(U8 pin, U8 value, U8 slot);
+```
+
+### nDigOut 
+
+Force to HIGH value a digital output pin if a _slot_ match a _value_ as bit-wise AND boolean operation, is used for a pin that needs to be activated for multiple _value_ states.
+
+```C
+nDigOut(U8 pin, U8 value, U8 slot);
+```
+
+### LowDigOut 
+
+As DigOut, but drives the pin LOW when activated. In normal condition the output pin is at HIGH value.
+
+```C
+LowDigOut(U8 pin, U8 value, UU8 slot);
+```
+
+### nLowDigOut 
+
+As nDigOut, but drives the pin LOW when activated. In normal condition the output pin is at HIGH value.
+
+```C
+nLowDigOut(U8 pin, U8 value, U8 slot);
+```
+
+### DigOutToggle 
+
+While the _slot_ match the _value_ the digital output pin will toggle once per execution cycle of the method. Can be used to flashing light or similar cases.
+
+```C
+DigOutToggle(U8 pin, U8 value, U8 slot);
+```
