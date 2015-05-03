@@ -2,16 +2,15 @@
 
 Analog values are always represented as floating points, in order to save RAM half-precision floating point (2 bytes) is used to store and send the value over the network. 
 
-The AVR math libs doesn't support half-precision floating point, so all math operation need single-precision (4 bytes) floating point.
+The GCC math libs doesn't support half-precision floating point, so all math operation need single-precision (4 bytes) floating point.
 
 ## Read a value from an analog pin
 
-Read a value from an analog pin and store it directly into the node can be done through _Souliss_!AnalogIn_ method, this read the analog input, convert and store it directly. The _scaling_ and _bias_ allow to convert the value as:
+Read a value from an analog pin and store it directly into the node can be done through _AnalogIn_ method, this read the analog input, convert and store it directly. The _scaling_ and _bias_ allow to convert the value as
+```storedvalue = (readvalue * scaling) + bias```.
 
 ```C
-storedvalue = (readvalue * scaling) + bias
-
-void Souliss_AnalogIn(U8 pin, U8 *memory_map, U8 slot, float scaling, float bias)
+void AnalogIn(U8 pin, U8 slot, float scaling, float bias)
 ```
 
 Once you have stored this value, you need to process it using a relevant analog [Typicals](Typicals), like T51.
@@ -21,17 +20,17 @@ Once you have stored this value, you need to process it using a relevant analog 
 If you need to perform maths, read the analog value using _analogRead()_ from Processing/Arduino and then import the value using
 
 ```C
-void Souliss_ImportAnalog(U8* memory_map, U8 slot, float* analogvalue)
+void ImportAnalog(U8 slot, float* analogvalue)
 ```
 
 ## Send a analog value between nodes
 
-Analog values shall be transferred as half-precision floating point, use _Souliss_RemoteInputs()_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
+Analog values shall be transferred as half-precision floating point, use _RemoteInputs()_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
 
 Use 
 
 ```C
-U8 Souliss_RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof)
+RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof)
 ```
 
 ### An example
@@ -39,5 +38,5 @@ U8 Souliss_RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof)
 The following line of code send the analog value every time that is executed,
 
 ```C
-Souliss_RemoteInputs(dst_addr, dst_slot, &memory_map[OUT+src_slot], 2);
+RemoteInputs(dst_addr, dst_slot, mOutput[src_slot], 2);
 ```
