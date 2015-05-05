@@ -1,20 +1,47 @@
+# MOST OF THE CONTENTS ARE WRONG
+
 # Introduction
 
-A unique feature with Souliss is the automatic handling of multiple communication media, as example you can have a node with an Ethernet interface and want to use it also the USART to RS485 (or any other one) with it.
+A unique feature with Souliss is the automatic handling of multiple communication media, as example you can have a node with an Ethernet interface and want to use it also the USART to RS485 (or any other one) with it or enable a range extender for wireless node.
 
 There are several ways to have a node with multiple interfaces, that depends on the features that you are looking for, an extensive detail is available in [Supported Network Architectures](Supported Network Architectures).
 
-## Simple Bridge to User Interface
-
-The most often used case is the bridge to the user interface, is the case of a node that acts a gateway (collects data from other nodes) and makes them available to the user interface (as [SoulissApp](SoulissApp) or others Interfaces).
-
-In this case you just need to define multiple address for this node and select the proper compiling options.
+## Multiple Communication Media
 
 The _SetAddress_ shall be used many times as the number of interfaces that needs to be used.
 
 ```C
 void SetAddress(U16 addr, U16 subnetmask, U16 mysupernode);
 ```
+
+### Bridging communication media
+
+### Route frames to extend the listening range
+
+For wireless based nodes you may need to extend the listening range, so that a node repeat a frame that has destination a node far to be reached directly by the sender. In this case is enough to define the nodes over different subnets, since is assumed that nodes in different subnets are not in the listening range.
+
+As example, having nodes defined as:
+
+| Node | Address / Subnet / SuperNode | Description |
+| --- | --- | --- |
+| Node 1 | 0x6501 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6501 |
+| Node 2 | 0x6601 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6601 |
+| Node 3 | 0x6602 / 0xFF00 / 0x6601 | Out of Node 1 listening range |
+
+In this case Node 3 is out of listening range of Node 1, so it will route its frames through Node 2 that acts as a wireless range extender as its in between Node 1 and Node 3. The nodes 1 and 2 shall be configured as SuperNode.
+
+An example is available [here](example Radio range extender).
+
+##
+
+
+## Simple Bridge to User Interface
+
+The most often used case is the bridge to the user interface, is the case of a node that acts a gateway (collects data from other nodes) and makes them available to the user interface (as [SoulissApp](SoulissApp) or others Interfaces) all media are handled by the gateway itself.
+
+In this case you just need to define multiple address for this node and select the proper compiling options.
+
+
 
 An example with Ethernet and USART node will result in,
 ```C
@@ -33,20 +60,21 @@ Note that address are restricted as per following table, more details are availa
 | M4 – Not Used | 0xBC00 | 0xCCFF |
 | M5 – USART | 0xCE00 | 0xDFFF |
 
-A node intended to bridge different media, shall always have the first available address in the subnet, so for USART any of the 0xCE01, oxCF01, 0xD001 and so on are available. This doesn't apply to Ethernet communication media, since they never needs to be bridged.
+A node intended to bridge different media, shall always have the first available address in the subnet, so for USART any of the 0xCE01, 0xCF01, 0xD001 and so on are available. This doesn't apply to Ethernet communication media, since they never needs to be bridged.
 
 All the other nodes using USART will have addresses in the range 0xCE02 to 0xCEFE, sharing the same subnet.
 
 ## Use the Bridge between nodes
 
 This case is similar to the previous, but you are also supposing to have a direct connection between nodes with different communication media. Lets say that your network has three nodes:
-* A gateway and bridge node, with Ethernet and USART
+* A gateway node with Ethernet only
+* A bridge node, with Ethernet and USART
 * A node with USART only
-* A node with Ethernet only
+
 
 Your goal is to send a frame from the USART only to the Ethernet only node (or viceversa), that will need the bridge node to act.
 
-The setup of the gateway node is same as previous one, but you have to ensure that VNET_SUPERNODE option is active, adding ```#include "conf/SuperNode.h"``` at begin of your sketch.
+In this case you have to ensure that VNET_SUPERNODE option is active on the bridge node, adding ```#include "conf/SuperNode.h"``` at begin of your sketch, this will enable routing capability in that node.
 
 In the Ethernet node the init will looks like the following, resulting in a node with 0x0012 address that will bridge data through 0x0011 (the bridge) node,
 
@@ -89,19 +117,3 @@ Using the ```SetRoutingTable``` specify the network structure to nodes and gives
 
 Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
 In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
-
-## Route a frame to extend the listening range
-
-For wireless based nodes you may need to extend the listening range, so that a node repeat a frame that has destination a node far to be reached directly by the sender. In this case is enough to define the nodes over different subnets, since is assumed that nodes in different subnets are not in the listening range.
-
-As example, having nodes defined as:
-
-| Node | Address / Subnet / SuperNode | Description |
-| --- | --- | --- |
-| Node 1 | 0x6501 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6501 |
-| Node 2 | 0x6601 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6601 |
-| Node 3 | 0x6602 / 0xFF00 / 0x6601 | Out of Node 1 listening range |
-
-In this case Node 3 is out of listening range of Node 1, so it will route its frames through Node 2 that acts as a wireless range extender as its in between Node 1 and Node 3. The nodes 1 and 2 shall be configured as SuperNode.
-
-An example is available [here](example Radio range extender).
