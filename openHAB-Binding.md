@@ -155,6 +155,8 @@ The binding is a Java plugin that you should place in *.\openhab\addons* folder.
 At this time you can restart your openHAB runtime, then the integrated web server will be available and you should be able to control your Souliss nodes through it.
 
 Using a WebKit enable browser (like Chrome or Firefox) open the link
-```http://openHAB_IP_ADDRESS:8080/openhab.app?sitemap#YOUR_SITEMAP_NAME```
+```
+http://openHAB_IP_ADDRESS:8080/openhab.app?sitemap=YOUR_SITEMAP_NAME
+```
 
 If the browser is located on the same machine where you are running the openHAB runtime, you can use ```127.0.0.1``` as openHAB_IP_ADDRESS.
