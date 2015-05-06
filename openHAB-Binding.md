@@ -41,21 +41,21 @@ Add at the bottom:
 # For ITEM defination in file .item 
 #{souliss#<Typical>:<nodeID>:<slot>:[<bit>]}
 
-souliss:IP_LAN#192.168.1.105
-souliss:USER_INDEX#71
-souliss:NODE_INDEX#134
+souliss:IP_LAN=192.168.1.105
+souliss:USER_INDEX=71
+souliss:NODE_INDEX=134
 #SERVERPORT - Leave empty for casual port
-souliss:SERVERPORT#
+souliss:SERVERPORT=
 
 #time in mills
-souliss:REFRESH_DBSTRUCT_TIME#600000
-souliss:REFRESH_SUBSCRIPTION_TIME#120000
-souliss:REFRESH_HEALTY_TIME#60000
-souliss:REFRESH_MONITOR_TIME#500
-souliss:SEND_DELAY#1500
-souliss:SEND_MIN_DELAY#100
-souliss:SECURE_SEND_TIMEOUT_TO_REQUEUE#5000
-souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET#30000
+souliss:REFRESH_DBSTRUCT_TIME=600000
+souliss:REFRESH_SUBSCRIPTION_TIME=120000
+souliss:REFRESH_HEALTY_TIME=60000
+souliss:REFRESH_MONITOR_TIME=500
+souliss:SEND_DELAY=1500
+souliss:SEND_MIN_DELAY=100
+souliss:SECURE_SEND_TIMEOUT_TO_REQUEUE=5000
+souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 ###########################################################################################
 ```
 
@@ -82,7 +82,11 @@ Edit *.\openhab\configurations\items\defaultSitemap.items*
 
 define your own items and add to the end of each line of definition
 
-   ```C {souliss#<Typical>:<nodeID>:<slot>:[<bit>]} ```
+   ```C {souliss=
+
+
+
+<Typical>:<nodeID>:<slot>:[<bit>]} ```
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
