@@ -35,7 +35,7 @@
   * [Data Structure](Data Structure)
   * [Network Architectures](Supported Network Architecture) 
   * [Data Sniffing](Data Sniffing)
-  * [Migration Paths](Migration Paths) 
+  * [Update Paths](Update Paths) 
   * [Troubleshoot Souliss](TroubleShootSouliss)
   * [Troubleshoot SoulissApp](TroubleShootSoulissApp)
   * [Build SoulissApp](Build SoulissApp)
