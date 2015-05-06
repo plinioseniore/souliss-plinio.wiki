@@ -1,5 +1,3 @@
-# MOST OF THE CONTENTS ARE WRONG
-
 # Introduction
 
 A unique feature with Souliss is the automatic handling of multiple communication media, as example you can have a node with an Ethernet interface and want to use it also the USART to RS485 (or any other one) with it or enable a range extender for wireless node.
@@ -63,16 +61,18 @@ U8 SetRoutingTable(U16 dest_path, U16 src_path, U8 index)
 where the _src_path_ is the subnet to be reached and _dest_path_ is the node to route the frame.
 
 Lets consider to have three nodes as before, but the gateway is not the Ethernet only node
-* A bridge node, with Ethernet and USART
-* A node with USART only
-* A gateway node with Ethernet only
+* A bridge node, with Ethernet and USART/RS485 (Ethernet vNet address 0x0012, USART vNet address 0xCE01)
+* A node with USART/RS485 only (USART vNet address 0xCE02)
+* A gateway node with Ethernet only (Ethernet vNet address 0x0011)
 
-The gateway node node to get data from the USART only one, but it cannot compute directly which is the path to follow. Using the RoutingTable you can specify which other Ethernet node shall be addressed as brdige.
+The gateway node cannot compute directly which is the path to communicate with the USART node. Using the RoutingTable you can specify which node shall be used by the gateway to bridge data to the RS485 network.
 
 As example, bridging the 0xCE00 network through node 0x0012 is 
 ```C
 U8 SetRoutingTable(0x0012, 0xCE00, 0);
 ```
+
+Applying this rule to the gateway will force it to send data to 0xCE00 network through 0x0012.
 
 ### Automatic path detection
 
