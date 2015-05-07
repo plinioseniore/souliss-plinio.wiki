@@ -4,7 +4,7 @@
 
 Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 2.3 (Gingerbread) and let you send almost all available Souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
 
-![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png) | ![](https://lh3.googleusercontent.com/-WC-DpWkpfII/UkyxrnT2X-I/AAAAAAAAAXE/270jpDDBXGQ/w240-h400-no/Screenshot_2013-10-03-01-45-19.png)
+![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
 
 ## Options and Configuration
 
@@ -21,6 +21,8 @@ The app includes Scenes, that you can create and modify. A scene is a set of com
 The commands can either be *massive* or *single*: the first ones are executed on *all* devices of the same kind (i.e. all lights), while single commands only involve a particular device (i.e. the nightroom lights).
 
 Scenes can be renamed and an icon can be associated to it, in order to help the user identifying and remembering it.
+
+![](https://lh3.googleusercontent.com/-WC-DpWkpfII/UkyxrnT2X-I/AAAAAAAAAXE/270jpDDBXGQ/w240-h400-no/Screenshot_2013-10-03-01-45-19.png)
 
 ## Programs
 
