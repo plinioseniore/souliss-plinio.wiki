@@ -82,11 +82,7 @@ Edit *.\openhab\configurations\items\defaultSitemap.items*
 
 define your own items and add to the end of each line of definition
 
-   ```C {souliss=
-
-
-
-<Typical>:<nodeID>:<slot>:[<bit>]} ```
+```C {souliss=<Typical>:<nodeID>:<slot>:[<bit>]} ```
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
