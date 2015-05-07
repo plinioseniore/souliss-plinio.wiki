@@ -20,8 +20,7 @@
   * [openHAB Example](openHAB Example)
 * [Hardware](Supported Hardware Platform)
 * [User Interfaces](User Interfaces)
-* Interfaces
-  * [Introduction](Interfaces)
+* [Interfaces](Interfaces)
   * [HTTP/XML](XML Interface)
   * [openHAB Binding](openHAB Binding)
   * [Modbus TCP/IP and RTU](InteractModbus)
