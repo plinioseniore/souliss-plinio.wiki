@@ -7,7 +7,7 @@ In this example we will look at a implementation of a Souliss network, where we 
 * The range extender, this is node 2. 
 * The out of range node (lets call it *remote*) which cannot communicate directly with the gateway (too far) and route its data through the range extender, this is node 3.
 
-![](https://lh4.googleusercontent.com/-WJhpj5PHo4k/U_24U3N_s1I/AAAAAAAABGk/IPy2DezKxMk/w640-h480-no/radio%2Brange%2Bextender.png)
+![](https://github.com/souliss/wiki-images/blob/master/examples/wireless_extender.png?raw=true)
 
 For all nodes is assumed the use of an AVR based Arduino like (UNO, Duemilanove, Mega, Leonardo, Mini or Micro) both W5100 and nRF24L01 use the SPI peripheral to communicate with the Arduino microcontroller, use pin 10 as CS for W5100 and pin 7 and 8 as EN and CS for nRF24L01.
 
