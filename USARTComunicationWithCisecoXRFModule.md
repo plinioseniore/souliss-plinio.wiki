@@ -50,12 +50,12 @@ Setup your boards as follows,
 
 You may need breadboards, some wires and USB cables. Be sure to use 3.3V power supply pin for the radio ((http://openmicros.org/index.php/articles/84-xrf-basics/212-using-xrf-15-with-5v-micros source)).
 
-![](https://lh6.googleusercontent.com/-wMu84iww4qg/Ux-IOc33I4I/AAAAAAAAA6c/FTPfmQzKYXI/w480-h360-no/xrf+v1.5+5v+tolerant.jpg)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/ciseco_radio1.jpg)
 
 Connect in the same way both Arduino, and then connect the Led on Pin 10 on Peer (Arduino Uno) through the resistor.
 The pin header on XRF is similar the one on Xbee, so the pin have a distance of 2mm between them. Breadboard have a distance of 2,54mm between the pin, so you may need an adapter. You can use a Xbee adapter like this:
 
-![](https://lh3.googleusercontent.com/-44QE-WmSszA/Ux-IOjJykKI/AAAAAAAAA6g/FcyV2Udz5Ow/w640-h480-no/ftdipowered.jpg)
+![]https://raw.githubusercontent.com/souliss/wiki-images/master/examples/ciseco_radio2.jpg)
 
 There are basically 2 version of this adapter, active and passive. *Active* usually have on board the 3,3 Volt Regulator and Level Shifter and some led di show activity, so you can power this with 5 Volt. *Passive* usually is a simple connection between RF Module and a Pin Header that fit on a breadboard, so you may need an external 3,3 volt adapter.
 
@@ -67,7 +67,7 @@ But from my test I found best USART Speed and Radio settings combination. Best U
 So with Ciseco XRF Software, set USART Speed at 57600 bbs.
 Now you have to set the radio side too in order to get better performance with souliss. Take a look over this screenshoot:
 
-![](https://lh5.googleusercontent.com/-kCxTMPiyrMM/VDHOYewKGEI/AAAAAAAABIE/OV4TyxLrHro/w657-h430-no/Ciseco57600.JPG)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/ciseco_radio3.jpg)
 
 In the left side of Radio section there are values we nee to change.
 
@@ -85,22 +85,23 @@ On the *Gateway* you may upload something like this:
 
 ```C
 
-#define  BOARDTYPE_INSKETCH
-#define  QC_BOARDTYPE			0x41    //Arduino Ethernet (or Ethernet Shield) with USART 
-
-#define  GATEWAYTYPE_INSKETCH
-#define	QC_GATEWAYTYPE			0x01    //0x00 None, 0x01 Gateway, 0x02 Gateway Data Persistant
-
+// Configure the framework
+#include "bconf/StandardArduino.h"          // Use a standard Arduino
+#include "conf/ethW5100.h"                  // Ethernet through Wiznet W5100
+#include "conf/Gateway.h"                   // The main node is the Gateway, we have just one node
+#include "conf/usart.h"                     // USART communication
 ......
 
 #include "Souliss.h"
-#include "SpeakEasy.h"
 #include <SPI.h>
 
 ......
 
 // Define the network configuration
-#define eth_address		0x0011		// Ethernet Address
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+#define Gateway_address 77
 #define usart_address	        0xCE01		// Local USART address
 #define remote_address		0xCE02		// Remote USART address
 #define myvNet_subnet		0xFF00
@@ -111,11 +112,10 @@ On the *Gateway* you may upload something like this:
 void setup()
 {	
   // Setup the network configuration
-  Souliss_SetAddress(eth_address, myvNet_subnet, myvNet_supern);		
-  Souliss_SetAddress(usart_address, myvNet_subnet, myvNet_supern);
+  Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+  SetAsGateway(myvNet_address);                                   // Set this node as gateway for SoulissApp  
 
-  SetAsGateway(eth_address);	//Set this node as gateway for SoulissApp	
-  Souliss_SetRemoteAddress(memory_map, remote_address,1);
+  SetAsPeerNode(remote_address, 1);
 
 ......
 
@@ -137,14 +137,12 @@ On the *Peer* you may upload something like this:
 
 ```C
 
-#define  BOARDTYPE_INSKETCH
-#define  QC_BOARDTYPE		0x43    //0x43 Arduino with USART
-
+// Configure the framework
+#include "bconf/StandardArduino.h"          // Use a standard Arduino
+#include "conf/usart.h"                  // Ethernet through Wiznet W5100
 ......
 
 #include "Souliss.h"
-#include "SpeakEasy.h"
-#include "Typicals.h"
 #include <SPI.h>
 
 ......
@@ -159,8 +157,7 @@ On the *Peer* you may upload something like this:
 void setup()
 {	
 
-  Souliss_SetAddress(myvNet_address, myvNet_subnet, myvNet_supern);		
-
+  SetAddress(myvNet_address, myvNet_subnet, myvNet_supern);		
 
 ......
 
@@ -171,11 +168,7 @@ void loop()
 
 ......
 
-  FAST_110ms() {
-     // Retreive data from the communication channel
-     Souliss_CommunicationData(memory_map, &data_chg);
-  }
-
+  FAST_PeerComms();
 
 ......
 
