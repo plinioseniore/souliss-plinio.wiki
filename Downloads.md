@@ -31,7 +31,7 @@ The [SoulissApp](SoulissApp) code is available as opensource and can be download
 
 You can download the binary and install them directly into your smartphone via *Play Store* or use an older release:
 
-*Description* | *State* | *Link* 
+*Description* | *Name* | *Link* 
 ---|---|---
 Stable release | SoulissApp 1.5.1 | [Download from PlayStore](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
 Older release | Previous than actual | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
@@ -40,8 +40,12 @@ Older release | Previous than actual | [Download Binaries](https://drive.google.
 
 The source code is available as opensource from the [Git Repository](https://github.com/souliss/bindingopenhab)
 
-You can download the binaries from the [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder.
-Once the binding will be approved by the openHAB team, you will found it into the list of official plugins.
+The binaries are distributed togheter with openHAB v.1.7 or greater or directly from our [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder. 
+
+*Description* | *Name* | *Link* 
+---|---|---
+Stable release | Bundled with openHAB v.1.7 | Not yet available
+All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## ZozOT for Android ##
 
