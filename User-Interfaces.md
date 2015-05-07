@@ -19,7 +19,7 @@ Last, but extremely important, SoulissApp use MaCaco, the Souliss event-based pr
 
 ## openHAB as User Interface ##
 
-An increasing interest is around ![openHAB](http://www.openhab.org/) and it can be used as interface to Souliss using the [openHAB Binding for Souliss](openHAB Binding).
+An increasing interest is around [openHAB](http://www.openhab.org/) and it can be used as interface to Souliss using the [openHAB Binding for Souliss](openHAB Binding).
 
 openHAB is a server written in Java that runs on mostly of the operative system and even on tiny nodes like Beagle Boards and RaspberryPi, it can work with multiple binding at same time allowing a centralized control.
 
