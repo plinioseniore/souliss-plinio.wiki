@@ -4,7 +4,9 @@ This is an example configuration that match the example [e01_HelloWorld](https:/
 
 ## Binding Configuration
 
-Edit your Edit .\openhab\configurations\openhab.cfg file as follow, use the IP address that you have configured in your Souliss board.
+Edit your Edit .\openhab\configurations\openhab.cfg file as follow, use the IP address that you have configured in your Souliss board. If you are using the example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) the IP address is obtained through your router DHCP and is not defined in the example sketch itself.
+
+In this case, using [SoulissApp](SoulissApp) you can quickly see the IP address of your board in the main menu, because the Android application is able to retrieve the address automatically directly from the board.
 
 ```java
 #######################################################################################
@@ -38,6 +40,8 @@ souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 
 ## Sitemap
 
+Define your sitemap as follow, this will build a ligh siwtch a two items with health and last data access.
+
 ```java
 sitemap default label="Main Menu"
 {
@@ -45,13 +49,13 @@ Frame label="Souliss - Hello World" {
 		Switch item=SimpleLight mappings=[ON="ON", OFF="OFF"]
 		Text item=HEALTHNodo0 icon="icon16x16"
 		Text item=TIMESTAMP_Nodo0 icon="icon16x16"
-	}
-		
-		
+	}		
 }
 ```
 
 ## Items
+
+The *Items* match the [Typicals](Typicals), in this configuration file you are simply matching the type of logic (that is the Typical itself) and the location as node and slot.
 
 ```java
 Group All
@@ -65,4 +69,7 @@ Number HEALTHNodo0 "Health Node 0 [%1d]" <keyring> (Diagnostic, TechnicView_Node
 String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
 ```
 
+## The Result
 
+If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
+![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example.png?raw=true)
