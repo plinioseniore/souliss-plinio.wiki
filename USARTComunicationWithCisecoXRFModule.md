@@ -13,9 +13,9 @@ For each communication interface an address in the relevant address range shall 
 ```C
 As example consider to define the following addresses
 // Define the network configuration
-#define eth_address	0x0011	// Ethernet Address for Gateway
-#define usart_address	0xCE01	// USART Address for Gateway
-#define remote_address	0xCE02	// USART Address for Peer
+#define eth_address     0x0011	// Ethernet Address for Gateway
+#define usart_address   0xCE01	// USART Address for Gateway
+#define remote_address  0xCE02	// USART Address for Peer
 ```
 
 The address are in two different subnets the 0x00nn for Ethernet and 0xCEnn for USART. The address specified in the gateway will looks like:
