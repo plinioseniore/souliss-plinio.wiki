@@ -1,6 +1,4 @@
-# TO COMPLETE
-
-# Introduction #
+# Introduction
 
 Souliss APIs let you program your Souliss nodes with different logics and communication paradigms in order to harvest sensor values and issue commands to actuators. The methods can be divided as follows:
 
@@ -18,7 +16,15 @@ Souliss nodes, programmatically speaking, are Arduino sketches that run a loop()
 
 In order to share the load on the microcontroller and avoid energy waste a simple scheduler is used in Souliss, this is build over two phases (slow and fast) that execute part of the code at regular time bases.
 
-![](https://lh5.googleusercontent.com/-OBjTZYZdev0/Ua-4e88KZzI/AAAAAAAAAe0/okzg387w7BM/s800/Phases.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/scheduler/%5BNEW%5D%20Souliss%20Scheduler.png)
+
+All the code included in the schedule at 50 ms will be executed at this rate, without preemption.
+
+```C
+FAST_50ms() {
+  ...
+}
+```
 
 ## Souliss APIs List 
 
