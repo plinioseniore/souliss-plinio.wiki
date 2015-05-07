@@ -102,10 +102,10 @@ uint8_t ip_address[4]  = {192, 168, 1, 77};
 uint8_t subnet_mask[4] = {255, 255, 255, 0};
 uint8_t ip_gateway[4]  = {192, 168, 1, 1};
 #define Gateway_address 77
-#define usart_address	        0xCE01		// Local USART address
-#define remote_address		0xCE02		// Remote USART address
-#define myvNet_subnet		0xFF00
-#define myvNet_supern		0x0000
+#define usart_address     0xCE01      // Local USART address
+#define remote_address    0xCE02      // Remote USART address
+#define myvNet_subnet     0xFF00
+#define myvNet_supern     0x0000
 
 ......
 
