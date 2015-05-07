@@ -28,7 +28,7 @@
 * Cloud
   * [ZozOt OpenEnergyMonitor](ZozOt OpenEnergyMonitor)
 * Hacks
-  * [Souliss and RCSwitch](ss_RCSwitch)
+  * [Souliss and RCSwitch](Use RCSwitch)
   * [Remote RC Switches](Distributed RC Switches)
   * [Wireless with Ciseco XRF Modules](USARTComunicationWithCisecoXRFModule)
 * Advanced
